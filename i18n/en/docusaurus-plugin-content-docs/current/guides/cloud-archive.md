@@ -31,7 +31,9 @@ Confirm the account, directory and access result, save the connection, then sele
 
 ## 3. Upload one version
 
-Select an existing recoverable version and confirm the upload. The app uploads its archive and required dependencies and synchronizes the corresponding history. Review the task result, then test recovery into another folder.
+In 1.11.0, check the account, directory and project before initializing a repository at an empty destination. If a previously used destination loses its repository descriptor or a known history pack, the task pauses. Check the mount, credentials and original data, then retry the same task.
+
+Publish the version catalog to let someone browse history from another computer. To restore files there, select a recoverable version and upload its backup. The task includes the selected representation, its dependencies and the corresponding history. The result shows whether the app checked presence, sizes or content hashes during publication. To test recovery, use a read-only account to restore into a new folder and inspect the files.
 
 History identifies the state to recover; archives and their complete dependencies provide the files. Use the [notification center](/docs/guides/notifications) to check local backup, upload and history sync results individually.
 
@@ -45,7 +47,7 @@ A started local service continues running. Use Stop this instance in Settings wh
 
 ## Automatic uploads and recovery
 
-After testing upload and recovery, enable automatic uploads after backups. Successful automatic runs and no-change results stay quiet and remain available in the notification center.
+After testing upload and recovery, set automatic cloud publication to publish either the version catalog or recoverable backups. This applies to future successful backups. To backfill older versions, review the destination, eligible version count and estimated size before confirming. You can inspect or cancel the queued work in Tasks.
 
 For lost local archives or another PC, use [cloud recovery](/docs/guides/cloud-recovery). You can also prepare cloud copies for a selected version in history. If a transfer fails, read the stage and diagnostics before retrying.
 
