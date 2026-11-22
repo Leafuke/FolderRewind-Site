@@ -32,7 +32,7 @@ The original automation and cloud switches are retained while migration checks r
 
 Import `.frhistory` and check project IDs, sources, versions and branches. Multi-project files are processed per project and existing packs are deduplicated. Each project reports history commit, association and local initialization results. Retry incomplete projects from the report.
 
-History packages carry history records; prepare archives from the material checklist separately. If no project with the original ID exists, import its configuration and check the association.
+A reference bundle carries history and clues for locating its archives. When importing a 1.10.2 reference bundle, FolderRewind 1.11.0 can check a renamed, rewritten archive by its contents in the new backup root. If a version still needs a base archive, import the history first and select the missing file when prompted. A full bundle also installs its archives. Choose another directory if the destination already contains different bytes. If no project with the original ID exists, import its configuration and check the association.
 
 ## Complete local setup
 
