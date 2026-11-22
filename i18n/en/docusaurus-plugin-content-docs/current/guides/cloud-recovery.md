@@ -35,6 +35,15 @@ Recovery to a new folder leaves the original source and active branch in place. 
 
 After changing an existing project's account or remote directory, you can also reconnect its original repository and retrieve history using the project's original ID.
 
+
+## Transfer a folder (1.11.0)
+
+Open **Tasks → Transfer a folder** and select a verified shared cloud connection. The sender needs write access to that location. The receiver only needs read access. You can use this tool without creating a backup project.
+
+1. On the sending device, choose the source folder. Check the file count, byte count and cloud location, then select **Send to this cloud location**. The app stages the delivery, verifies the uploaded files and publishes a completion manifest.
+2. On the receiving device, select the same cloud location. Leave the relative cloud folder blank and select **Preview available folders**. Choose a delivery, enter a new folder name and choose its parent folder. Empty directories and zero-byte files are preserved. Choose another name if the destination already exists.
+3. To retry a send, select the original item under **Pending deliveries**. To resume a download, select the same delivery, parent folder and destination name. To copy an ordinary cloud folder, enter its path relative to the verified location. The app rechecks the listing and indicates whether a sender manifest is available.
+
 ## Resolve connection and data issues
 
 | Message or symptom | Next step |
