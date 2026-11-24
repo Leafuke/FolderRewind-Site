@@ -2,7 +2,7 @@
 sidebar_position: 16
 title: "Merge Minecraft worlds"
 description: "Merge Java world branches with MineRewind, choose Conservative or Terrain first, resolve chunk conflicts on the map and review the result."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Merge Minecraft worlds
@@ -40,3 +40,9 @@ Before applying, confirm that current work has a backup or safety snapshot. The 
 After completion, inspect the target branch, historical version and world contents. Try a copied world first and check build edges, structures crossing chunks, entities, POI and each dimension before continuing normal play.
 
 For map browsing and historical version comparisons, see [world map preview](/docs/guides/minecraft/world-preview).
+
+## Hand a divergent result back to another computer (1.11.0)
+
+If both players continued offline from the same point, refreshing cloud history may reveal two tips. Choosing one side to continue preserves each side and its common base on separate branches. To combine content, open the branch comparison and review the three-way merge. A tip arriving during confirmation requires a fresh review.
+
+After applying the merge and inspecting the world, exit the game. Select the merged version and choose **Send this merge result**. The recipient can download and check that result once its handoff receipt appears. For the two-computer workflow, see [Minecraft quick start](/docs/guides/minecraft/quick-start).

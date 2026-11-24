@@ -2,7 +2,7 @@
 sidebar_position: 8
 title: "升级、配置与历史迁移"
 description: "升级或换电脑时，分别准备配置、历史、实际归档与密码，导入后检查路径和项目状态，并完成旧备份接管与测试还原。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # 升级、配置与历史迁移

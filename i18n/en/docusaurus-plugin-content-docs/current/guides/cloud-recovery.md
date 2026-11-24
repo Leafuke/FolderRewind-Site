@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: "Recover from the cloud to a new folder"
 description: "Connect to cloud storage, find a backup project, download and verify a version and its dependencies, and restore files to a new local folder."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Recover from the cloud to a new folder
@@ -31,10 +31,29 @@ The app downloads the required backup data, verifies sizes, hashes and dependenc
 
 ## Use the recovered files
 
-Recovery to a new folder leaves the original source and active branch in place. To start backing up the recovered folder, check its contents and create a project. To continue an existing project, follow [data migration](/docs/guides/data-migration) to import configuration and history and confirm local paths.
+Recovery to a new folder leaves the original source and active branch in place. To use the recovered folder as an independent source, check its contents and create a project. If you have a migration bundle for the original project, import its configuration and history and confirm the local paths. See [data migration](/docs/guides/data-migration).
 
 After changing an existing project's account or remote directory, you can also reconnect its original repository and retrieve history using the project's original ID.
 
+### Continue the original project without a migration bundle (1.11.0)
+
+1. On Home, open **Find or bring in a project** and choose cloud recovery. Select a saved connection, refresh the repositories and check the project ID. Choose to continue on this computer. If the same ID is already active locally, the wizard offers to reconnect that project.
+2. Select the sources you want to continue using. For each one, specify a local source directory and a branch. Choose a parent directory for local backups. Sources removed on the old computer may still appear in history.
+3. Stage the project, restart when prompted and complete the local recovery checks. When the files match the checkpoint you can continue from that version. If their contents differ, review the full-capture option and keep the local files. You can also restore the cloud version elsewhere for comparison.
+4. Approve local backups and cloud writes separately. Approving cloud writes requires write verification on the selected connection and another read of the original repository. You can approve local backups first. After the first backup, check its parent version and branch in History.
+
+### Share a version with someone else (1.11.0)
+
+For a one-time delivery, select a version in History and choose **Share this version**. Review the data to prepare, choose the export destination, then give the recipient that folder. For ongoing access to published versions, create a dedicated cloud directory and a separate read-only account at your storage provider.
+
+Open **Share this project read-only** and review the other projects, files, sources, historical path hints and portable settings accessible under that root. The recipient can read everything the provider allows the account to access. Copy the connection instructions and supply the authorized location separately. The recipient uses their own read-only credentials to find the project ID and recover into a new directory. Revoke access through the storage provider.
+
+
+## Keep a version available offline on this device (1.11.0)
+
+Select a version in the connected project's History page and open **Offline copy on this device**. Review the number of required items, missing downloads and estimated size. FolderRewind checks the selected representation and the base backups it depends on. For an encrypted archive or a plugin format, provide the password or enable the requested plugin. Wait until the version is ready for offline recovery before disconnecting. You can also download an individual version on demand.
+
+Use **Offline copies for this source** to have this device prepare future recoverable versions of the same source. After removing a pin, use **Release unprotected downloads** to reclaim space. FolderRewind first checks that the complete data can still be retrieved. It keeps bases needed by other versions, original archives and files whose ownership it cannot establish.
 
 ## Transfer a folder (1.11.0)
 

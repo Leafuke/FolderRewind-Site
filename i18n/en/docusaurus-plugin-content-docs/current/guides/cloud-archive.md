@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Cloud storage: connect, upload and sync"
 description: "Connect WebDAV, OneDrive, S3 or OpenList storage, verify directory access, upload backup versions and synchronize history for recovery elsewhere."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Cloud storage: connect, upload and sync
@@ -36,6 +36,14 @@ In 1.11.0, check the account, directory and project before initializing a reposi
 Publish the version catalog to let someone browse history from another computer. To restore files there, select a recoverable version and upload its backup. The task includes the selected representation, its dependencies and the corresponding history. The result shows whether the app checked presence, sizes or content hashes during publication. To test recovery, use a read-only account to restore into a new folder and inspect the files.
 
 History identifies the state to recover; archives and their complete dependencies provide the files. Use the [notification center](/docs/guides/notifications) to check local backup, upload and history sync results individually.
+
+## Choose which project settings to save (1.11.0)
+
+Portable project settings are off by default. To reuse settings on another PC, open **Choose settings to save** on the project's cloud page. Select the project name, source display names, project kind, relative backup filters or source scopes. Read the actual values shown before confirming. Local paths, account details, passwords and private plugin state stay on the device.
+
+Settings are published separately after the corresponding version job succeeds. If the backup or catalog was published and settings failed, select **Retry settings publication**. Turning the option off revokes future publication from this device. Previously published snapshots remain visible to readers.
+
+On the other PC, select **View cloud project settings**. If two devices independently changed settings, both candidates are available for review. Compare the old and new values and apply the changes you want. If the local project changed during review, refresh the comparison before confirming.
 
 ## Use OpenList
 

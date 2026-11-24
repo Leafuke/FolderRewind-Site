@@ -354,19 +354,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
       ],
-      "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "manualAcceptance": "WinUI catalog and recoverable publication controls, plus real rclone publication against a controlled destination.",
+      "followUp": "Recheck against the final release candidate.",
+      "reviewedBaseline": "development-1.11-api3.19",
+      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "reviewedAt": "2026-11-22",
+      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/data-migration.md",
@@ -374,19 +373,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
       ],
-      "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "manualAcceptance": "Released 1.10.2 writer bundle. Project binding and shared-parent workflows exercised on synthetic data.",
+      "followUp": "Recheck against the final release candidate.",
+      "reviewedBaseline": "development-1.11-api3.19",
+      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "reviewedAt": "2026-11-22",
+      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/encryption.md",
@@ -1124,19 +1122,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
       ],
-      "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "manualAcceptance": "Two synthetic profiles activated the exact MineRewind package and exchanged region changes via the Host. Game-client play on separate computers is pending.",
+      "followUp": "Recheck against the final release candidate.",
+      "reviewedBaseline": "development-1.11-api3.19",
+      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "reviewedAt": "2026-11-22",
+      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/selected-region-backup.md",
@@ -1703,40 +1700,38 @@
       "path": "docs/guides/cloud-recovery.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/cloud-recovery.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "sourceState": "released",
-      "reviewedAt": "2026-10-31",
+      "reviewedBaseline": "development-1.11-api3.19",
+      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "sourceState": "working-tree",
+      "reviewedAt": "2026-11-22",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
       ],
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
+      "siteValidation": "npm run check:i18n and npm run check:contracts",
       "screenshots": [
         "/img/docs/v1-10-0/cloud-recovery-110-zh-light-1604.webp"
       ],
-      "manualAcceptance": "not applicable",
+      "manualAcceptance": "Bilingual WinUI discovery and folder transfer. Offline restoration exercised with real archives and read-only WebDAV.",
       "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified"
     },
     {
       "path": "docs/guides/minecraft/world-merge.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minecraft/world-merge.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "sourceState": "released",
-      "reviewedAt": "2026-10-31",
+      "reviewedBaseline": "development-1.11-api3.19",
+      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "sourceState": "working-tree",
+      "reviewedAt": "2026-11-22",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
       ],
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
+      "siteValidation": "npm run check:i18n and npm run check:contracts",
       "screenshots": [],
-      "manualAcceptance": "not applicable"
+      "manualAcceptance": "History branch preservation and export tested with real archives. Game-client verification on separate computers is pending."
     },
     {
       "path": "docs/guides/notifications.md",

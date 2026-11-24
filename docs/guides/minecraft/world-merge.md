@@ -2,7 +2,7 @@
 sidebar_position: 16
 title: "Minecraft 世界合并"
 description: "通过 MineRewind 合并 Java 世界的分支变更，选择保守或地形优先策略，在地图中处理区块冲突并审阅最终结果。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Minecraft 世界合并
@@ -40,3 +40,9 @@ reviewed_baseline: "1.10-api3.17"
 完成后检查目标分支、历史版本和世界内容。建议先在复制的世界中检查建筑边缘、跨区块结构、实体、POI 与各维度，再继续日常游戏。
 
 地图浏览与历史版本对比见[世界地图预览](/docs/guides/minecraft/world-preview)。
+
+## 将分歧结果交还给另一台电脑（1.11.0）
+
+双方离线从同一基点继续玩时，重新读取云端后可能出现两个尖端。若选择一侧继续，历史会保留各侧及共同基点的独立分支。要同时保留两侧的内容，打开分支比较，审阅真正的三方合并结果。在确认期间又出现一个尖端时，需要重新选择。
+
+合并完成并检查世界后退出游戏，选中该合并版本，再选择“发送此合并结果”。接收方看到对应的新回执后，可以下载并检查内容。两台设备轮流交接的步骤见[快速开始](/docs/guides/minecraft/quick-start)。

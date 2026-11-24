@@ -2,7 +2,7 @@
 sidebar_position: 8
 title: "Upgrade and migrate configuration and history"
 description: "Prepare configuration, history, archives and passwords when upgrading or moving PCs, confirm project paths and finish legacy backup adoption and recovery tests."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Upgrade and migrate configuration and history

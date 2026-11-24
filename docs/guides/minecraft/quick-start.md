@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "Minecraft 快速开始"
 description: "启用内置 MineRewind，自动发现或手选 Java 与 Bedrock 世界，检查来源与备份位置，完成第一次备份、还原和地图浏览。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.19"
 ---
 
 # Minecraft 快速开始
@@ -32,6 +32,14 @@ Java 世界可以继续打开[地图预览](/docs/guides/minecraft/world-preview
 确认流程后设置[自动备份](/docs/guides/automation)、[保留数量](/docs/guides/backup-modes)和[云副本](/docs/guides/cloud-archive)。游戏中操作时，按[热备份](/docs/guides/minecraft/hot-backup)准备 KnotLink 与游戏侧组件。
 
 MineRewind 的 `AutoDiscoverSaves` 默认开启，`AutoCreateConfigs` 和 `PreservePlayerData` 默认关闭。按需要在插件设置中调整；玩家保留见[热还原指南](/docs/guides/minecraft/hot-restore)。
+
+## 两台电脑轮流玩同一个 Java 世界（1.11.0）
+
+两端启用 MineRewind 1.11.0，选择同一项目、来源和分支，各自指定本机世界目录。发送方需要云写权限；只想浏览或另存副本的一方可以使用只读账号。严格接力支持 Windows 本地固定 NTFS 卷上直接选中的完整 Java 世界。请自行准备兼容的游戏实例。
+
+1. 在 A 保存并退出世界。在历史页选择“发送当前世界进度”，核对来源、分支和目标。待提示进度已发布后再通知 B。遇到网络中断，可以从“待发送的世界接力”继续原任务。
+2. 在 B 退出游戏，选择“接收世界进度”。核对交接的版本并下载。此时仍可放弃，或另存一份在测试实例中试开。要在已有世界继续，确认本机路径和环境后选择应用。本机有未备份的改动时，先按提示保存到保全分支。
+3. 等应用完成后再在 B 打开世界。玩完保存退出，由 B 发送、A 接收。若看到多个分支尖端，请先检查各侧进度。较早的回执仍可恢复为副本。合并步骤见[世界合并](/docs/guides/minecraft/world-merge)。
 
 <span id="下一步" />
 <span id="推荐设置" />
