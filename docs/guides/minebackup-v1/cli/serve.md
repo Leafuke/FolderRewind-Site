@@ -1,12 +1,10 @@
 ---
 sidebar_position: 7
 title: Serve 常驻运行时
-description: MineBackup 1.16.2 命令行可选配置档常驻运行时的启动、IPC 转发、KnotLink 和取消行为说明
+description: MineBackup 命令行可选配置档常驻运行时的启动、IPC 转发、KnotLink 和取消行为说明
 ---
 
 # Serve 常驻运行时
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 > **`serve` 是可选的长期 Profile runtime，不是使用 CLI 的前提。**
 
@@ -80,9 +78,6 @@ minebackup-cli --data-dir "$PROFILE" --json serve stop
 
 `serve` 不能替代 `doctor`，也不能替代 Verify 或 Restore dry-run。它只是让已经正确的 Profile 以长期 runtime 方式运行。
 
-<span id="serve-与-gui一次性-cli-的关系" />
-<span id="transparent-forwarding-是什么" />
-<span id="什么时候使用-serve" />
-<span id="取消行为" />
-<span id="启动查看和停止" />
-<span id="最小上线顺序" />
+## 检查游戏联动监听
+
+在同一账户的另一个终端运行 `minebackup-cli --data-dir "$PROFILE" --json serve status`，查看 `data.knotLinkRunning`。进入世界后用 `/mb status` 确认绑定。监听已启动时，世界仍可能尚未选中。[游戏联动](../knotlink-integration.md)

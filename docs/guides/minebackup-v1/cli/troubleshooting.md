@@ -1,12 +1,10 @@
 ---
 sidebar_position: 11
 title: CLI 故障排查
-description: 按症状、命令、错误含义和下一步操作定位 MineBackup 1.16.2 CLI 故障，附常见错误码对照与处理建议
+description: 按症状、命令、错误含义和下一步操作定位 MineBackup CLI 故障，附常见错误码对照与处理建议
 ---
 
 # CLI 故障排查
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 按下面的顺序定位，不要一开始删除 Profile、History 或归档：
 
@@ -48,7 +46,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
   profile diff --file server.json
 ```
 
-**含义**：Manifest schema、UUID、跨引用、路径或 Profile 迁移状态不满足当前 CLI 要求。
+**含义**：检查诊断指出的格式字段、UUID、引用和路径。云端导入的备份配置可能仍需绑定本机路径。
 
 **下一步**：以 CLI diagnostics 指出的字段为准，保留已有 ID 和未知字段，做最小修改后重新执行 validate → diff → apply dry-run → apply → doctor。不要用 prune 解决普通 schema 错误，也不要把旧 GUI Task/Special Config 字段混进 CLI Job。
 
@@ -231,17 +229,6 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 如果症状不在本页，保留原始 JSON、退出码、stderr、Profile logs 和 `doctor` 输出，再回到[命令、JSON 与退出码](/docs/guides/minebackup-v1/cli/reference)核对契约。
 
-<span id="7-zip-不可用" />
-<span id="backup_failed" />
-<span id="cancelled" />
-<span id="invalid_profile--migration_required" />
-<span id="partial_success" />
-<span id="profile_busy" />
-<span id="restore-被拒绝" />
-<span id="restore_failed" />
-<span id="serve-无法启动" />
-<span id="systemd-timer-没有备份" />
-<span id="target_not_found" />
-<span id="tool_unavailable" />
-<span id="verification_failed" />
-<span id="world-找不到" />
+## 某个来源整理失败
+
+用 `retention status --config <ConfigId>` 查看报告。核对 `data.sources` 中该来源的保护原因、空间和恢复路径。等待新的 Full 有时是正常结果。显式整理失败返回 6，部分来源失败返回 10，取消返回 9。[预览整理](./backup-restore.md#retention)

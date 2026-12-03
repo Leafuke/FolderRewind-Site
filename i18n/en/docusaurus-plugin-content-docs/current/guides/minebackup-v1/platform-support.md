@@ -1,14 +1,12 @@
 ---
 sidebar_position: 2
 title: Platform Support and Installation Boundaries
-description: MineBackup 1.16.2 desktop and CLI support ranges, distribution forms, and installation boundaries
+description: MineBackup desktop and CLI support ranges, distribution forms, and installation boundaries
 ---
 
 # Platform Support and Installation Boundaries
 
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
-
-MineBackup 1.16.2 keeps backup, restore, history, and core data contracts consistent across platforms. Desktop integration and the headless CLI are separate distribution and runtime boundaries.
+MineBackup keeps backup, restore, history, and core data contracts consistent across platforms. Desktop integration and the headless CLI are separate distribution and runtime boundaries.
 
 ## Support matrix
 
@@ -46,11 +44,11 @@ KnotLink’s core protocol is cross-platform, but service discovery and installa
 - Linux discovers the service through dpkg information; the service is managed by systemd.
 - macOS discovers the service through the Installer receipt; the service is managed by launchd.
 
-MineBackup can download and verify the official service package from the wizard or Settings, then open the platform installer. The user completes the remaining installation steps. See [KnotLink v2 integration](/en/docs/guides/minebackup-v1/knotlink-integration) for the mod minimum version and hot workflows.
+MineBackup can download and verify the official service package from the wizard or Settings, then open the platform installer. The user completes the remaining installation steps. See [game integration](/en/docs/guides/minebackup-v1/knotlink-integration) for the mod minimum version and hot workflows.
 
 ## Windows Service Mode and CLI boundary
 
-Version 1.16.2 no longer installs or starts the old Windows Service Mode. The Windows settings page only retains legacy-service inspection and safe cleanup; servers should use [CLI `serve`](/en/docs/guides/minebackup-v1/cli/serve), systemd, or Task Scheduler. Linux and macOS do not provide that cleanup path. See [Legacy Windows service cleanup](/en/docs/guides/minebackup-v1/service-mode).
+Use [CLI jobs](./cli/jobs.md) for unattended backups and [serve](./cli/serve.md) for a persistent profile runtime. See [legacy Windows services](./service-mode.md) for old installations.
 
 ## Minimum post-install verification
 
@@ -60,10 +58,3 @@ Version 1.16.2 no longer installs or starts the old Windows Service Mode. The Wi
 4. Complete one Full backup.
 5. Restore once in a test directory or test world.
 6. Only then enable hotkeys, tray integration, cloud synchronization, or KnotLink.
-
-<span id="core-capability-is-separate-from-desktop-integration" />
-<span id="first-launch-on-macos" />
-<span id="knotlink-platform-differences" />
-<span id="minimum-post-install-verification" />
-<span id="support-matrix" />
-<span id="windows-service-mode-and-cli-boundary" />

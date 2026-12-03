@@ -5,25 +5,13 @@ reviewed_baseline: "1.10-api3.17"
 ---
 
 # Just Enough Accidents
-Just Enough Accidents (JEA) is an accident-detection extension for MineBackup. In singleplayer or LAN worlds, it detects high-risk states and asks MineBackup and FolderRewind to create an incident snapshot.
+Just Enough Accidents (JEA) detects hazards and asks the in-game MineBackup-Mod API to back up the world. The mod binds the selected first-generation MineBackup backend using Minecraft interop v3. [Set up the game link](../minebackup-v1/knotlink-integration.md)
 
 JEA saves the incident state at detection time. Low-health or totem snapshots may include damage or a consumed totem. Choose an earlier historical version when you need earlier progress.
 
 ## Support and prerequisites
 
-| Loader | Minecraft | Additional requirements |
-| --- | --- | --- |
-| Fabric | 26.1–26.2 | Loader 0.18.4+/0.19.3+, Fabric API, Java 25 |
-| NeoForge | 1.21–1.21.8 | NeoForge 21.0.167+, Java 21 |
-| Forge | 1.20–1.20.4 | Forge 46+, Java 17 |
-
-All scenarios also require:
-
-- MineBackup 3.1.0+.
-- Current FolderRewind with bundled MineRewind enabled.
-- A singleplayer world or LAN-host permission.
-
-JEA 0.2.0 does not support dedicated servers. On a dedicated server it logs one disabled message, then skips scanning and backup requests. Use the [Just Enough Accidents releases](https://github.com/Leafuke/JustEnoughAccidents/releases) as the final download source.
+Install the JEA and MineBackup-Mod builds listed for your game and loader, plus Fabric API when using Fabric. Bind a world in MineBackup or configure FolderRewind with MineRewind. The Fabric 26.2 build supports dedicated servers and world-level safe anchors. Other documented targets (Fabric 26.1, NeoForge 1.21 and Forge 1.20) use the incident snapshot workflow in singleplayer or on a LAN host. [Downloads and requirements](https://github.com/Leafuke/JustEnoughAccidents/releases)
 
 ## Initial detectors
 
@@ -47,7 +35,7 @@ Detections are sent through MineBackup API v2 to create a backup for the current
 - Multiple incidents in the same tick merge into one world snapshot.
 - After MineBackup accepts a request, JEA enters the default 60-second global cooldown; an immediate rejection does not consume it.
 - In-flight requests, cooldown requests, and backend rejections are not queued or retried.
-- JEA snapshots share `KeepCount` with normal FolderRewind backups.
+- Snapshots use the retention settings of the bound project.
 - Frequent incidents can normally clean older archives; JEA has no separate quota, fixed slot, or protected slot.
 
 ## Scoreboard trigger
@@ -115,20 +103,11 @@ The first world session creates `config/just-enough-accidents.json`:
 
 Configuration is read only at server-session startup; leave and re-enter the world after editing. Invalid JSON, enums, or ranges preserve the original file and disable JEA for the current session.
 
-## Not included in 0.2.0
+<span id="not-included-in-020" />
 
-JEA 0.2.0 does not include:
+## Safe anchors and dedicated servers
 
-- periodic safe checkpoints;
-- a fixed latest-safe-point slot;
-- fatal-damage event detection;
-- ordinary fire detection;
-- extra explosion detectors for crystals, beds, or respawn anchors;
-- pet-death detection;
-- automatic restore; or
-- dedicated-server support.
-
-The TNT detector above is part of the current detector set; the excluded list refers to additional explosion types.
+On the Fabric build with safe-anchor support, JEA requests a `[JEA SAFE]` backup after a quiet period with eligible players online. For an incident it can offer an anchor from before the first detection. Anchors share the history retention policy with ordinary backups. On a dedicated server the restore action suggests a command in chat. The player sends it and the mod checks permissions. The incident itself never triggers an automatic restore.
 
 ## Related documentation
 

@@ -1,12 +1,10 @@
 ---
 sidebar_position: 4
 title: Creating Your First Configuration
-description: Configure paths, worlds, compression, and backup policy using the MineBackup 1.16.2 model
+description: Configure paths, worlds, compression, and backup policy using the MineBackup model
 ---
 
 # Creating Your First Configuration
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 MineBackup organizes each backup workflow as an independent normal configuration. A configuration contains its source worlds, backup root, compression settings, backup mode, filters, retention policy, and optional cloud or hot-backup settings.
 
@@ -26,11 +24,13 @@ Common examples include:
 
 ![Bedrock save naming demonstration](/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg)
 
-The wizard can select common Java/Bedrock paths automatically, or you can choose a folder manually. Any ordinary folder can also be managed as non-Minecraft data.
+The wizard scans supported launcher instances. If it misses your game directory, use **Add Manually**. Use the advanced option for an ordinary folder.
 
 ![Finding saves with PCL2](/img/docs/guides/minebackup-v1/pcl-to-find.gif)
 
 After selecting the root, scan it and confirm that at least one expected world appears with the correct name and description.
+
+Select the instances you want to include. Each confirmed instance has its own configuration and destination subdirectory.
 
 ## Step 2: Select a backup root
 
@@ -64,7 +64,7 @@ Keep the default method and a medium level for the first run. Verify restore beh
 | `zipPath` | Optional user-selected compression executable; leave empty to probe |
 | `zipFormat` / `zipMethod` / `zipLevel` | Archive format, compression method, and level |
 | `backupMode` | Full, Smart, or Overwrite |
-| `keepCount` | Number of backups retained automatically; `0` means unlimited |
+| `keepCount` | Verified local versions to retain per source. Required archives may take the total higher. |
 | `skipIfUnchanged` | Skip duplicate backups when nothing changed |
 | `maxSmartBackupsPerFull` | Create a new Full baseline after this many Smart backups |
 | `backupBefore` | Create a safety backup before restoring |
@@ -97,11 +97,3 @@ A configuration imported from cloud `portable-config.json` may be **Pending Loca
 - The compression tool resolves successfully.
 - The configuration survives an application restart.
 - You can proceed to [Your first backup](/en/docs/guides/minebackup-v1/first-backup).
-
-<span id="completion-criteria" />
-<span id="important-configuration-fields" />
-<span id="multiple-configurations-and-pending-binding" />
-<span id="recommended-first-configuration" />
-<span id="step-1-locate-the-save-root" />
-<span id="step-2-select-a-backup-root" />
-<span id="step-3-configure-compression-and-performance" />

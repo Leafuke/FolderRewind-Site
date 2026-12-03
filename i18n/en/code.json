@@ -326,6 +326,9 @@
     "message": "Tags",
     "description": "The title of the tag list page"
   },
+  "download.minebackup.installation": {
+    "message": "Desktop and server CLI downloads for the original MineBackup"
+  },
   "download.title": {
     "message": "Download"
   },
@@ -420,7 +423,7 @@
     "message": "Minecraft integration ecosystem"
   },
   "minecraft.ecosystem.intro": {
-    "message": "Choose a component by runtime scenario, then read its installation steps, compatibility matrix, and safety boundaries."
+    "message": "Configure the backup application on the machine hosting the world, then choose the integration for your loader or server. Add-ons request backups through MineBackup-Mod."
   },
   "minecraft.ecosystem.minebackupMod.title": {
     "message": "MineBackup-Mod"
@@ -597,7 +600,7 @@
     "message": "Back up your way"
   },
   "homepage.v2.featureBackupCopy": {
-    "message": "Save a full copy or capture changes. Choose Full, Smart or Rolling and a retention policy that fits your files."
+    "message": "Create independent archives with Full or save changes with Smart. Choose how many versions to keep for each source."
   },
   "homepage.v2.featureHistory": {
     "message": "History and recovery"

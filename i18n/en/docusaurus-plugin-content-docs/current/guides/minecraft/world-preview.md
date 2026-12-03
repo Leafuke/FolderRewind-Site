@@ -2,7 +2,7 @@
 sidebar_position: 15
 title: "World maps, history previews and comparisons"
 description: "Browse current and historical Minecraft Java worlds, compare versions on the map and use cave views, height slices, player navigation and region selection."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # World maps, history previews and comparisons
@@ -10,6 +10,10 @@ reviewed_baseline: "1.10-api3.17"
 Open MineRewind's world map to locate an old build, compare changes between backups or choose an area to protect.
 
 ![Compare world versions in the map workspace and inspect chunk changes.](/img/docs/v1-10-0/map-compare-110-en-light-1604.webp)
+
+## Open saves directly from disk
+
+Open **Tools → MineRewind → Browse a world map** and pick a local save or locate its world folder. To compare separate saves, open **Compare two saves** and choose the left and right inputs. For example, put a copy from before construction on the left and the finished build on the right. Select the same dimension and coordinates on both maps to see which chunks changed. You can do this before creating a project.
 
 ## Open a current world or historical backup
 
@@ -34,7 +38,7 @@ A partial backup's visible content follows its captured coverage. Read status an
 
 ## Select a backup region on the map
 
-In a workspace with region selection, draw an area and check its world, dimension and effective scope before using it in backup settings. The selection becomes the plugin's scope parameters, saved by project settings. See [selected-region backups](/docs/guides/minecraft/selected-region-backup).
+To use a selection for future backups, enable **Selected Minecraft regions** in project settings, then open **Select backup area on map…** from the corresponding world card. Review the dimension and files in scope before saving. See [selected-region backups](/docs/guides/minecraft/selected-region-backup) for an example.
 
 ## If loading needs attention
 

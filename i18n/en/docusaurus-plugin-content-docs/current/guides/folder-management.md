@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Manage folders and historical bindings"
 description: "Add and organize backup sources, edit ranges, rename folders and keep their historical source bindings."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Manage folders and historical bindings
@@ -18,6 +18,12 @@ Choose a backup project in management to add sources, inspect status and run bac
 Use Add folder for one directory, subdirectories or plugin discovery results. Check that source and archive locations do not overlap. Add a useful name and description; favorite a source for quick access from home.
 
 When editing its range, choose all content or relative inclusion rules and inspect the effective file preview. Names and paths can change, but another folder with the same name cannot replace source identity.
+
+## Verify a folder copy
+
+Find the source card on the Manage page. Its backup button updates just that source. Open the copy from the card, or select **Verify copy** in the copy menu to compare file contents across the selected scope. Reading a large folder can take some time.
+
+For example, you may have annotated a document on the external drive holding your copy. If the next update reports a conflict, open that document and save the annotations separately or merge them into the source. Once the source contains the text you want, choose **Resolve copy conflicts** and **Restore from source**. This replaces the selected **file in the copy**.
 
 ## Rename a folder
 

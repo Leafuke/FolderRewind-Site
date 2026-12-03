@@ -2,18 +2,26 @@
 sidebar_position: 3
 title: "Minecraft hot backup"
 description: "Prepare KnotLink and game components to coordinate saving and capture of a running Java world, choose consistency requirements and review backup results."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Minecraft hot backup
 
 Hot backup lets you save progress while playing. MineRewind identifies the active world and coordinates saving and capture with the game component.
 
+For the first-generation app, follow the [MineBackup in-game backup guide](../minebackup-v1/hot-backup.md).
+
 ## Prepare game integration
 
-Complete a backup and restore with the game closed first. Prepare [KnotLink](/docs/guides/minecraft/knotlink-mod) and the [game component](/docs/guides/minecraft/minebackup-mod) for your loader. Query runtime capabilities to check the connection and current-world commands.
+Run the Minecraft starter preset in FolderRewind settings, create a project for your Java world, and install the game mod for your loader. Open the world and use `/mb status` to check the project name and save path. [Preset and project setup](./quick-start.md) · [Mod installation](./minebackup-mod.md)
 
 Active-world detection combines a valid path with `session.lock` state. Manual backup, the default `Alt+Ctrl+S` and remote commands use the same task workflow.
+
+## Update a folder copy while playing
+
+Create a **Folder copy** project and bind a compatible MineBackup-Mod to that world. Run `/mb status` to check the folder, then start a manual backup in the desktop app. The game saves first. FolderRewind copies the files during the read window granted by the game. After the task completes, select **Open copy** in the project and check that the saved world is there. Once a manual update succeeds, you can also update this copy on a schedule.
+
+If the app reports an unbound world, an outdated mod or an expired read window, follow the prompt to bind the project or update the mod, or save and exit the world before updating the copy. To choose a dated restore point from inside the game, use a **Version history** project.
 
 ## Choose consistency requirements
 
@@ -26,13 +34,15 @@ The game component saves the world and reports status. The app then enumerates a
 
 ## Request and review a backup
 
-Use the app or send:
+In game chat, run `/mb backup Before rebuilding the village`. Wait for the success message and use `/mb list backups` to find the entry by comment.
+
+An external management panel using FolderRewind's parameterized KnotLink interface (v2) can query `GET_CAPABILITIES` for the `BACKUP` parameters and then send this request.
 
 ```text
 cmd=BACKUP;current_save=true;backup_mode=smart;from=panel;request_id=hot-001
 ```
 
-Query capabilities first and correlate the final result through `request_id`. Review the actual outcome in the [notification center](/docs/guides/notifications), expanding warnings to check the capture method used.
+Use `request_id` to look up the result from the panel. You can also expand the backup details in FolderRewind's [notification center](/en/docs/guides/notifications) to see the capture method and any warnings.
 
 For a new modpack, try an online backup, cancellation and historical restore, then inspect builds, entities and players in a world copy.
 

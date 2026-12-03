@@ -2,12 +2,20 @@
 sidebar_position: 16
 title: "Merge Minecraft worlds"
 description: "Merge Java world branches with MineRewind, choose Conservative or Terrain first, resolve chunk conflicts on the map and review the result."
-reviewed_baseline: "development-1.11-api3.19"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Merge Minecraft worlds
 
 Branches let you try a build, terrain changes or a different approach separately. To bring changes together, select MineRewind's Minecraft semantic merge in the merge workspace and work through the changes by world and chunk.
+
+## Merge terrain from two independent saves (experimental)
+
+Suppose you want a city from an old world at the same coordinates in another save. Open **Tools → MineRewind → Merge world terrain**. The tool uses the target world as its base and writes the result to a new directory. It keeps both original saves.
+
+1. Save and exit both worlds. Choose the save containing the city as the source and the world you want to play as the target. Select **Load both worlds**. The tool supports Java 1.20.4 and 26.1.2. Both saves must use the same supported data version and compatible Overworld layouts and data pack configurations.
+2. Select the chunks around the city. You can fill chunks that the target has never generated. Where both worlds have terrain, compare the maps and choose **Use source** or **Keep target**. Using the source replaces the whole chunk column, including underground blocks and points of interest. Players, ordinary entities and the world seed come from the target save.
+3. Select **Preview changes** and check how many chunks will be filled, replaced or kept. Confirm the output location and select **Create new world**. Open the result in a compatible game instance. Inspect walls and tunnels where they cross a chunk boundary, particularly when the two worlds have different seeds.
 
 ## Prepare both sides
 
@@ -41,8 +49,8 @@ After completion, inspect the target branch, historical version and world conten
 
 For map browsing and historical version comparisons, see [world map preview](/docs/guides/minecraft/world-preview).
 
-## Hand a divergent result back to another computer (1.11.0)
+## Hand a divergent result back to another computer {/* #hand-a-divergent-result-back-to-another-computer-1110 */}
 
-If both players continued offline from the same point, refreshing cloud history may reveal two tips. Choosing one side to continue preserves each side and its common base on separate branches. To combine content, open the branch comparison and review the three-way merge. A tip arriving during confirmation requires a fresh review.
+Suppose both players started with Friday's save. One extended the farm offline while the other built a railway. Refreshing cloud history can now show two versions descended from Friday. Choosing which to play next preserves both versions and their common starting point. To keep the farm and the railway together, compare each version with Friday's and follow the branch merge steps above. Review the choices again if another version arrives during confirmation.
 
 After applying the merge and inspecting the world, exit the game. Select the merged version and choose **Send this merge result**. The recipient can download and check that result once its handoff receipt appears. For the two-computer workflow, see [Minecraft quick start](/docs/guides/minecraft/quick-start).

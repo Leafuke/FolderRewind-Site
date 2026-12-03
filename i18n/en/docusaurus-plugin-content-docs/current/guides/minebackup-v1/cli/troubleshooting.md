@@ -1,12 +1,10 @@
 ---
 sidebar_position: 11
 title: CLI Troubleshooting
-description: Diagnose MineBackup 1.16.2 CLI issues by symptom, command, meaning, and next step
+description: Diagnose MineBackup CLI issues by symptom, command, meaning, and next step
 ---
 
 # CLI Troubleshooting
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 Diagnose in layers instead of deleting the Profile, History, or archives first:
 
@@ -48,7 +46,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
   profile diff --file server.json
 ```
 
-**Meaning**: the Manifest schema, UUIDs, cross-references, paths, or Profile migration state does not satisfy the current CLI.
+**Meaning.** Check the indicated schema field, UUID, reference, or path. An imported configuration may still need local path binding.
 
 **Next step**: follow the fields named in CLI diagnostics, preserve existing IDs and unknown fields, make the minimum change, and repeat validate → diff → apply dry-run → apply → doctor. Do not use prune to solve a schema error or mix legacy GUI/Special Config fields into a CLI Job.
 
@@ -231,17 +229,6 @@ Focus on `coldRestoreReady`, world occupancy, and the archive chain. Stop the se
 
 If the symptom is not covered here, preserve the raw JSON, exit code, stderr, Profile logs, and `doctor` output, then return to [Commands, JSON, and exit codes](/en/docs/guides/minebackup-v1/cli/reference).
 
-<span id="7-zip-is-unavailable" />
-<span id="a-systemd-timer-does-not-create-a-backup" />
-<span id="backup_failed" />
-<span id="cancelled" />
-<span id="invalid_profile--migration_required" />
-<span id="partial_success" />
-<span id="profile_busy" />
-<span id="restore-is-rejected" />
-<span id="restore_failed" />
-<span id="serve-will-not-start" />
-<span id="target_not_found" />
-<span id="tool_unavailable" />
-<span id="verification_failed" />
-<span id="world-is-missing" />
+## Cleanup failed for a source
+
+Inspect `retention status --config <ConfigId>`. Look at the protection reason, available space, and recovery path for the affected source in `data.sources`. Waiting for a new Full can be normal. A requested cleanup failure returns exit code 6, a partial failure across sources returns 10, and cancellation returns 9. [Preview cleanup](./backup-restore.md#retention)

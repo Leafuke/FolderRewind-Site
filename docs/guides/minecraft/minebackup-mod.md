@@ -1,128 +1,88 @@
 ---
 sidebar_position: 2
-title: MineBackup-Mod（模组化服务端联动）
-description: 当前 MineBackup-Mod 的安装、命令、热备份、热还原与专用服务端 Sidecar 说明
-reviewed_baseline: "1.10-api3.17"
+title: "MineBackup-Mod 游戏内备份与还原"
+description: "用聊天指令备份当前世界，选择项目和还原点，设置定时提醒，切换分支或上传备份，并配置模组专用服务器还原后的重启脚本。"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
-# MineBackup-Mod（模组化服务端联动）
-MineBackup-Mod 是 Minecraft 侧的联动模组，连接 MineBackup 或 FolderRewind 与游戏运行时。它负责游戏内命令、世界保存、热备份前协同、热还原前退出，以及还原后的自动重进。
+# MineBackup-Mod 游戏内备份与还原
 
-它不能单独运行：必须同时运行一个主程序，并通过 KnotLink 建立通信。
+MineBackup-Mod 让你直接在 Minecraft Java 版的聊天框里保存进度和回档。游戏会在备份前保存世界，房主电脑或专用服务器上的备份软件会把文件写到你选择的位置。
 
-## 它和其他组件如何分工
+<span id="它和其他组件如何分工" />
+<span id="支持范围" />
+<span id="安装前置" />
 
-- **MineBackup / FolderRewind**：保存归档、读取归档并执行实际备份/还原。
-- **MineRewind**：FolderRewind 的 Minecraft 专用扩展，负责存档发现、配置创建和当前世界热流程。
-- **MineBackup-Mod**：模组化服务端中的游戏内桥梁，负责保存、退出和重进。
-- **MineBackupPlugin**：Spigot/Paper 服务端的替代联动实现，不需要与本模组同时安装在同一类服务端上。
-- **Death Rewind**：在 MineBackup API v2 之上提供定时检查点和死亡界面回溯。
-- **Just Enough Accidents**：在 MineBackup API v2 之上提供事故检测和现场快照。
-- **KnotLink**：在主程序、Minecraft 扩展和游戏侧组件之间传输命令与状态。
+## 安装到托管世界的实例
 
-## 支持范围
+| 加载器 | 维护中的 Minecraft 版本 |
+| --- | --- |
+| Fabric | 1.21–1.21.8、1.21.11、26.1–26.1.2、26.2、26.3 |
+| NeoForge | 1.21–1.21.8、26.1–26.1.2 |
+| Forge | 1.20–1.20.4 |
 
-| 加载器 | Minecraft 版本 | 映射/运行说明 |
-| --- | --- | --- |
-| Fabric | 1.21 | Yarn |
-| Fabric | 1.21.9～1.21.11 | Mojang |
-| Fabric | 26.1～26.1.2 | 官方映射 |
-| Fabric | 26.2 | 官方映射 |
-| NeoForge | 1.21 | Parchment |
-| NeoForge | 26.1～26.1.2 | 官方映射 |
-| Forge | 1.20～1.20.4 | 官方映射 |
+1. Windows 用户先在 FolderRewind 中使用「Minecraft 入门预设」，再为正在玩的世界创建项目。想在聊天中按日期回档，请选「版本备份」。文件夹副本项目会更新保存的副本。也可以使用第一代 MineBackup，在首次设置向导中选择存档并安装 KnotLink。让备份软件在托管世界的机器上保持运行。[FolderRewind 快速开始](./quick-start.md) · [一代游戏绑定指南](../minebackup-v1/knotlink-integration.md) · [下载 MineBackup](https://github.com/Leafuke/MineBackup/releases)
+2. 下载对应的模组 JAR。单机或开放局域网时，把它放进房主游戏实例的 `mods` 目录。专用服使用服务端的 `mods` 目录。Fabric 同时安装匹配的 Fabric API。Spigot 或 Paper 使用 MineBackupPlugin。[模组下载](https://github.com/Leafuke/MineBackup-Mod/releases) · [Spigot/Paper 指南](./minebackup-plugin.md)
+3. 进入世界后执行 `/mb status`。查看项目名和来源目录，确认它们对应你刚打开的存档。有浏览权限的访客也能用原版客户端查看聊天备份列表。在访客客户端安装模组后，可以打开设置、查看带日期和备注的指令补全，并在房主还原后自动重连 LAN。
 
-版本号和 JAR 下载以 [MineBackup-Mod Releases](https://github.com/Leafuke/MineBackup/releases) 或对应模组发布页为准。Windows 用户通常使用 [FolderRewind](https://apps.microsoft.com/detail/9nwsdgxdqws4) + [MineRewind](https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases)；其他平台也可以使用 [MineBackup 主程序](https://github.com/Leafuke/MineBackup/releases)。
+<span id="游戏内命令" />
+<span id="热备份流程" />
 
-## 安装前置
+## 备份当前世界并选定项目
 
-1. 安装 MineBackup，或安装 FolderRewind 与 MineRewind。
-2. 安装 [KnotLink 服务端](https://github.com/KnotLink-Protocol/KnotLinkService/releases)。Windows 上需要让它提供本机通信端点 `127.0.0.1:6372/6376`；Linux/macOS 的通信方式以对应发布说明为准。
-3. 下载与你的加载器、Minecraft 版本匹配的 MineBackup-Mod JAR。
-4. 单人/LAN 场景放入客户端 `mods`；专用模组化服务端场景放入服务端 `mods`，客户端是否安装取决于你要使用的客户端功能。
-5. 同时启动主程序和 Minecraft，再先完成一次测试备份。
+例如，出发去末地前输入 `/mb backup 准备打末影龙`。如果只有一个项目匹配，备份会直接开始。有多个项目时，聊天会列出软件、项目和备份范围。点击想用的项目，模组就会带上原备注继续备份。聊天选项有效两分钟。如果提示权限不足，请房主或管理员选定项目后再执行备份。
 
-Spigot/Paper 服务端使用 [MineBackupPlugin（Spigot/Paper 联动插件）](/docs/guides/minecraft/minebackup-plugin)。
+看到成功消息后，运行 `/mb list backups`，按日期和备注找到这次备份。把鼠标移到条目上可以看到归档名称。若软件报告文件没有变化，就沿用上一次的还原点。
 
-## 游戏内命令
+本次选择对当前世界会话中的所有玩家有效。希望下次开服也使用同一项目时，执行 `/mb status`，用列表给出的候选键执行 `/mb status fix <候选键>`。要临时改选，用 `/mb status select <候选键>`。要解除固定，用 `/mb status ask`。定时备份遇到多个匹配项目时会等到下个计划时间，服主可以提前固定项目。[完整指令速查](https://github.com/Leafuke/MineBackup-Mod/blob/main/README-zh.md#指令参考)
 
-所有命令都需要权限：专用服务器通常要求 OP；单人世界由世界所有者使用。
+<span id="热还原流程" />
 
-| 命令 | 参数 | 说明 |
-| --- | --- | --- |
-| `/mb save` | 无 | 保存全部玩家和全部已加载世界，效果接近 `/save-all` |
-| `/mb backup` | `[注释]` | 备份当前世界，可附加注释 |
-| `/mb restore` | `[文件名]` | 还原当前世界；省略文件名时由所连接后端解析目标 |
-| `/mb confirm` | 无 | 立即确认倒计时中的还原 |
-| `/mb stop` | 无 | 取消尚未提交的还原倒计时 |
-| `/mb list backups` | `[current [页码]]` | 显示当前世界可交互的分页归档列表 |
-| `/mb list configs` | 无 | 列出主程序配置及 ID |
-| `/mb list folders` | `<config_id>` | 列出配置中的文件夹 |
-| `/mb list backups` | `<config_id> <folder>` | 列出指定目标归档 |
-| `/mb target backup` | `<config_id> <folder> [注释]` | 备份非当前世界目标 |
-| `/mb target restore` | `<config_id> <folder> <文件名>` | 单机/LAN 下还原非当前世界目标 |
-| `/mb auto start` | `<分钟>` | 启动当前世界定时备份 |
-| `/mb auto stop` | 无 | 停止当前世界定时备份 |
-| `/mb help` | `[指令]` | 显示帮助和示例 |
+## 从聊天列表还原世界 {/* #restore-world */}
 
-`/mb list backups` 的当前世界列表包含时间、注释和可点击的 `[还原]` 按钮。所有目标还原都受当前操作门和权限约束；专用服务器不会接受任意目标还原。
+1. 先用测试存档试一次。完成备份后在世界里放一个方块，再执行 `/mb list backups`。找到放方块之前的记录，点击该行的「还原」。专用服首次还原前，请先配置下文的启动脚本。
+2. 默认有 10 秒倒计时。选错了就输入 `/mb stop` 取消，想立即开始可用 `/mb confirm`。提交后，模组保存并关闭世界，让备份软件恢复选中的版本。
+3. 单机或 LAN 房主会在备份软件允许重开世界后重新进入。回到刚才的位置，检查方块是否已恢复到备份时的状态。专用服玩家请等服务器重新启动后再加入。
 
-## 热备份流程
+## 设置自动备份或提醒
 
-当主程序需要在世界仍运行时备份，模组会：
+输入 `/mb auto start 30 backup`，当前世界就会每 30 分钟自动备份。想自己决定动手的时机，可以用 `/mb auto start 30 remind`。到点后，在线玩家会看到提醒，有备份权限的玩家可以点击「立即备份」。用 `/mb auto status` 查看下次执行时间，用 `/mb auto stop` 停止计划。计划保存在存档目录外，回档后继续生效。
 
-1. 接收热备份请求。
-2. 执行完整世界保存。
-3. 在备份窗口内冻结自动保存。
-4. 回传世界已经保存的信号。
-5. 让主程序执行备份。
-6. 备份完成后解除冻结。
+装有模组的客户端可以用 `/mbconfig` 打开设置。房主在「常规 → 当前世界自动化」调整计划，在「常规 → 联动状态」查看或改选项目。服主可在 `config/minebackup.properties` 中设置 `automation.joinStatusNotification.mode`。默认的 `ALWAYS` 会在玩家加入时显示计划状态。选择 `ENABLED_ONLY` 可只在启用备份或提醒时显示，`NEVER` 可关闭入服通知。手动修改文件后请重开世界或重启服务器。
 
-冻结具有超时保护。遇到通信或权限故障时，按任务诊断检查组件与存档，再测试一次备份和还原。
+单机和 LAN 房主可以直接使用管理指令。专服默认需要 OP 等级 2。Fabric 1.21.11、Fabric 26.x 及 NeoForge 26.1 也支持按指令权限节点授权。改选项目同时需要浏览和目标还原权限，上传和拉取云历史可以分别授权。玩家可用 `/mb help` 查看自己的可用指令。
 
-## 热还原流程
+## 通过备份备注找回进度
 
-当前世界热还原会经历：
+例如，准备改建村庄时，先运行 `/mb backup 改建村庄前`，等游戏报告备份完成。在 `/mb list backups` 打开的当前分支列表中核对备注和时间。支持命令补全的客户端也可以在输入 `/mb restore` 或 `/mb cloud upload` 时按备注筛选。确定要还原时，请先读确认消息，核对将被替换的世界，再确认还原。
 
-1. 握手和最低版本检查。
-2. 保存并退出当前世界/会话。
-3. 等待世界文件释放。
-4. 还原后端选择的版本或指定归档。
-5. 接收还原终态。
-6. 自动重进或返回重进结果。
+## 浏览分支与使用云备份
 
-本流程会改变正在使用的世界。首次使用时必须在测试世界完成一次完整“备份—还原—重进”演练，并保留一份可独立还原的完整归档。
+在支持分支的 FolderRewind 版本项目中，`/mb list backups` 默认显示活动分支。想查看另一个分支的进度时，可以在列表里切换浏览范围，其他玩家看到的列表不受影响。如果点击那个分支的一条记录进行还原，确认框会指出要覆盖的世界和将保留的活动分支。
 
-## 专用服务端 Sidecar 还原
+要继续在另一个分支上玩，先执行 `/mb checkout` 查看分支，再用 `/mb checkout <分支名>` 预览。核对分支名、目标版本和未备份改动的安全快照提示，再点击确认。世界会保存、关闭并按所选分支重开。
 
-当前模组化专用服务端还原由内置纯 JDK Sidecar 负责安全交接，不需要额外安装 MineBackupPlugin。默认配置如下：
+先在备份软件中配置云存储。用 `/mb cloud upload` 打开列表并选择要上传的版本。要查看其他设备已发布的历史，执行 `/mb cloud sync-history`，游戏可以继续运行。如果记录标明文件尚未就绪，请先在备份软件中准备该版本的文件，再还原。用受理消息里的标识执行 `/mb cloud status <后端域> <任务编号>` 可查看原任务的结果。
+
+<span id="专用服务端-sidecar-还原" />
+
+## 配置专用服还原后的重启 {/* #server-restore */}
+
+在服务端打开 `config/minebackup.properties`，填写平时启动这个服务器所用的脚本。例如，Windows 服务器的启动脚本位于工作目录下的 `run.bat`，可以这样设置：
 
 ```properties
 dedicatedRestore.mode=SIDECAR
-dedicatedRestore.restartScript=
-dedicatedRestore.sidecarStartTimeoutSeconds=5
-dedicatedRestore.worldReleaseTimeoutSeconds=8
-dedicatedRestore.operationTimeoutSeconds=3600
+dedicatedRestore.restartScript=run.bat
 ```
 
-还原时，模组会先验证重启脚本、会话目录和操作状态，再保存所有玩家，写入交接文件并启动 Sidecar。Sidecar 会确认已经订阅 KnotLink、等待父 JVM 退出、连续确认世界文件释放，最后只在收到主程序明确成功/失败/取消终态后执行一次重启脚本。
+Linux 或 macOS 可以填写 `run.sh`。也可以指定绝对路径。留空时，工作目录中须恰有一个可识别的脚本。Windows 会查找 `start.bat`、`start.cmd`、`run.bat`、`run.cmd`，Linux 和 macOS 会查找 `start.sh`、`run.sh`。重启服务器使配置生效，并关闭托管面板的「进程退出即重启」，以免服务器在备份软件写入世界时抢先启动。
 
-未知结果、断连或超时会让服务端保持离线，不会把静默当成安全成功。不要同时使用会在 JVM 退出后立即重启的面板或 wrapper。
+使用 `/mb restore` 还原当前世界时，模组会检查脚本并保存世界。内置的辅助进程 Sidecar 确认可以接手后，模组才会停服。Sidecar 等待原进程退出并连续三次确认文件已释放。备份软件确认磁盘结果并允许重开后，Sidecar 最多启动一次脚本。专服切换分支也使用这个脚本。
 
-## 常见边界
+<span id="常见边界" />
 
-- 主程序未运行或 KnotLink 未建立时，游戏内命令会报告通信失败。
-- 指定归档文件必须真实存在。
-- 热还原依赖模组握手、世界退出和文件释放超时。
-- 专用服务端还原成功后，重启脚本只负责重新启动服务端；玩家需要等待服务端起来后重新连接。
-- `Death Rewind` 和 JEA 共享 MineBackup 的归档保留策略，不能提供独立的永久保护槽位。
+如果看到 `UNCERTAIN`，请保持服务器离线，在备份软件里按原任务编号检查还原或回滚结果，确认世界可以打开后再启动。看到 `RESTART_STARTED` 时，脚本已经启动，玩家可以在新服务端日志显示启动完成后加入。[排查连接与还原问题](./troubleshooting.md)
 
 ## 相关文档
 
-- [Minecraft 专题总览](/docs/guides/minecraft/overview)
-- [MineBackupPlugin（Spigot/Paper 联动插件）](/docs/guides/minecraft/minebackup-plugin)
-- [Death Rewind（死亡回溯）](/docs/guides/minecraft/death-rewind)
-- [Just Enough Accidents（险兆备份）](/docs/guides/minecraft/just-enough-accidents)
-- [KnotLink 与联动模组](/docs/guides/minecraft/knotlink-mod)
-- [热备份机制详解](/docs/guides/minecraft/hot-backup)
-- [热还原机制详解](/docs/guides/minecraft/hot-restore)
+[热备份](./hot-backup.md) · [热还原与玩家保留](./hot-restore.md) · [Death Rewind 死亡回溯](./death-rewind.md) · [Just Enough Accidents 险兆备份](./just-enough-accidents.md)

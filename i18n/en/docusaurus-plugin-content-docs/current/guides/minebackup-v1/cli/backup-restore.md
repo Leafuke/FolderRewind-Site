@@ -1,12 +1,10 @@
 ---
 sidebar_position: 5
 title: Backup, History, Verify, and Restore
-description: Use MineBackup 1.16.2 CLI for Backup, History, Verify, Restore dry-runs, and cold restores
+description: Use MineBackup CLI for Backup, History, Verify, Restore dry-runs, and cold restores
 ---
 
 # Backup, History, Verify, and Restore
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 After the Profile has passed `profile apply` and `doctor`, use this task flow to complete the first verifiable loop:
 
@@ -34,20 +32,24 @@ minebackup-cli --data-dir "$PROFILE" --json config list
 
 Record the `configId` you will use. Do not guess it from the Manifest name, array order, or a screenshot; use the canonical UUID returned by the CLI.
 
+Set `CONFIG` to the returned UUID before continuing.
+
 ## 2. Find the World
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json world list \
-  --config <ConfigId>
+  --config "$CONFIG"
 ```
 
 Record the relative path returned by the CLI. `--world` accepts the canonical relative path from the Config, such as `world` or `world_nether`; it does not accept a display name, numeric index, or absolute path.
+
+Set `WORLD` to the relative path shown above.
 
 ## 3. Run Backup
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --comment "before upgrade"
 ```
 
@@ -57,7 +59,7 @@ Direct `backup` and a Job Backup Step share change detection, SkipIfUnchanged, S
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
 History records the archive chain, metadata, and local-file relationships. History is not the archive itself; disaster recovery must preserve metadata with the archives instead of copying one `.7z` file alone.
@@ -66,7 +68,7 @@ History records the archive chain, metadata, and local-file relationships. Histo
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
+  --config "$CONFIG" --world "$WORLD" --latest
 ```
 
 `--latest` selects only the newest local History record whose archive actually exists. Verify checks the archive chain and package contents. A successful Verify is stronger evidence of recoverability than a Backup command that merely returned exit code 0.
@@ -77,7 +79,7 @@ Make `verify --latest` and the Restore dry-run below part of a regular recovery 
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --latest --mode clean --dry-run
 ```
 
@@ -85,8 +87,8 @@ The dry-run plans the complete restore chain, validates metadata, and tests each
 
 ### `clean` and `overwrite`
 
-- **`clean`** switches the target world to a same-filesystem snapshot, restores the archive chain, and applies the preserve rules. It is the better default when the goal is to make the target match the archive, but it handles content outside the chain.
-- **`overwrite`** overlays the archive chain without deleting existing files that are absent from the archive and does not promise a complete rollback. Use it only when retaining extra target files is intentional.
+- **`clean`** builds a fresh tree from the archive chain, applies the preservation rules, and verifies it before replacing the idle world.
+- **`overwrite`** first copies the current tree, applies the archive chain to the copy, then verifies and installs the result. Current-only files outside the archive can remain.
 
 Neither mode bypasses world-occupancy protection. A normal CLI restore is a cold restore: stop the Minecraft server and any process holding the world, then run `doctor` and confirm `coldRestoreReady=true`.
 
@@ -102,7 +104,7 @@ After the cold-restore conditions are confirmed, the command shape is:
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --latest --mode clean --confirm
 ```
 
@@ -125,13 +127,13 @@ Keep these artifacts instead of deleting the Profile, History, or archives:
 
 Then use [CLI troubleshooting](/en/docs/guides/minebackup-v1/cli/troubleshooting) to work from scheduler → CLI → Job → Config → World → archive.
 
-<span id="1-find-the-config" />
-<span id="2-find-the-world" />
-<span id="3-run-backup" />
-<span id="4-inspect-history" />
-<span id="5-verify-the-latest-archive" />
-<span id="6-restore-dry-run" />
-<span id="7-real-restore-a-separate-high-risk-operation" />
-<span id="clean-and-overwrite" />
-<span id="coldrestoreready-and-serve" />
-<span id="what-to-preserve-when-something-fails" />
+## Preview local cleanup {/* #retention */}
+
+Set `CONFIG` to the ID from `config list` and `WORLD` to a relative path from `world list`. Use the same absolute profile path throughout.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json retention run --config "$CONFIG" --world "$WORLD" --dry-run
+minebackup-cli --data-dir "$PROFILE" --json retention status --config "$CONFIG"
+```
+
+The first command previews eligible archives. The second reads the latest report. Its `data.sources` contains the verified restore points and actual reclamation results for each source. If dependencies prevent removal, add `--compact` to the preview to estimate the cost of rewriting the chain. Replace `--dry-run` with `--confirm` when ready to apply the plan. History reflects any new archive filenames.

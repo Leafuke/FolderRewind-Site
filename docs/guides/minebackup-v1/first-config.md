@@ -1,12 +1,10 @@
 ---
 sidebar_position: 4
 title: 创建第一套配置
-description: 基于 MineBackup 1.16.2 配置模型设置路径、世界、压缩和备份策略，从零搭建第一套备份方案
+description: 基于 MineBackup 配置模型设置路径、世界、压缩和备份策略，从零搭建第一套备份方案
 ---
 
 # 创建第一套配置
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 MineBackup 把每个备份任务组织成一套独立的普通配置。配置包含来源世界、备份根目录、压缩参数、备份模式、过滤规则、保留策略和可选的云/热备份设置。
 
@@ -26,11 +24,13 @@ MineBackup 把每个备份任务组织成一套独立的普通配置。配置包
 
 ![基岩版存档名称演示](/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg)
 
-向导支持自动选择常见 Java/基岩版路径，也可以点击文件夹选择器手动指定。只要目标是普通文件夹，MineBackup 也可以备份非 Minecraft 数据。
+向导会扫描常用存档位置以及 HMCL、Prism Launcher 和 Modrinth App 等实例。如果没有找到存档，可以使用“手动添加”。备份普通文件夹时可以使用高级选项。
 
 ![PCL2寻存档](/img/docs/guides/minebackup-v1/pcl-to-find.gif)
 
 完成选择后执行扫描，确认至少有一个目标世界，并检查世界名称和描述是否正确。
+
+勾选需要备份的实例。确认后，每个实例都会生成独立的备份配置与备份子目录。
 
 ## 第二步：指定备份根目录
 
@@ -64,7 +64,7 @@ MineBackup 会按世界建立归档子目录，并在备份根目录的 `_metada
 | `zipPath` | 用户指定的压缩程序路径，可留空让程序探测 |
 | `zipFormat` / `zipMethod` / `zipLevel` | 归档格式、压缩方法和等级 |
 | `backupMode` | Full、Smart 或 Overwrite |
-| `keepCount` | 自动保留的备份数量；`0` 表示不限制数量 |
+| `keepCount` | 每个来源保留的本地可还原版本数；依赖归档可能使文件数超过此值。 |
 | `skipIfUnchanged` | 没有变化时跳过重复备份 |
 | `maxSmartBackupsPerFull` | Smart 链达到该数量后建立新的 Full 基线 |
 | `backupBefore` | 还原前先建立兜底备份 |
@@ -97,11 +97,3 @@ MineBackup 会按世界建立归档子目录，并在备份根目录的 `_metada
 - 7-Zip 探测成功。
 - 保存配置后重启程序，配置仍然存在。
 - 下一步可以执行[首次备份](/docs/guides/minebackup-v1/first-backup)。
-
-<span id="关键配置项" />
-<span id="多配置与待绑定配置" />
-<span id="完成标准" />
-<span id="推荐的第一套参数" />
-<span id="第一步定位存档根目录" />
-<span id="第三步配置压缩与性能" />
-<span id="第二步指定备份根目录" />

@@ -2,12 +2,12 @@
 sidebar_position: 2
 title: "首次备份"
 description: "添加测试文件夹，创建 FolderRewind 备份项目并选择独立备份位置，保存第一个完整版本，再从历史与任务结果中检查。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # 首次备份
 
-先用几个测试文件走完流程。第一次备份完成后，你会得到一个可以从历史中找回的完整版本。
+先用几个测试文件建立「版本备份」项目，练习找回修改前的文件。如果只需要一份能直接打开的资料，可以在创建时选择「文件夹副本」。
 
 ## 1. 准备文件夹与备份位置
 
@@ -15,7 +15,7 @@ reviewed_baseline: "1.10-api3.17"
 
 ## 2. 创建项目
 
-从“新建备份项目”进入，填写名称，选择普通文件夹类型，添加来源和备份位置。Minecraft 项目可从[自动发现存档](/docs/guides/minecraft/quick-start)进入。
+从「新建备份项目」进入，选择普通文件夹，添加测试文件夹作为来源。选择「版本备份」，核对项目名称和备份位置。比如上午保存一版文档，下午改写后再备份，历史里就能找到上午的内容。Minecraft 世界可以从[存档发现](/docs/guides/minecraft/quick-start)进入。
 
 ![创建前检查项目名称、来源与备份位置。](/img/docs/v1-9-6/creation-review-zh-light-1604.webp)
 

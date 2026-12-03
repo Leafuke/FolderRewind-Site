@@ -1,12 +1,10 @@
 ---
 sidebar_position: 18
 title: 故障排查
-description: 按配置档、备份链、还原、自动化、联动与云归档定位 MineBackup 1.16.2 问题
+description: "按实际故障检查 MineBackup 的配置档、压缩工具、世界绑定和云连接，并找出智能备份链缺少的归档或元数据。"
 ---
 
 # 故障排查
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 先确定问题发生在哪一层，再一次只改变一个变量。排查过程中优先保留配置档、备份包和日志，不要为了“重置”直接删除正在使用的目录。CLI/headless 的命令失败、`profile_busy`、JSON 输出、退出码、serve IPC 和系统调度问题请先看 [CLI 故障排查](/docs/guides/minebackup-v1/cli/troubleshooting)；本页保留 GUI、迁移、云归档和旧运行模式的排查边界。
 
@@ -21,7 +19,7 @@ description: 按配置档、备份链、还原、自动化、联动与云归档�
 
 ## 1. 启动到了错误的配置档
 
-1.16.2 的配置和历史不一定在 EXE 旁边。先确认：
+此配置档中的配置和历史不一定在 EXE 旁边。先确认：
 
 - 是否带有 `--data-dir <absolute path>`；
 - Windows/AppImage 旁是否存在 `portable.flag`；
@@ -38,24 +36,13 @@ description: 按配置档、备份链、还原、自动化、联动与云归档�
 
 ## 3. 游戏运行中备份失败
 
-普通备份面对文件占用或世界仍在写入时可能失败。先验证退出游戏后的普通 Full 备份：
+先保存并退出测试世界，在桌面端备份一次。若离线备份成功，使用“检查游戏联动”和游戏内 `/mb status` 查看绑定的后端与项目。检查归档目录冲突、权限以及保存步骤是否完成。服务端插件若提示无法冻结写入，应停服后备份。
 
-- 如果普通备份也失败，检查世界路径、权限、磁盘、压缩工具和过滤规则。
-- 如果普通备份成功，再检查 KnotLink v2、MineBackup-Mod 版本、快照目录和游戏保存/退出流程。
-- 热备份是尽力而为的联动流程；握手失败、版本不兼容或超时可能回退普通备份，不应把它当作无条件的一致性保证。
+<span id="4-smart-无法创建或提示链异常" />
 
-热还原必须在测试世界完整演练。保存、退出、等待文件释放、还原和重新进入任一步骤中断，都可能留下需要人工确认的状态。
+## 4. Smart 链不完整
 
-## 4. Smart 无法创建或提示链异常
-
-Smart 依赖 `_metadata/<world>/state.json`、`records/*.json`、Full 基线和当前归档仍然存在。检查：
-
-- 最近的 Full 和其 Smart 归档是否真的在 `backupPath`；
-- 元数据中的 `BasedOnFullBackup` / `PreviousBackupFileName` 是否仍能指向归档；
-- 是否手动移动、重命名或只删除了部分归档；
-- 是否刚完成 1.15 迁移、迁移状态为 `Degraded`/`Failed`，或达到了 Smart 链长度上限。
-
-元数据缺失、基线丢失、迁移降级或链不完整时，MineBackup 会安全地建立新的 Full，不要手工拼接旧记录。确认新 Full 成功后，再启用 Smart；`keepCount` 和 `maxSmartBackupsPerFull` 的作用见[备份模式](/docs/guides/minebackup-v1/backup-modes)。
+从历史中确认归档位置，查找所需 Full、增量归档和 `_metadata` 记录。如果历史显示“仅云端”，先下载缺失的链，再执行校验。从其他机器复制的历史需要绑定到本机世界。[导入历史](./history-and-restore.md)
 
 ## 5. 还原后状态不符合预期
 
@@ -68,24 +55,17 @@ Smart 依赖 `_metadata/<world>/state.json`、`records/*.json`、Full 基线和�
 
 还原前启用 `backupBefore` 并不能替代测试世界。世界正在运行时先退出并等待文件释放；还原外部归档或部分归档前，先把目标目录和还原前备份点记录清楚。
 
-## 6. 自动任务或 Special Config 没有执行
+<span id="6-自动任务或-special-config-没有执行" />
 
-按以下顺序检查：
+## 6. 定时备份没有执行
 
-- 普通配置的 `backupOnGameStart` 针对检测到的游戏会话开始，不是应用启动；退出时停止自动备份是全局行为。
-- 统一任务是否启用、目标配置/世界索引是否有效、触发方式是 Once、Interval 还是 Scheduled。
-- Sequential 与 Parallel 是否造成相同世界、备份目录、磁盘或外部命令竞争。
-- Special Config 是否使用稳定 `SpecialConfigId`，以及 `autoExecute`、`runOnStartup`、`exitAfterExecution` 是否组合成了预期流程。
-- Command 任务在 Windows 使用 `cmd.exe`，在 Linux/macOS 使用 `/bin/sh`；不要把批处理语法、路径格式或 PowerShell 命令直接当作跨平台脚本。
-- `Script` 仍未实现，不要把它当作已启用的脚本任务。
+检查定时器使用的账户、配置档绝对路径和 JobId。用同一账户手动执行一次该作业并查看退出码。以前的 Special Config 需要[改建为作业](./special-mode.md)。
 
-先关闭并行任务，用一次 Once 任务复现，结合 Debug 日志查看触发、进程退出码和任务目标。
+<span id="7-knotlink-联动失败" />
 
-## 7. KnotLink 联动失败
+## 7. 游戏联动失败
 
-确认 MineBackup-Mod 至少为 `3.0.0`，KnotLinkService 至少为 `3.2.0.0`，并按平台确认端点：Windows 默认回环端口为 6370（主服务）和 6378（相关服务）。请求必须使用严格的 `key=value;key2=value2` 格式；会改变状态的请求需要 `from` 和 `request_id`。
-
-不要继续尝试旧位置参数、旧别名或自由文本命令。先用“检查端点/版本”确认能力，再观察 `request_id` 对应的事件；协议开发细节请看[插件文档](/docs/plugins/knotlink-commands)，MineBackup 使用示例见 [KnotLink v2 联动](/docs/guides/minebackup-v1/knotlink-integration)。
+用 `serve status` 或桌面的“检查游戏联动”确认监听状态，然后在世界中用 `/mb status` 检查来源目录与目标是否匹配。只支持 v2 的组件无法绑定到当前主程序。还原结果待核对时，保留操作 ID 和日志，确认世界状态后再重开。[游戏联动](./knotlink-integration.md)
 
 ## 8. 云归档或 rclone 失败
 
@@ -97,33 +77,18 @@ Smart 依赖 `_metadata/<world>/state.json`、`records/*.json`、Full 基线和�
 
 详细步骤见[云归档](/docs/guides/minebackup-v1/cloud-archive)。
 
-## 9. 1.15 迁移显示 Pending、Degraded 或 Failed
+<span id="9-115-迁移显示-pendingdegraded-或-failed" />
 
-不要删除旧配置或历史来“跳过”迁移。打开迁移摘要和[配置档与迁移](/docs/guides/minebackup-v1/data-and-migration)：
+## 9. 原有配置档或历史无法读取
 
-- `Pending` 通常表示配置身份事务尚未完成，依赖的历史、世界或云写入被门禁保护。
-- `Degraded` 表示可识别数据已迁移但无法完整重建；相关世界下一次备份会建立安全 Full。
-- `Failed` 表示读取、快照、提交或验证失败，源文件应仍然保留。
+先确认打开的是原来的配置档，并保留原件。旧格式需要在过渡版本完成转换，包括已使用的云端仓库。请按[旧格式升级步骤](./data-and-migration.md#upgrade)处理，再导入历史。
 
-先检查日志中给出的快照路径和错误，再重试迁移单元。迁移完成后对测试世界做 Full 和还原闭环。
+<span id="10-旧-windows-服务问题" />
 
-## 10. 旧 Windows 服务问题
+## 10. Windows 留有旧服务
 
-1.16.2 不能安装或启动 Service Mode。只使用[旧 Windows 服务清理](/docs/guides/minebackup-v1/service-mode)页签检查并清理通过验证的旧服务；非 Windows 没有该清理能力。不要用 `--service` 或绕过验证的服务管理命令来修复当前版本。
+先查看服务属性中的程序和参数，确认服务的归属。新部署使用任务计划程序运行 CLI；旧服务的确认和处理见[旧 Windows 服务](./service-mode.md)。
 
 ## 提交诊断信息前
 
-临时启用 Debug，复现一次，导出 **Export Diagnostics**，打开文件确认已脱敏，然后提供：MineBackup 版本、平台、profile mode、相关配置/世界、操作时间、最短复现步骤和 `request_id`。不要上传本地轮转日志中的凭据、远端认证信息或未经检查的路径。
-
-<span id="1-启动到了错误的配置档" />
-<span id="10-旧-windows-服务问题" />
-<span id="2-找不到-7-zip-或备份立即失败" />
-<span id="3-游戏运行中备份失败" />
-<span id="4-smart-无法创建或提示链异常" />
-<span id="5-还原后状态不符合预期" />
-<span id="6-自动任务或-special-config-没有执行" />
-<span id="7-knotlink-联动失败" />
-<span id="8-云归档或-rclone-失败" />
-<span id="9-115-迁移显示-pendingdegraded-或-failed" />
-<span id="提交诊断信息前" />
-<span id="最短排查路径" />
+临时启用 Debug，复现一次，导出 **Export Diagnostics**，打开文件确认已脱敏，然后提供：MineBackup 版本、平台、profile mode、相关配置/世界、操作时间、最短复现步骤和 操作 ID。不要上传本地轮转日志中的凭据、远端认证信息或未经检查的路径。

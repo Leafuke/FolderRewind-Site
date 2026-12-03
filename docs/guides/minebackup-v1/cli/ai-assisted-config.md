@@ -1,12 +1,10 @@
 ---
 sidebar_position: 3
 title: 使用 AI 生成配置
-description: MineBackup 1.16.2 命令行配置中使用人工智能助手的安全规则、隐私边界和人工校验流程
+description: "为 MineBackup 服务器生成或审阅配置清单时可复制的提示词，涵盖真实路径、作业步骤、清单校验、还原与整理预演。"
 ---
 
 # 使用 AI 生成配置
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 > **AI 是可选的配置助手，不是 MineBackup 配置验证器。** 以 CLI 的验证结果为准；任何 AI 输出都必须回到 `profile validate`、`profile diff`、`profile apply --dry-run`、`profile apply` 和 `doctor`。
 
@@ -24,6 +22,8 @@ description: MineBackup 1.16.2 命令行配置中使用人工智能助手的安�
 通常只需要告诉 AI 操作系统、世界路径、备份目录、Profile 路径和希望采用的备份策略。提示词中的路径示例请替换成你自己的值；不要让 AI 猜路径。
 
 :::
+
+需要整理备份时，让助手先用选中的 ConfigId 与世界相对路径生成预览命令。查看报告后再决定是否执行。[预览与报告示例](./backup-restore.md#retention)
 
 ## 三种使用方案
 
@@ -64,7 +64,7 @@ minebackup-cli --json profile init --output server.json
 然后把完整 `server.json` 和不含秘密的环境信息一起交给 AI，使用下面的提示词：
 
 ```text
-你是一名 MineBackup 1.16.2 Headless CLI 配置助手。
+你是一名 MineBackup Headless CLI 配置助手。
 
 你的任务是根据我的服务器环境，修改由
 `minebackup-cli profile init`
@@ -198,7 +198,7 @@ world_the_end
 只有在没有官方模板，或你确实需要从零开始时才使用此方案：
 
 ```text
-你是一名 MineBackup 1.16.2 Headless CLI 配置生成助手。
+你是一名 MineBackup Headless CLI 配置生成助手。
 
 我要从零创建一个 MineBackup Profile Manifest（schemaVersion 1），用于无图形界面的 Minecraft Server。
 
@@ -206,7 +206,7 @@ world_the_end
 
 必须遵守以下规则：
 
-1. 只生成 MineBackup 1.16.2 CLI 支持的 Profile Manifest schema v1 字段，不要发明字段。
+1. 只生成 MineBackup CLI 支持的 Profile Manifest schema v1 字段，不要发明字段。
 2. 最外层结构使用：
    - `schemaVersion`
    - `profile`
@@ -328,7 +328,7 @@ backupRoot：
 把原始 CLI 输出完整保留，包括退出码；不要只复制 AI 自己的总结：
 
 ```text
-你是一名 MineBackup 1.16.2 CLI Profile Manifest 排错助手。
+你是一名 MineBackup CLI Profile Manifest 排错助手。
 
 我已经有一份 Manifest，但 `profile validate`、`profile diff`、`profile apply --dry-run` 或 `doctor` 中至少一个步骤出现了问题。
 
@@ -414,9 +414,3 @@ CLI 命令和原始输出：
 6. 首次流程不使用 prune，不执行确认后的真实 restore。
 
 如果 CLI 输出与 AI 的判断冲突，以 CLI 错误、退出码和 `doctor` 结果为准，并保留原始 JSON 继续排查。
-
-<span id="prompt-1推荐修改官方模板" />
-<span id="prompt-2从零生成-manifest" />
-<span id="prompt-3审计和修复已有-manifest" />
-<span id="三种使用方案" />
-<span id="使用-ai-后的最低检查" />

@@ -1,12 +1,10 @@
 ---
 sidebar_position: 8
 title: History and Restore Strategy
-description: History maintenance, important markers, deletion choices, and recovery decisions in MineBackup 1.16.2
+description: History maintenance, important markers, deletion choices, and recovery decisions in MineBackup
 ---
 
 # History and Restore Strategy
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 History is the traceability layer of a backup. It is more than an archive list: it combines world, configuration, time, type, comment, local-file status, and cloud-copy status into a recovery entry.
 
@@ -70,9 +68,6 @@ If metadata synchronization is partial, the archive may have uploaded successful
 - Check whether a later Smart archive still depends on an item before deleting it.
 - After enabling cloud archive, rehearse upload → download → local restore once.
 
-<span id="cloud-history" />
-<span id="decide-before-restoring" />
-<span id="deletion-modes" />
-<span id="habits-that-preserve-recovery" />
-<span id="maintenance-actions" />
-<span id="what-history-shows" />
+## Import history on another machine
+
+Copy the archives and `_metadata`, configure the local save and backup roots on the destination, then import the exported history JSON in the desktop app. Assign each source group to its local world. Review additions, duplicates, skips, and missing archives, and resolve conflicts. Notes, important flags and cloud references carry over. History import does not download files. Verify a Smart version with its Full baseline and increments, then rehearse the restore on a test world.

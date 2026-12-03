@@ -23,9 +23,11 @@ reviewed_baseline: "1.10-api3.17"
 
 通知中心保留本次运行最近 200 条结果。更早的操作可查日志文件，已创建版本可查历史记录。
 
-## Full、Smart 和 Rolling 怎么选？
+<span id="fullsmart-和-rolling-怎么选" />
 
-首次或重要节点选 Full；变化较少且频繁保存时可选 Smart；希望复用可信基线生成独立新归档时可选 Rolling。见[备份模式](/docs/guides/backup-modes)。
+## Full 和 Smart 怎么选？升级后 Rolling 项目会怎样？
+
+需要独立归档时选 Full，经常备份且每次只改少量文件时选 Smart。1.10 也提供 Rolling。升级到 1.11 开发版后，原先选择 Rolling 的项目使用 Full，已有 Rolling 版本仍可还原。见[备份模式](/docs/guides/backup-modes)。
 
 ## 保留数量设为 N，为什么还有更多版本？
 

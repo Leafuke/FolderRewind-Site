@@ -1,14 +1,12 @@
 ---
 sidebar_position: 16
 title: Logging and Diagnostics
-description: Structured logs, session records, and privacy-safe diagnostic exports in MineBackup 1.16.2
+description: Structured logs, session records, and privacy-safe diagnostic exports in MineBackup
 ---
 
 # Logging and Diagnostics
 
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
-
-MineBackup 1.16.2 uses one structured logging path for the GUI, backup and restore work, automation, platform integration, and KnotLink. For troubleshooting, distinguish the **Log panel**, **session log**, **local rotating file**, and **diagnostic export**; they have different retention and privacy behavior.
+MineBackup uses one structured logging path for the GUI, backup and restore work, automation, platform integration, and KnotLink. For troubleshooting, distinguish the **Log panel**, **session log**, **local rotating file**, and **diagnostic export**; they have different retention and privacy behavior.
 
 ## Three logging layers
 
@@ -63,7 +61,7 @@ Arbitrary secrets in external process stdout/stderr cannot be recognized reliabl
 
 ## Legacy log files are not the current mechanism
 
-1.16.2 no longer writes these legacy files:
+MineBackup no longer writes these legacy files:
 
 - `auto_log.txt`
 - `special_mode_log.txt`
@@ -74,18 +72,10 @@ Copies left in an installation directory or old profile are neither migrated nor
 ## Recommended troubleshooting order
 
 1. In the Log panel, confirm the selected profile, version, and platform capability state at startup.
-2. Temporarily switch to `Debug`, reproduce the issue once, and record the world, configuration, task, or `request_id`.
-3. For backup/restore issues, check `backupPath`, the external compression tool, Smart metadata, and migration status.
-4. For automation, check the trigger time, target index, platform shell differences, and process exit code.
-5. For KnotLink or cloud issues, record event IDs, `request_id`, endpoint/remote name, and service version without sharing credentials.
+2. Temporarily switch to `Debug`, reproduce the issue once, and record the world, configuration, task, or the operation ID.
+3. For backup/restore issues, check `backupPath`, the external compression tool, Smart metadata, and missing dependencies.
+4. Check the scheduler account, profile path, JobId, and process exit code.
+5. For KnotLink or cloud issues, record event IDs, the operation ID, endpoint/remote name, and service version without sharing credentials.
 6. Export diagnostics, inspect the redaction result, and provide it with the smallest reproducible procedure and relevant time window.
 
-Related pages: [Troubleshooting](/en/docs/guides/minebackup-v1/troubleshooting), [Profiles and migration](/en/docs/guides/minebackup-v1/data-and-migration), [KnotLink v2 integration](/en/docs/guides/minebackup-v1/knotlink-integration), and [Cloud archive](/en/docs/guides/minebackup-v1/cloud-archive).
-
-<span id="cli-logs-and-json-output" />
-<span id="diagnostic-export-and-redaction" />
-<span id="legacy-log-files-are-not-the-current-mechanism" />
-<span id="log-levels" />
-<span id="log-locations" />
-<span id="recommended-troubleshooting-order" />
-<span id="three-logging-layers" />
+Related pages: [Troubleshooting](/en/docs/guides/minebackup-v1/troubleshooting), [Profiles and migration](/en/docs/guides/minebackup-v1/data-and-migration), [game integration](/en/docs/guides/minebackup-v1/knotlink-integration), and [Cloud archive](/en/docs/guides/minebackup-v1/cloud-archive).

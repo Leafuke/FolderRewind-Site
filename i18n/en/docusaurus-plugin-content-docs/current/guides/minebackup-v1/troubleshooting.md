@@ -1,12 +1,10 @@
 ---
 sidebar_position: 18
 title: Troubleshooting
-description: Diagnose MineBackup 1.16.2 by profile, backup chain, restore, automation, integration, and cloud layer
+description: Diagnose MineBackup by profile, backup chain, restore, automation, integration, and cloud layer
 ---
 
 # Troubleshooting
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 Identify the layer where the failure occurs and change one variable at a time. Preserve the profile, archives, and logs while investigating; do not delete an active directory just to “reset” the application. For CLI/headless command failures, `profile_busy`, JSON output, exit codes, serve IPC, and system scheduling, start with [CLI troubleshooting](/en/docs/guides/minebackup-v1/cli/troubleshooting). This page keeps the GUI, migration, cloud-archive, and legacy-runtime boundaries.
 
@@ -21,7 +19,7 @@ If a minimal configuration completes “Full backup → visible history → rest
 
 ## 1. MineBackup opened the wrong profile
 
-In 1.16.2, configuration and history are not necessarily beside the EXE. Confirm:
+Configuration and history are not necessarily beside the EXE. Confirm:
 
 - whether the launch used `--data-dir <absolute path>`;
 - whether `portable.flag` is beside the Windows executable or AppImage;
@@ -38,24 +36,13 @@ First complete a Full backup with the default format, then change LZMA2, Deflate
 
 ## 3. A backup fails while the game is running
 
-Normal backup can fail when files are locked or still being written. First verify a normal Full backup after leaving the game:
+Save and exit a test world and try a desktop backup. If an offline backup succeeds, use **Check game link** and the in-game `/mb status` to inspect the bound backend and project. Check directory conflicts, permissions, and whether saving finished. If a server plugin reports that it cannot freeze writes, stop the server before backing up.
 
-- If the normal backup also fails, check the world path, permissions, disk, compression tool, and filters.
-- If the normal backup succeeds, check KnotLink v2, the MineBackup-Mod version, the snapshot directory, and the save/exit workflow.
-- Hot backup is a best-effort integration flow. A handshake failure, version mismatch, or timeout can fall back to a normal backup; it is not an unconditional consistency guarantee.
+<span id="4-smart-cannot-be-created-or-reports-a-broken-chain" />
 
-Hot restore must be rehearsed end to end in a test world. An interruption during save, exit, file-release waiting, restore, or rejoin can leave a state that needs manual confirmation.
+## 4. A Smart chain is incomplete
 
-## 4. Smart cannot be created or reports a broken chain
-
-Smart depends on `_metadata/<world>/state.json`, `records/*.json`, a Full baseline, and the referenced archives still existing. Check:
-
-- whether the latest Full and its Smart archives are still under `backupPath`;
-- whether `BasedOnFullBackup` / `PreviousBackupFileName` still resolve to archive files;
-- whether archives were moved, renamed, or partially deleted by hand;
-- whether a 1.15 migration just completed with `Degraded`/`Failed`, or the Smart-chain limit was reached.
-
-When metadata, the baseline, migration state, or the chain is unsafe, MineBackup establishes a new Full. Do not splice old records manually. After the new Full succeeds, enable Smart again; see [Backup modes](/en/docs/guides/minebackup-v1/backup-modes) for `keepCount` and `maxSmartBackupsPerFull`.
+Locate the archive in history and check for the Full baseline, required increments, and `_metadata` records. Download any cloud-only dependencies before running verification. Map imported history to the local world. [Import history](./history-and-restore.md)
 
 ## 5. The restored world is not what was expected
 
@@ -68,24 +55,17 @@ Confirm the selected archive, world, and restore method:
 
 Enable `backupBefore` as a fallback point, but do not treat it as a substitute for a test world. When the world is running, exit and wait for file release first. Before restoring an external or partial archive, record the target directory and the restore-before-backup point.
 
-## 6. An automation task or Special Config does not run
+<span id="6-an-automation-task-or-special-config-does-not-run" />
 
-Check in this order:
+## 6. A scheduled backup did not run
 
-- Normal-configuration `backupOnGameStart` targets a detected game-session start, not application startup; stopping automatic backup on exit is global.
-- Confirm that the task is enabled, its configuration/world indices are valid, and the trigger is Once, Interval, or Scheduled as intended.
-- Check whether Sequential/Parallel execution makes tasks compete for the same world, archive directory, disk, or external command.
-- Confirm that the Special Config uses a stable `SpecialConfigId` and that `autoExecute`, `runOnStartup`, and `exitAfterExecution` form the intended workflow.
-- Command tasks use `cmd.exe` on Windows and `/bin/sh` on Linux/macOS. Batch syntax, path rules, and PowerShell commands are not automatically portable.
-- `Script` is still unimplemented; do not treat it as an enabled script task.
+Check the scheduler account, absolute profile path, and JobId. Run the same job manually under that account and inspect its exit code. [Recreate a legacy Special Config as a job](./special-mode.md).
 
-Disable parallel work and reproduce once with a Once task. Use Debug logging to inspect the trigger, process exit code, and task target.
+<span id="7-knotlink-integration-fails" />
 
-## 7. KnotLink integration fails
+## 7. Game integration fails
 
-Confirm MineBackup-Mod is at least `3.0.0` and KnotLinkService is at least `3.2.0.0`. On Windows, check the default loopback endpoints: port 6370 for the main service and 6378 for the related service. Requests must use strict `key=value;key2=value2` syntax; state-changing requests require `from` and `request_id`.
-
-Do not keep trying old positional arguments, aliases, or free-text commands. Check endpoint/version capability first, then follow the event associated with the `request_id`. See [KnotLink v2 integration](/en/docs/guides/minebackup-v1/knotlink-integration) for MineBackup usage and [plugin documentation](/en/docs/plugins/knotlink-commands) for developer-facing details.
+Check the listener with `serve status` or **Check game link** on the desktop. In game, use `/mb status` to verify the source directory matches the target. A v2-only component cannot bind to the current host. If a restore outcome is uncertain, keep its operation ID and logs and confirm the world state before restarting. [Game integration](./knotlink-integration.md)
 
 ## 8. Cloud archive or rclone fails
 
@@ -97,33 +77,18 @@ Do not keep trying old positional arguments, aliases, or free-text commands. Che
 
 See [Cloud archive](/en/docs/guides/minebackup-v1/cloud-archive) for the complete user workflow.
 
-## 9. 1.15 migration reports Pending, Degraded, or Failed
+<span id="9-115-migration-reports-pending-degraded-or-failed" />
 
-Do not delete legacy configuration or history to bypass migration. Open the migration summary and [Profiles and migration](/en/docs/guides/minebackup-v1/data-and-migration):
+## 9. An existing profile or its history fails to load
 
-- `Pending` usually means the configuration identity transaction is incomplete, so dependent history, world, or cloud writes are gated.
-- `Degraded` means recognized data was migrated but could not be reconstructed completely; the next backup for that world establishes a safe Full.
-- `Failed` means reading, snapshotting, committing, or validation failed; source files should remain available.
+Confirm you opened the intended profile and keep the original. Legacy data, including cloud repositories you use, needs conversion in the bridge release. Follow [the upgrade procedure](./data-and-migration.md#upgrade) before importing history.
 
-Check the snapshot path and error in the log, retry the migration unit, and then run a Full-and-restore loop for a test world.
+<span id="10-legacy-windows-service-problems" />
 
-## 10. Legacy Windows Service problems
+## 10. Windows has an old service
 
-MineBackup 1.16.2 cannot install or start Service Mode. Use [Legacy Windows Service Cleanup](/en/docs/guides/minebackup-v1/service-mode) to inspect and remove only a validated old service; non-Windows platforms do not provide this cleanup. Do not use `--service` or bypass the validation with a service-management command.
+Inspect the executable and arguments in the service properties to identify its owner. For new deployments, use Task Scheduler to run the CLI. See [legacy Windows services](./service-mode.md) for the old entry.
 
 ## Before sending diagnostics
 
-Temporarily enable Debug, reproduce once, and use **Export Diagnostics**. Open the file and confirm that redaction is adequate, then provide the MineBackup version, platform, profile mode, affected configuration/world, operation time, smallest reproduction, and `request_id`. Do not upload credentials, remote authentication data, or unchecked local rotating logs.
-
-<span id="1-minebackup-opened-the-wrong-profile" />
-<span id="10-legacy-windows-service-problems" />
-<span id="2-7-zip-is-missing-or-the-backup-fails-immediately" />
-<span id="3-a-backup-fails-while-the-game-is-running" />
-<span id="4-smart-cannot-be-created-or-reports-a-broken-chain" />
-<span id="5-the-restored-world-is-not-what-was-expected" />
-<span id="6-an-automation-task-or-special-config-does-not-run" />
-<span id="7-knotlink-integration-fails" />
-<span id="8-cloud-archive-or-rclone-fails" />
-<span id="9-115-migration-reports-pending-degraded-or-failed" />
-<span id="before-sending-diagnostics" />
-<span id="the-shortest-diagnostic-path" />
+Temporarily enable Debug, reproduce once, and use **Export Diagnostics**. Open the file and confirm that redaction is adequate, then provide the MineBackup version, platform, profile mode, affected configuration/world, operation time, smallest reproduction, and the operation ID. Do not upload credentials, remote authentication data, or unchecked local rotating logs.

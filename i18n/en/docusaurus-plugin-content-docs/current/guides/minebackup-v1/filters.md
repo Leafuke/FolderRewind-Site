@@ -1,14 +1,12 @@
 ---
 sidebar_position: 9
 title: Filter Rules
-description: Backup blacklists and Clean-restore deletion whitelists in MineBackup 1.16.2
+description: "Use MineBackup exclusions and restore preservation rules to decide which world files to archive and which current files to keep during a restore."
 ---
 
 # Filter Rules
 
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
-
-MineBackup 1.16.2 primarily uses a **blacklist** for configuration-level backup filtering. Restore has a separate **restore whitelist** for the deletion step of Clean restore. MineBackup does not directly provide FolderRewind’s backup-whitelist mode.
+MineBackup primarily uses a **blacklist** for configuration-level backup filtering. Restore has a separate **restore whitelist** for the deletion step of Clean restore. MineBackup does not directly provide FolderRewind’s backup-whitelist mode.
 
 ## Backup blacklist
 
@@ -31,17 +29,9 @@ The source path-rule implementation normalizes case and slash direction and supp
 
 An invalid regular expression is ignored for compatibility and recorded; saving a rule does not prove that it matches. These rules are not arbitrary 7-Zip command-line arguments, and `*` or `?` should not be assumed to be independent shell-wildcard syntax.
 
-## Restore whitelist
+## Keep current files during restore
 
-The restore whitelist only affects the deletion stage before `Clean` restore: matching files and directories are kept instead of being removed because they are not present in the selected archive.
-
-It does not mean “extract only these archive entries”, and it does not change Overwrite or Custom extraction lists. To restore only selected contents, use the `Custom` method described in [Your first restore](/en/docs/guides/minebackup-v1/first-restore).
-
-Typical uses include:
-
-- Keeping a machine-private configuration.
-- Preserving environment-specific files.
-- Protecting a directory outside the backup scope from Clean deletion.
+Restore preservation rules carry matching content from the current world into the prepared result. For example, keep selected map data while restoring the rest of the world to the chosen backup. To extract only selected archived files, use the desktop Custom option. Paths, regions, and player-data preservation selected through game integration apply only to that operation. [Restore methods](./first-restore.md)
 
 ## Safe validation workflow
 
@@ -52,7 +42,4 @@ Typical uses include:
 
 If a rule is too broad, remove or narrow it instead of hiding the ambiguity under more exceptions.
 
-<span id="backup-blacklist" />
 <span id="restore-whitelist" />
-<span id="rule-matching" />
-<span id="safe-validation-workflow" />

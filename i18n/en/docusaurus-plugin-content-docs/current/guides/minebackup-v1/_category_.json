@@ -1,8 +1,8 @@
 {
-  "label": "MineBackup (Legacy)",
+  "label": "MineBackup (first generation)",
   "position": 9,
   "link": {
     "type": "generated-index",
-    "description": "Complete guide for MineBackup (first-generation FolderRewind): installation, configuration, backup, restore, automation, and advanced features."
+    "description": "Choose a desktop or server package, back up and restore a world, manage local and cloud copies, and connect Minecraft to MineBackup."
   }
 }

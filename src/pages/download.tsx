@@ -38,6 +38,11 @@ export default function Download(): ReactNode {
           <Translate id="download.subheading">选择适合设备的安装方式，从一次备份开始</Translate>
         </p>
         <div className={styles.versionLine}><span>FolderRewind 1.10.0</span><span>Windows 10 / 11</span><span>x64 / ARM64</span><span><Translate id="homepage.v2.free">免费 · 开源</Translate></span></div>
+        <p>
+          <Link to="/docs/guides/minebackup-v1/installation">
+            <Translate id="download.minebackup.installation">一代 MineBackup 的桌面版与服务器 CLI 下载指南</Translate>
+          </Link>
+        </p>
         </header>
 
         <section>

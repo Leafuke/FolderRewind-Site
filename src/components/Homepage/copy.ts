@@ -89,7 +89,7 @@ export function useHomepageCopy() {
     featureBackupCopy: translate({
       id: 'homepage.v2.featureBackupCopy',
       message:
-        '完整保存，或捕获变化。按资料特点选择 Full、Smart 与 Rolling，并设置合适的保留策略。',
+        '用 Full 创建独立归档，或用 Smart 保存变化。按来源设置需要保留的版本数。',
     }),
     featureHistory: translate({id: 'homepage.v2.featureHistory', message: '历史与恢复'}),
     featureHistoryCopy: translate({

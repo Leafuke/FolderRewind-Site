@@ -30,7 +30,7 @@ FolderRewind saves versions of important folders on Windows. Make a backup befor
 | Upgrade, move PCs or switch installation channels | [Data migration](/docs/guides/data-migration) |
 | Develop an extension | [Plugin quick start](/docs/plugins/developing/quick-start) |
 
-Visit [Downloads](/download) for the current release and the [release log](/blog) for changes. Users of the original time machine can go directly to the [MineBackup guides](/docs/guides/minebackup-v1/overview).
+Visit [Downloads](/download) for the current release and the [release log](/blog) for changes. For the first-generation app, choose a desktop or CLI package from [MineBackup releases](https://github.com/Leafuke/MineBackup/releases) and follow the [MineBackup guides](/docs/guides/minebackup-v1/overview).
 
 <span id="next-steps" />
 <span id="recent-capabilities" />

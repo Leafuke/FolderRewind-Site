@@ -1,17 +1,25 @@
 ---
 sidebar_position: 2
 title: "Backup modes and retention"
-description: "Compare Full, Smart and Rolling, set per-source retention, understand protected versions and cleanup reports, and choose compression settings."
-reviewed_baseline: "1.10-api3.17"
+description: "Choose between full and incremental backups, restore older archives after upgrading, and configure per-source retention, cleanup and compression."
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Backup modes and retention
 
-Use Full for the first backup. Choose Smart or Rolling for regular saves. All three keep version history; they differ in archive construction, dependencies and storage cost.
+Choose Full when you need an independent archive of the entire source. Smart can save space when you back up frequently and only a few files change each time.
 
 ![The Resources tab holds per-source retention, immediate cleanup and reports.](/img/docs/v1-9-6/retention-detail-en-light-1305.webp)
 
 *The Resources tab holds per-source retention, immediate cleanup and reports.*
+
+## Folder copies
+
+Consider a document you edit every day. Choose **Version history** when creating the project if you want to recover earlier drafts. Choose **Folder copy** if you want the latest copy on another drive, ready to open in File Explorer. If you later want both, create a second project with the same sources.
+
+1. Add the folder containing the document. Choose a parent directory outside the source and review the subfolder assigned to each source.
+2. After the first backup, select **Open copy** and open the document. Edit the source document and back it up again to update the copy. Files you delete from the source stay in the copy.
+3. If someone has also edited the copy, save any edits you want to keep before [resolving the conflict](/docs/guides/folder-management).
 
 ## Choose a mode
 
@@ -19,9 +27,8 @@ Use Full for the first backup. Choose Smart or Rolling for regular saves. All th
 | --- | --- | --- |
 | Full | Saves the entire managed range in an independent archive | First backups, milestones and a new baseline after upgrading |
 | Smart | Records additions, changes and deletions relative to a baseline; restore needs the baseline and incremental chain | Large folders with small changes between saves |
-| Rolling | Builds a new archive of the complete state from a trusted baseline, retaining older archives | Reusing baseline processing while keeping versions |
 
-Rolling creates a new archive from a trusted baseline and retains the original. An unavailable baseline falls back to Full. Legacy Incremental maps to Smart and backup Overwrite to Rolling; restore Overwrite means overlay restoration.
+Older projects set to Rolling or Overwrite now create Full backups. You can still restore existing rolling archives from History. The old Incremental setting maps to Smart. On the restore page, Overwrite refers to how files are written back.
 
 ## Configure and verify
 

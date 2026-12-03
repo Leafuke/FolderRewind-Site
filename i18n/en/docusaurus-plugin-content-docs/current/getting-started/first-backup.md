@@ -2,12 +2,12 @@
 sidebar_position: 2
 title: "Your first backup"
 description: "Add a test folder, create a backup project with separate storage, save the first complete version and check its history and task results."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Your first backup
 
-Start with a few test files. Once the first backup finishes, you will have a complete version you can recover from history.
+Start with a few test files and choose **Version history** to practise recovering an earlier draft. If you want a second folder that you can open in File Explorer, choose **Folder copy** when creating the project.
 
 ## 1. Prepare a folder and backup storage
 
@@ -15,7 +15,7 @@ Create a test folder such as `D:\Demo\Documents` and add a few documents. Choose
 
 ## 2. Create a project
 
-Open New backup project, enter a name, choose an ordinary folder project and add the source and backup location. For Minecraft, start with [save discovery](/docs/guides/minecraft/quick-start).
+Open **New backup project**, choose an ordinary folder and add your test folder as the source. Choose **Version history** and check the project name and backup location. For example, if you back up a document in the morning and again after editing it, you can recover the morning draft. For Minecraft, start with [save discovery](/docs/guides/minecraft/quick-start).
 
 ![Review the project name, sources and backup destination before creating it.](/img/docs/v1-9-6/creation-review-en-light-1604.webp)
 

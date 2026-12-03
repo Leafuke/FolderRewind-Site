@@ -5,36 +5,16 @@ reviewed_baseline: "1.10-api3.17"
 ---
 
 # Death Rewind
-Death Rewind is an add-on mod for MineBackup. It periodically asks MineBackup to create checkpoints and adds a “Rewind To A Few Minutes Ago” entry to the death screen in singleplayer worlds.
 
-Since 2.0, Death Rewind no longer connects directly to FolderRewind and no longer duplicates save, auto-save freeze, restore, or rejoin logic. MineBackup API v2 coordinates those operations.
-
-:::warning This is for singleplayer/LAN hosts
-Death Rewind 2.0 supports Fabric 26.1–26.1.2 singleplayer worlds and LAN hosts. It does not support dedicated servers, and an ordinary client joining a LAN world cannot initiate world restore.
-:::
+Death Rewind uses the in-game **MineBackup-Mod API v2** to request checkpoints and add a rewind action to the death screen. On a first-generation installation the mod connects to the MineBackup application through **Minecraft interop v3**. Install the add-on and mod in the game instance that hosts the world. [Connect the first-generation app](../minebackup-v1/knotlink-integration.md)
 
 ## Support and prerequisites
 
-| Item | Current baseline |
-| --- | --- |
-| Minecraft | 26.1–26.1.2 |
-| Loader | Fabric Loader 0.18.4+ |
-| Dependencies | Fabric API, MineBackup 3.1.0+ |
-| Java | Java 25 |
-| Runtime | Singleplayer worlds and LAN hosts |
-| Current version | Death Rewind 2.0 |
-
-You also need a working MineBackup or FolderRewind + MineRewind backup pipeline. Use the [Death Rewind releases](https://github.com/Leafuke/DeathRewind/releases) as the final download source.
+The checkpoint and death-screen workflow described here is for a singleplayer world or its LAN host. Choose matching game, loader, and add-on builds on the [Death Rewind releases page](https://github.com/Leafuke/DeathRewind/releases). The mod dependency in the loader is **MineBackup-Mod**. A desktop executable does not satisfy it.
 
 ## Installation
 
-1. Install and configure FolderRewind or MineBackup.
-2. If you use FolderRewind, install MineRewind and create a `Minecraft Saves` configuration.
-3. Install Fabric Loader, Fabric API, and MineBackup 3.1.0 or newer.
-4. Put the Death Rewind JAR for Fabric 26.1 in the same `mods` directory.
-5. Enter a singleplayer world; the first launch creates `config/death-rewind.json`.
-
-Fabric Loader refuses to load Death Rewind when MineBackup is missing or below 3.1.0.
+Configure a world in MineBackup, or in FolderRewind with MineRewind. Install the matching MineBackup-Mod and Death Rewind JARs and the loader dependencies listed by the release. Enter a test world, run `/mb status`, and create one ordinary mod backup before relying on automatic checkpoints.
 
 ## Periodic checkpoints
 
@@ -62,7 +42,7 @@ The death screen adds a “Rewind To A Few Minutes Ago” button below the vanil
 
 Clicking requests the recovery target selected by the connected backend. With FolderRewind, this is the active branch's unique tip, which may come from Death Rewind, JEA, automatic tasks or manual backups. MineBackup API handles saving, exit, restore and re-entry.
 
-MineBackup owns the entire lifecycle from saving the world and disconnecting the player through FolderRewind restore and client rejoin. If the request is rejected or fails, Death Rewind shows the reason and releases the `forceDeathRewind` lock on vanilla buttons.
+MineBackup-Mod coordinates saving, exit and rejoin with the selected backup application. If a request fails, Death Rewind reports the reason and releases the `forceDeathRewind` lock on the vanilla buttons.
 
 ## Default configuration
 
@@ -99,7 +79,7 @@ Configuration is read only when the server session starts. Leave and re-enter th
 
 Death Rewind checkpoints, JEA snapshots, and normal MineBackup/FolderRewind backups share the same archive-retention policy. Death Rewind has no independent quota, fixed slot, or protected archive.
 
-If the first periodic checkpoint has not completed and FolderRewind has no archive for the current world, death-screen rewind fails. It also cannot promise an absolutely safe point before death because the latest archive may already contain damage or other world changes.
+If the first periodic checkpoint has not completed and the selected backup application has no archive for the current world, death-screen rewind fails. It also cannot promise an absolutely safe point before death because the latest archive may already contain damage or other world changes.
 
 ## Related documentation
 

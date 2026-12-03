@@ -1,8 +1,8 @@
 ---
 sidebar_position: 3
 title: "Minecraft selected-region backups"
-description: "Select Java world areas on the map or by block coordinates, check dimensions and source scope and restore captured region files with Overwrite."
-reviewed_baseline: "1.10-api3.17"
+description: "Save a map selection for each Java world, check the region files and filters it covers, and review what a restore will overwrite."
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Minecraft selected-region backups
@@ -11,26 +11,17 @@ Use a rectangular scope when you want to protect part of a world, such as the ar
 
 ## Select the area
 
-Select an area in the [map workspace](/docs/guides/minecraft/world-preview), or choose the plugin scope in backup policy, select overworld, nether or end and enter `x1,z1,x2,z2` per line:
+Suppose a project contains a survival world and a test world. You only want the area around your base in the survival world.
 
-```text
--512,-512,512,512
-0,0,511,511
-```
-
-Use block positions. Region indexes are `floor(block/512)`: -0.5 maps to -1, 511 to 0 and 512 to 1. Corners may be reversed. The selection expands to involved region-file boundaries.
+1. Enable **Selected Minecraft regions** in project settings and save. In Manage, open **Select backup area on map…** from the **survival world's** card menu. Check the folder path if two worlds share a name.
+2. Choose the dimension, find your base, and draw the area to protect. Preview the files in scope before saving the selection for this world.
+3. The test world uses its full scope until you give it a selection of its own. To return the survival world to full scope, choose **Clear selection** on its card. The existing file rules still apply in either case.
 
 ## Check the input
 
-| Input | Range |
-| --- | --- |
-| areas text | Up to 32 KiB of UTF-8 |
-| Rectangles | Up to 128 effective lines; blanks and `#` comments are skipped |
-| Coordinates | Finite values from -30000000 to 30000000 |
-| Region files | Up to 4096 deduplicated regions per dimension |
-| Line format | Four comma-separated numbers |
+If the card says **Selection saved · inactive**, the next backup still covers the full scope. Enable region backups in project settings and check the card again. If an upgrade reset your selections, select the area again for each world that used one.
 
-Resolve empty scopes, invalid coordinates or ambiguous dimensions using diagnostics before saving. Source scope and project filters narrow the result further. Confirm the effective file preview.
+The rectangle expands to the boundaries of the region files it touches. Each region covers 512 × 512 blocks, so even a narrow selection crossing a boundary can include two region files. Review the project filters as well and check that the preview includes the files for the dimension containing your base.
 
 ## Included files
 
@@ -40,7 +31,7 @@ Recognized Vanilla, Paper/Spigot and newer dimension layouts are supported. For 
 
 ## Restore and inspect
 
-Region backups use Overwrite, restoring captured content and keeping other current regions. Close the game or finish hot coordination, then inspect dimensions, entities, POI and large chunks in a copy.
+An Overwrite restore replaces whole region files from the backup. A build just outside the drawn rectangle can still share a region file with the selection. Close the game or complete the in-game restore handoff, then try the restore on a copy. Check buildings, entities, villager workstations and nearby terrain before restoring the world you normally play.
 
 Region support is for Java worlds. Close Bedrock and use a complete ordinary file backup. See [world merging](/docs/guides/minecraft/world-merge) to combine branch changes.
 

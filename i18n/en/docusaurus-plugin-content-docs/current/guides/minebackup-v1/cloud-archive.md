@@ -1,14 +1,12 @@
 ---
 sidebar_position: 14
 title: Cloud Archive
-description: Use rclone to synchronize history, archives, and portable configuration data in MineBackup 1.16.2
+description: Use rclone to synchronize history, archives, and portable configuration data in MineBackup
 ---
 
 # Cloud Archive
 
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
-
-MineBackup uses rclone for cloud transport while MineBackup owns configuration, queueing, history analysis, metadata relationships, and safety prompts. Cloud archive supplements local backups; it does not replace local restore verification.
+Suppose you want to recover last night's world on another computer. Back it up locally with MineBackup, then use rclone through the application to upload the archive and its history. On the other computer, read the history to find last night's entry, then download and verify the files it needs.
 
 ## Prerequisites
 
@@ -44,22 +42,15 @@ For the target configuration, set:
 
 Remote paths are built from safe configuration and world path segments. Do not paste local credentials, access tokens, or the complete rclone configuration into ordinary task commands or history comments.
 
-## Per-item history actions
+<span id="per-item-history-actions" />
 
-Depending on its state, a history item can:
+## Upload a backup from the game
 
-- Upload the archive and related metadata.
-- Download a missing local archive from the cloud.
-- Show whether a cloud copy is available.
+Configure cloud sync on the computer hosting the world. In game, run `/mb status` to check the selected project. Open `/mb cloud upload` and choose the backup by its time and comment. When the backend accepts the request, use the domain and operation number in the chat message with `/mb cloud status <domain> <operation>`. Once it finishes, run `/mb cloud sync-history` on the other computer in a session bound to the same configuration to retrieve the records. To restore an incremental backup, download the archives it depends on as well.
 
-Upload normally prioritizes the archive, then synchronizes `state` and `record` metadata. If the archive succeeds but metadata is partial, history reports a partial sync; complete the metadata before treating the Smart chain as fully restorable.
+## Restore a cloud-only version
 
-Before restoring a cloud-only item:
-
-1. Download the archive from history.
-2. Confirm that the local status is usable.
-3. Check the Smart chain and metadata.
-4. Start restore.
+After local cleanup reclaims an uploaded archive, history keeps its cloud location. Configure the original remote on the desktop, then download the archive or enable automatic download before restore. A Smart version needs its Full baseline, dependent increments, and metadata. Pulling cloud history on another machine retrieves the index. Fetch the files for the chosen version before restoring. CLI cold restore requires a complete local chain.
 
 ## Portable configuration exchange
 
@@ -82,10 +73,3 @@ A configuration added from the cloud is **Pending Local Binding**. Bind local pa
 - Timeouts or exhausted retries: keep the local archive and inspect the log exit code and remote error.
 
 For the first rollout, rehearse local Full → upload → cloud analysis/download → local restore. Only connect cloud synchronization to automation after this succeeds.
-
-<span id="configure-the-remote" />
-<span id="per-item-history-actions" />
-<span id="portable-configuration-exchange" />
-<span id="prerequisites" />
-<span id="troubleshooting" />
-<span id="two-synchronization-modes" />

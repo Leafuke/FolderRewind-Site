@@ -1,12 +1,10 @@
 ---
 sidebar_position: 5
 title: Your First Backup
-description: Validate the configuration, compression engine, history, and backup chain in MineBackup 1.16.2
+description: Validate the configuration, compression engine, history, and backup chain in MineBackup
 ---
 
 # Your First Backup
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 The first backup should validate a complete path: the source is readable, the backup root is writable, the compression tool runs, history persists, and the resulting archive can be restored.
 
@@ -27,7 +25,7 @@ A backup task generally:
 - Validates the configuration, world path, destination, and compression tool.
 - Scans changes and applies blacklist rules.
 - Selects the Full, Smart, or Overwrite archive path.
-- Performs migration checks, snapshot work, or hot-backup coordination when required.
+- Coordinates with the game when a world is bound.
 - Writes the archive, history entry, and Smart-chain metadata.
 - Applies retention and safe-deletion policy.
 - Runs an independent cloud task afterward if cloud archive is enabled.
@@ -52,7 +50,7 @@ With `skipIfUnchanged` enabled, a second backup of an unchanged world may create
 4. Test an ordinary backup after closing the game.
 5. Once that works, test hot backup, Smart mode, or cloud tasks separately.
 
-If migration is Degraded or Failed, MineBackup may deliberately force a new Full chain. This protects the workflow from incomplete legacy metadata; do not bypass it by copying files manually.
+For an existing legacy profile, complete the [upgrade](./data-and-migration.md#upgrade) before continuing its backup history.
 
 ## Two actions after the backup
 
@@ -60,9 +58,3 @@ If migration is Degraded or Failed, MineBackup may deliberately force a new Full
 - Restore once in a test directory to verify that “backup succeeded” means more than a file was written: the recovery chain must also be usable.
 
 After this validation, read [Backup modes, chain integrity, and safe deletion](/en/docs/guides/minebackup-v1/backup-modes) and [Your first restore](/en/docs/guides/minebackup-v1/first-restore).
-
-<span id="recommended-procedure" />
-<span id="recovery-order-for-a-first-failure" />
-<span id="two-actions-after-the-backup" />
-<span id="verify-the-result" />
-<span id="what-the-application-does" />

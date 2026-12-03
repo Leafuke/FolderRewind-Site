@@ -1,12 +1,10 @@
 ---
 sidebar_position: 10
 title: 命令、JSON 与退出码
-description: MineBackup 1.16.2 CLI 的全局选项、命令语法、JSON envelope、退出码和常用示例查表
+description: MineBackup CLI 的全局选项、命令语法、JSON envelope、退出码和常用示例查表
 ---
 
 # 命令、JSON 与退出码
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 本页只做查表。需要按任务部署时，回到[5 分钟快速开始](/docs/guides/minebackup-v1/cli/quick-start)、[Profile 与 Manifest](/docs/guides/minebackup-v1/cli/profile-manifest)或[备份、历史、校验与还原](/docs/guides/minebackup-v1/cli/backup-restore)。
 
@@ -64,6 +62,7 @@ world list --config <ConfigId>
 history list --config <ConfigId> --world <relative-path>
 job list
 job show --job <JobId>
+retention status --config <ConfigId> [--world <path>]
 ```
 
 Config、Job、Stage 和 Step 使用 Manifest 中的规范 UUID；World 参数使用 Config 中的相对路径。
@@ -72,6 +71,7 @@ Config、Job、Stage 和 Step 使用 Manifest 中的规范 UUID；World 参数�
 
 ```text
 job run --job <JobId>
+retention run --config <ConfigId> [--world <path>] [--compact [--goal space|count]] (--dry-run | --confirm)
 backup --config <ConfigId> --world <relative-path> [--comment <text>]
 verify --config <ConfigId> --world <relative-path> (--backup <file> | --latest)
 restore --config <ConfigId> --world <relative-path> \
@@ -106,14 +106,14 @@ restore --config <ConfigId> --world <relative-path> \
 | ---: | --- | --- |
 | `0` | `success` / `no_changes` | 成功，或没有需要改变的内容 |
 | `2` | `invalid_arguments` | 参数错误，或缺少显式确认 |
-| `3` | `profile_busy` | GUI、Serve 或另一个 CLI 占用 Profile |
+| `3` | `profile_busy` | 桌面端或另一个一次性 CLI 占用配置档；运行中的 `serve` 可接受转发 |
 | `4` | `target_not_found` | Config、World、Job 或备份不存在 |
-| `5` | `migration_required` / `invalid_profile` | 需要迁移，或 schema/引用/路径配置无效 |
-| `6` | `backup_failed` / `job_failed` / `verification_failed` | 备份、Job 或校验失败 |
+| `5` | `migration_required` / `invalid_profile` | 导入的配置待绑定本机路径，或配置档格式、引用或路径无效 |
+| `6` | `backup_failed` / `job_failed` / `verification_failed` / `retention_failed` | 备份、作业、校验或显式整理失败 |
 | `7` | `restore_failed` | 还原失败 |
 | `8` | `tool_unavailable` | 7-Zip 或 rclone 不可用 |
 | `9` | `cancelled` | 操作已取消 |
-| `10` | `partial_success` | Job 部分成功，或本地备份成功但云后处理失败 |
+| `10` | `partial_success` | 部分步骤或来源失败，或本地备份成功但云后处理失败 |
 
 退出码是机器可读的自动化契约，但定位原因仍需查看 envelope 的 `diagnostics`、stderr 和 `doctor`。
 
@@ -125,12 +125,3 @@ restore --config <ConfigId> --world <relative-path> \
 - [`docs/profile-runtime-ipc.md`](https://github.com/Leafuke/MineBackup/blob/develop/docs/profile-runtime-ipc.md)：Serve 的 Profile Runtime IPC v2、取消、消息限制和本机权限边界。
 
 当网站教程与 CLI 原始输出不一致时，以当前 CLI 输出、退出码和主仓库实现为准。
-
-<span id="json-envelope" />
-<span id="profile-runtime-与诊断" />
-<span id="profile-命令" />
-<span id="全局选项" />
-<span id="工程级-reference" />
-<span id="执行命令" />
-<span id="查询命令" />
-<span id="退出码" />

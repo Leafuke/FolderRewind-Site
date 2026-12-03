@@ -1,12 +1,10 @@
 ---
 sidebar_position: 7
 title: The Long-Running Serve Runtime
-description: Configure the optional MineBackup 1.16.2 Profile runtime, IPC forwarding, and cancellation behavior
+description: Configure the optional MineBackup Profile runtime, IPC forwarding, and cancellation behavior
 ---
 
 # The Long-Running Serve Runtime
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 > **`serve` is an optional long-running Profile runtime, not a prerequisite for using the CLI.**
 
@@ -80,9 +78,6 @@ For `profile_busy`, start with `serve status` and check the GUI, another CLI, or
 
 `serve` does not replace `doctor`, Verify, or a Restore dry-run. It only keeps an already-correct Profile running as a long-lived runtime.
 
-<span id="a-minimal-rollout-sequence" />
-<span id="cancellation" />
-<span id="serve-the-gui-and-one-shot-cli" />
-<span id="start-inspect-and-stop" />
-<span id="what-is-transparent-forwarding" />
-<span id="when-should-you-use-serve" />
+## Check the game listener
+
+Run `minebackup-cli --data-dir "$PROFILE" --json serve status` from a second terminal under the same account. Check `data.knotLinkRunning`, then check `/mb status` in the world to confirm the binding. A listener can be online before a world has been selected. [Connect the game](../knotlink-integration.md)

@@ -205,20 +205,21 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [
         "/img/docs/v1-9-6/creation-review-zh-light-1604.webp"
       ],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/getting-started/first-restore.md",
@@ -332,21 +333,22 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [
         "/img/docs/v1-9-6/retention-detail-zh-light-1305.webp",
         "/img/docs/v1-9-6/cleanup-zh-light-1604.webp"
       ],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/cloud-archive.md",
@@ -354,17 +356,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "WinUI catalog and recoverable publication controls, plus real rclone publication against a controlled destination.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.19",
-      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
-      "reviewedAt": "2026-11-22",
-      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "siteValidation": "npm run check:all",
       "sourceState": "working-tree"
     },
     {
@@ -373,17 +376,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "Released 1.10.2 writer bundle. Project binding and shared-parent workflows exercised on synthetic data.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.19",
-      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
-      "reviewedAt": "2026-11-22",
-      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "siteValidation": "npm run check:all",
       "sourceState": "working-tree"
     },
     {
@@ -435,20 +439,21 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [
         "/img/docs/v1-9-6/manager-zh-light-1604.webp"
       ],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/history-timeline.md",
@@ -476,485 +481,515 @@
       "path": "docs/guides/minebackup-v1/automation.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/automation.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/backup-modes.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/backup-modes.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/ai-assisted-config.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/ai-assisted-config.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/backup-restore.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/backup-restore.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
-      "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/jobs.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/jobs.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/linux-systemd.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/linux-systemd.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/overview.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/overview.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/profile-manifest.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/profile-manifest.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/quick-start.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/quick-start.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
-      "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/reference.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/reference.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
-      "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/serve.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/serve.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/troubleshooting.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/troubleshooting.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cli/windows-task-scheduler.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cli/windows-task-scheduler.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/headless-cli.md",
+        "MineBackup/src/cli/CliArguments.cpp"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/cloud-archive.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/cloud-archive.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/data-and-migration.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/data-and-migration.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/data-and-migration.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/faq.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/faq.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/filters.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/filters.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/first-backup.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/first-backup.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/first-config.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/first-config.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [
         "/img/docs/guides/minebackup-v1/where-folder-saves.gif",
         "/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg",
         "/img/docs/guides/minebackup-v1/pcl-to-find.gif"
       ],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/first-restore.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/first-restore.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/history-and-restore.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/history-and-restore.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/hot-backup.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/hot-backup.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Verify game integration with the companion build used on the target machine.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/installation.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/installation.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/platform-support.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/knotlink-integration.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/knotlink-integration.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Verify game integration with the companion build used on the target machine.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/logging-and-diagnostics.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/logging-and-diagnostics.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/logging-and-diagnostics.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/overview.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/overview.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/platform-support.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/platform-support.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/platform-support.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/service-mode.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/service-mode.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/data-and-migration.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/special-mode.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/special-mode.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minebackup-v1/troubleshooting.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minebackup-v1/troubleshooting.md",
       "product": "MineBackup",
-      "status": "preserve-product-baseline",
+      "status": "source-checked",
       "sources": [
-        "MineBackup independent 1.16.2 documentation"
+        "MineBackup/docs/release-notes/v1.17.0.md",
+        "MineBackup/docs/headless-cli.md"
       ],
       "manualAcceptance": "not-applicable",
-      "followUp": "preserve independent baseline; cross-product links checked by build",
-      "responsibleCommit": "uncommitted site refresh; released host 23c1947",
-      "languageReview": "bilingual copy revised; parity checked; individual rendered review pending",
+      "followUp": "Recheck when the documented product behavior changes.",
+      "responsibleCommit": "MineBackup ed851c833962",
+      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: bilingual build, routes/anchors, contracts, images and SEO"
+      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
     },
     {
       "path": "docs/guides/minecraft/death-rewind.md",
@@ -983,18 +1018,21 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/hot-restore.md",
@@ -1003,18 +1041,20 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/just-enough-accidents.md",
@@ -1043,18 +1083,20 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/minebackup-mod.md",
@@ -1062,19 +1104,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/minebackup-plugin.md",
@@ -1122,17 +1165,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
       "manualAcceptance": "Two synthetic profiles activated the exact MineRewind package and exchanged region changes via the Host. Game-client play on separate computers is pending.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.19",
-      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
-      "reviewedAt": "2026-11-22",
-      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "siteValidation": "npm run check:all",
       "sourceState": "working-tree"
     },
     {
@@ -1142,18 +1188,20 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/troubleshooting.md",
@@ -1162,18 +1210,20 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
+        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/mini-window.md",
@@ -1584,20 +1634,21 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
       "screenshots": [
         "/img/docs/v1-10-0/merge-110-zh-light-1604.webp"
       ],
       "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/safety-snapshots.md",
@@ -1646,19 +1697,21 @@
       "status": "source-checked",
       "sources": [
         "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
       "manualAcceptance": "pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
+      "reviewedAt": "2026-12-03",
       "screenshots": [
         "/img/docs/v1-10-0/map-compare-110-zh-light-1604.webp"
       ],
       "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "siteValidation": "npm run check:all",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/architecture/development.md",
@@ -1700,16 +1753,17 @@
       "path": "docs/guides/cloud-recovery.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/cloud-recovery.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "development-1.11-api3.19",
-      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
       "sourceState": "working-tree",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-03",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
       ],
-      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
-      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "siteValidation": "npm run check:all",
       "screenshots": [
         "/img/docs/v1-10-0/cloud-recovery-110-zh-light-1604.webp"
       ],
@@ -1720,16 +1774,18 @@
       "path": "docs/guides/minecraft/world-merge.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minecraft/world-merge.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "development-1.11-api3.19",
-      "reviewedHostRef": "79d7199b39471afa3f895933cea6fefbc1201524",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
       "sourceState": "working-tree",
-      "reviewedAt": "2026-11-22",
+      "reviewedAt": "2026-12-03",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524"
+        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
+        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
+        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
       ],
-      "languageReview": "Reviewed English and Chinese guide changes against the product controls.",
-      "siteValidation": "npm run check:i18n and npm run check:contracts",
+      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "siteValidation": "npm run check:all",
       "screenshots": [],
       "manualAcceptance": "History branch preservation and export tested with real archives. Game-client verification on separate computers is pending."
     },

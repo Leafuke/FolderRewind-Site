@@ -5,36 +5,16 @@ reviewed_baseline: "1.10-api3.17"
 ---
 
 # Death Rewind（死亡回溯）
-Death Rewind 是 MineBackup 的附属模组。它在游玩期间定时请求 MineBackup 创建检查点，并在单人世界的死亡界面增加“回溯到若干分钟前”入口。
 
-从 2.0 开始，Death Rewind 不再直接连接 FolderRewind，也不重复实现保存、自动保存冻结、还原和重连逻辑；这些操作统一由 MineBackup API v2 协调。
-
-:::warning[这是单人/LAN 房主扩展]
-Death Rewind 2.0 只支持 Fabric 26.1～26.1.2 的单人世界和 LAN 世界房主。不支持专用服务器，加入 LAN 的普通客户端也不能发起世界恢复。
-:::
+Death Rewind 通过游戏内的 **MineBackup-Mod API v2** 请求检查点，并在死亡界面提供回溯入口。一代 MineBackup 主程序与联动模组之间使用 **Minecraft 联动协议 v3**。将附属模组与联动模组安装在托管世界的游戏实例中。[一代游戏联动](../minebackup-v1/knotlink-integration.md)
 
 ## 支持范围与前置
 
-| 项目 | 当前基线 |
-| --- | --- |
-| Minecraft | 26.1～26.1.2 |
-| Loader | Fabric Loader 0.18.4+ |
-| 依赖 | Fabric API、MineBackup 3.1.0+ |
-| Java | Java 25 |
-| 运行场景 | 单人世界、LAN 世界房主 |
-| 当前版本 | Death Rewind 2.0 |
-
-还需要一个正在运行的 MineBackup 或 FolderRewind + MineRewind 备份链路。实际下载版本以 [Death Rewind Releases](https://github.com/Leafuke/DeathRewind/releases) 为准。
+这里的检查点和死亡界面回溯用于单人世界或 LAN 房主。请在 [Death Rewind 发布页](https://github.com/Leafuke/DeathRewind/releases)选择与游戏和加载器匹配的构建。加载器要求的依赖是 **MineBackup-Mod 游戏模组**，只安装桌面程序无法满足该依赖。
 
 ## 安装
 
-1. 安装并配置 FolderRewind 或 MineBackup。
-2. 如果使用 FolderRewind，安装 MineRewind 并创建 `Minecraft Saves` 类型的配置。
-3. 安装 Fabric Loader、Fabric API 和 MineBackup 3.1.0 或更高版本。
-4. 将与 Fabric 26.1 匹配的 Death Rewind JAR 放入同一个 `mods` 目录。
-5. 进入单人世界；首次启动会生成 `config/death-rewind.json`。
-
-缺少 MineBackup 或版本低于 3.1.0 时，Fabric Loader 会拒绝加载 Death Rewind。
+在 MineBackup 中配置世界，或在 FolderRewind 中通过 MineRewind 配置世界。安装匹配的 MineBackup-Mod、Death Rewind 和该构建要求的加载器依赖。进入测试世界，用 `/mb status` 核对目标，先通过模组完成一次普通备份，再试自动检查点。
 
 ## 定时检查点
 

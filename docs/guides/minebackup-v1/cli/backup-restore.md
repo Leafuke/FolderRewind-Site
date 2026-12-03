@@ -1,12 +1,10 @@
 ---
 sidebar_position: 5
 title: 备份、历史、校验与还原
-description: 使用 MineBackup 1.16.2 CLI 完成备份、历史查询、完整性校验、还原演练和冷还原操作
+description: "用 MineBackup CLI 备份世界、查询历史、校验归档链，预演冷还原和本地备份整理，并按来源查看最近的回收报告。"
 ---
 
 # 备份、历史、校验与还原
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 当 Profile 已经通过 `profile apply` 和 `doctor` 后，按下面的用户任务完成第一个可验证闭环：
 
@@ -34,20 +32,24 @@ minebackup-cli --data-dir "$PROFILE" --json config list
 
 记录要使用的 `configId`。不要从 Manifest 的名称、数组顺序或网页截图猜 ID；以 CLI 返回的规范 UUID 为准。
 
+把查到的 UUID 赋给 shell 变量 `CONFIG`，再继续。
+
 ## 2. 查 World
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json world list \
-  --config <ConfigId>
+  --config "$CONFIG"
 ```
 
 记录 CLI 返回的相对路径。`--world` 接受 Config 中的规范相对路径，例如 `world` 或 `world_nether`，不接受显示名称、数字索引或绝对路径。
+
+把确认过的世界相对路径赋给 `WORLD`。
 
 ## 3. 执行 Backup
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --comment "before upgrade"
 ```
 
@@ -57,7 +59,7 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
 History 记录归档链、元数据和本地文件关系。历史记录不是归档文件本身；灾难恢复时必须连同 metadata 一起保存，不能只复制某个 `.7z` 文件。
@@ -66,7 +68,7 @@ History 记录归档链、元数据和本地文件关系。历史记录不是归
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
+  --config "$CONFIG" --world "$WORLD" --latest
 ```
 
 `--latest` 只会选择本地 History 中最新且归档实际存在的记录。Verify 会检查归档链和包内容；Verify 成功比“Backup 命令退出码为 0”更能证明可恢复性。
@@ -77,7 +79,7 @@ minebackup-cli --data-dir "$PROFILE" --json verify \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --latest --mode clean --dry-run
 ```
 
@@ -85,8 +87,8 @@ dry-run 会规划完整恢复链、验证 metadata 并测试每个 7-Zip 包，�
 
 ### `clean` 和 `overwrite`
 
-- **`clean`**：把目标世界切换到同文件系统快照，恢复归档链并按 preserve 规则处理目标内容；它更接近“让目标回到归档状态”，适合作为默认恢复方式，但会处理归档链之外的内容。
-- **`overwrite`**：逐链覆盖归档中的文件，不删除归档里不存在的现有文件，也不承诺完整回滚。适合你明确需要保留目标额外文件时使用。
+- **`clean`** 从空树准备归档链并应用保留规则。结果校验完成、世界空闲后才替换目录。
+- **`overwrite`** 先复制当前世界，再在副本上应用归档链，校验后替换目录。归档范围外的当前文件可以保留。
 
 两种方式都不能绕过世界占用保护。普通 CLI restore 是冷还原：先停止 Minecraft Server 和其他会打开世界文件的进程，再运行 `doctor` 并确认 `coldRestoreReady=true`。
 
@@ -102,7 +104,7 @@ dry-run 会规划完整恢复链、验证 metadata 并测试每个 7-Zip 包，�
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --latest --mode clean --confirm
 ```
 
@@ -125,13 +127,13 @@ minebackup-cli --data-dir "$PROFILE" --json restore \
 
 随后按[CLI 故障排查](/docs/guides/minebackup-v1/cli/troubleshooting)从 scheduler → CLI → Job → Config → World → archive 逐层定位。
 
-<span id="1-查-config" />
-<span id="2-查-world" />
-<span id="3-执行-backup" />
-<span id="4-查看-history" />
-<span id="5-verify-最新归档" />
-<span id="6-restore-dry-run" />
-<span id="7-真实-restore单独的高风险操作" />
-<span id="clean-和-overwrite" />
-<span id="coldrestoreready-与-serve" />
-<span id="出现错误时保留什么" />
+## 预览本地备份整理 {/* #retention */}
+
+用 `config list` 返回的配置标识设置 `CONFIG`，用 `world list` 返回的相对路径设置 `WORLD`。以下示例使用同一个绝对配置档路径。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json retention run --config "$CONFIG" --world "$WORLD" --dry-run
+minebackup-cli --data-dir "$PROFILE" --json retention status --config "$CONFIG"
+```
+
+第一条命令预览本次可整理的归档。第二条读取最近的报告；其中 `data.sources` 按来源列出已保留的还原点和实际回收结果。若依赖关系阻止回收，可以在预览命令中加入 `--compact` 查看重写备份链的空间开销。确认要执行后，将 `--dry-run` 换成 `--confirm`。整理后的历史会反映新的归档文件名。

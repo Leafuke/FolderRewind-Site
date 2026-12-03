@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Minecraft hot restore and player preservation"
 description: "Coordinate Java world saving, exit and restore, choose a target and player preservation, and inspect recovery and re-entry results in a test world."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Minecraft hot restore and player preservation
@@ -11,9 +11,11 @@ Hot restore coordinates saving and game exit, waits for world files to be releas
 
 ## Choose a target and mode
 
-Select a specific version in history or use `Alt+Ctrl+Z` for Quick Restore to the active branch's unique tip. An already exact match returns `NoChanges`.
+In game chat, run `/mb list backups`, find the version by date and comment, and click **Restore** on that row. Use `/mb stop` to cancel during the default 10-second countdown. On a dedicated server, configure the restart script first. [Restore in game](./minebackup-mod.md#restore-world) · [Dedicated server restart](./minebackup-mod.md#server-restore)
 
-Remote RESTORE defaults to Clean; partial captures such as region backups use Overwrite. With `file`, the app prepares the selected historical target and its complete dependencies.
+In FolderRewind on the desktop, select a version in History or use `Alt+Ctrl+Z` for Quick Restore to the active branch's unique tip. An exact match returns `NoChanges`.
+
+An external panel using the parameterized KnotLink interface (v2) can send `RESTORE`. The default mode is Clean. Partial captures such as region backups use Overwrite. With `file`, the application prepares the selected version and its dependencies. This example requests player preservation.
 
 ```text
 cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=restore-001
@@ -29,7 +31,7 @@ The app combines target and preserved data in staging before applying. Checkout 
 
 ## Preserve a current file or directory
 
-`restore_preserve_paths` takes relative paths beneath the unique managed world root. A directory ends with `/`. Selected content and current deletions take priority. See [one-time preservation](/docs/guides/filters#restore-preserve-paths) for scope and limits.
+External panels can pass `restore_preserve_paths` in a v2 request with paths relative to the selected world's root. A directory ends with `/`. Selected content and current deletions take priority. See [one-time preservation](/en/docs/guides/filters#restore-preserve-paths) for scope and limits.
 
 ```text
 cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;preserve_player_data=false;from=panel;request_id=restore-preserve-001
@@ -37,7 +39,7 @@ cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;p
 
 ## Check restore and re-entry
 
-Review file recovery and game re-entry separately in the [notification center](/docs/guides/notifications). If re-entry fails, check the game environment; file recovery remains recorded in the details. Complete requested recovery steps before entering the world.
+Review file recovery and game re-entry separately in the [notification center](/en/docs/guides/notifications). If re-entry fails, check the game environment; file recovery remains recorded in the details. Complete requested recovery steps before entering the world.
 
 Test multiple players, explicit preservation disable, missing players, cancellation and re-entry on a copy. Bedrock uses ordinary file restore with the game closed.
 

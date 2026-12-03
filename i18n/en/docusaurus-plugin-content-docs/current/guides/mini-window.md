@@ -21,7 +21,7 @@ The default `Ctrl+Alt+A` operates on the most recently activated Mini source. Ch
 
 ## Check results
 
-Review the source, comment and final task status. Smart or Rolling still needs a restore test. If the hotkey does nothing, check the last active window, key conflicts and source readiness. After moving between monitors, confirm the window remains visible.
+Review the source, comment and final task status. After changing backup modes, restore a test file to check the result. If the hotkey does nothing, check the last active window, key conflicts and source readiness. After moving between monitors, confirm the window remains visible.
 
 <span id="core-capabilities" />
 <span id="failed-to-open-mini-window" />

@@ -23,9 +23,11 @@ Successful automatic backups and cloud syncs, including no-change runs, stay qui
 
 The center keeps the latest 200 results from the current session. Use log files for earlier operations and history for created versions.
 
-## How should I choose Full, Smart or Rolling?
+<span id="how-should-i-choose-full-smart-or-rolling" />
 
-Use Full for the first backup or an important milestone, Smart for frequent small changes, and Rolling to use a trusted baseline while creating a new independent archive. See [backup modes](/docs/guides/backup-modes).
+## Should I choose Full or Smart? What happens to my Rolling backups?
+
+Choose Full for an independent archive, or Smart for frequent backups with small changes. Version 1.10 also offers Rolling. After upgrading to a 1.11 development build, projects configured for Rolling use Full. Existing Rolling versions can still be restored. See [backup modes](/docs/guides/backup-modes).
 
 ## Why are there more versions than my retention count?
 

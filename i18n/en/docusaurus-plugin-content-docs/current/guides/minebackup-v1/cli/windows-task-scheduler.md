@@ -1,12 +1,10 @@
 ---
 sidebar_position: 9
 title: Windows Task Scheduler
-description: Deploy the MineBackup 1.16.2 Serve and Job tasks with the official XML templates
+description: Deploy the MineBackup Serve and Job tasks with the official XML templates
 ---
 
 # Windows Task Scheduler
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 Windows servers use the two XML templates supplied in the official package:
 
@@ -49,14 +47,14 @@ After preparing the Profile and Manifest, run the checks as the same server acco
 
 ```powershell
 $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
-$PROFILE = 'D:\MineBackup\server-profile'
+$profileRoot = 'D:\MineBackup\server-profile'
 $MANIFEST = 'D:\MineBackup\server.json'
 
 & $CLI --json profile validate --file $MANIFEST
-& $CLI --data-dir $PROFILE --json profile diff --file $MANIFEST
-& $CLI --data-dir $PROFILE --json profile apply --file $MANIFEST --dry-run
-& $CLI --data-dir $PROFILE --json profile apply --file $MANIFEST
-& $CLI --data-dir $PROFILE --json --no-network doctor
+& $CLI --data-dir $profileRoot --json profile diff --file $MANIFEST
+& $CLI --data-dir $profileRoot --json profile apply --file $MANIFEST --dry-run
+& $CLI --data-dir $profileRoot --json profile apply --file $MANIFEST
+& $CLI --data-dir $profileRoot --json --no-network doctor
 ```
 
 Use `config list` and `world list` to find the real IDs/paths, then complete one Backup, History, Verify, and Restore dry-run.
@@ -64,8 +62,8 @@ Use `config list` and `world list` to find the real IDs/paths, then complete one
 ## 2. Run the Job manually first
 
 ```powershell
-& $CLI --data-dir $PROFILE --json job list
-& $CLI --data-dir $PROFILE --json job run --job <JobId>
+& $CLI --data-dir $profileRoot --json job list
+& $CLI --data-dir $profileRoot --json job run --job <JobId>
 ```
 
 Check the process exit code, JSON envelope, History, and Verify. If the manual run fails, fix what the CLI reports before letting a scheduled task repeat it.
@@ -102,7 +100,7 @@ Use the Task Scheduler UI:
 6. Check it through the CLI:
 
 ```powershell
-& $CLI --data-dir $PROFILE --json serve status
+& $CLI --data-dir $profileRoot --json serve status
 ```
 
 Serve does not open a TCP/UDP management port; status uses the local CLI/IPC for that Profile.
@@ -139,11 +137,3 @@ Task Scheduler
 - Job returns `partial_success`: inspect every Stage/Step diagnostic; do not treat partial success as a complete backup.
 
 See [Commands, JSON, and exit codes](/en/docs/guides/minebackup-v1/cli/reference) for the response envelope and exit-code table.
-
-<span id="1-prepare-the-cli-profile-and-manifest" />
-<span id="2-run-the-job-manually-first" />
-<span id="3-replace-the-official-xml-placeholders" />
-<span id="4-import-the-serve-task" />
-<span id="5-import-the-job-task-and-trigger-it-manually" />
-<span id="deployment-order" />
-<span id="diagnose-a-failed-task" />

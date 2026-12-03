@@ -2,12 +2,16 @@
 sidebar_position: 8
 title: "Upgrade and migrate configuration and history"
 description: "Prepare configuration, history, archives and passwords when upgrading or moving PCs, confirm project paths and finish legacy backup adoption and recovery tests."
-reviewed_baseline: "development-1.11-api3.19"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Upgrade and migrate configuration and history
 
 When upgrading, moving PCs or switching installation channels, keep the original data and migrate configuration, history and archives separately. After a test restore, you can resume everyday backups.
+
+## When the old computer already published its history
+
+Suppose you want to continue your desktop's Documents project on a laptop. Open the cloud connection, find the project by its ID, and choose **Continue on this computer**. Select the laptop's Documents folder, a backup location, and the branch you want to continue. If the laptop already contains newer files, restore the cloud version to a separate folder for comparison before deciding which local files to keep. After restarting, approve local backups and cloud writes separately. See [cloud recovery](./cloud-recovery.md) for the full procedure.
 
 ## Prepare your files
 

@@ -1,12 +1,10 @@
 ---
 sidebar_position: 3
 title: 安装与运行前准备
-description: MineBackup 1.16.2 桌面 GUI 与无界面 CLI 的安装步骤、平台依赖、权限要求和首次检查指南
+description: MineBackup 桌面 GUI 与无界面 CLI 的安装步骤、平台依赖、权限要求和首次检查指南
 ---
 
 # 安装与运行前准备
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 这页的目标不是只把程序打开，而是让第一次备份在正确的路径、工具和权限下完成。先完成普通备份—还原闭环，再启用热备份、云归档或自动化。
 
@@ -26,15 +24,13 @@ MineBackup-CLI-<version>-linux-x64.tar.gz
 minebackup-cli_<version>_amd64.deb
 ```
 
-这些只是资产命名格式，不是固定版本 URL。统一从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 进入；生产站公开声称 1.16.2 CLI 可下载前，必须先确认 `v1.16.2` Release 已经真正发布。
+文件名中的 `<version>` 对应发布页上的版本号。
 
 CLI 不需要启动 GUI。安装后从[CLI 与服务器模式概览](/docs/guides/minebackup-v1/cli/overview)开始，并按[5 分钟快速开始](/docs/guides/minebackup-v1/cli/quick-start)完成一次验证闭环。
 
-## GUI 下载与运行
+## 选择桌面安装包
 
-MineBackup 1.16.2 的 GUI 提供 Windows x64、Linux x86_64 和 macOS arm64 分发形式。请从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 下载与平台匹配的资产，并优先核对发布页提供的 SHA-256 校验值。
-
-平台版本和桌面能力见[平台支持与安装边界](/docs/guides/minebackup-v1/platform-support)。macOS DMG 未进行 Apple 公证，第一次启动可能需要在“隐私与安全性”中选择“仍要打开”。
+在 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 选择同一发行版的安装包与 `SHA256SUMS`。Windows x64 使用 `MineBackup-windows-x64.exe`；Ubuntu/Debian x86_64 选择 `minebackup_<version>_amd64.deb` 或 `MineBackup-<version>-x86_64.AppImage`；Apple 芯片 macOS 选择 `MineBackup-<version>-macos-arm64.dmg`。核对 SHA-256 后再安装。[平台最低要求](./platform-support.md)
 
 ## 压缩工具
 
@@ -48,16 +44,9 @@ MineBackup 把 7-Zip 作为备份引擎使用。当前版本通常会按以下�
 
 云归档还需要单独配置 rclone。rclone 不随 MineBackup 分发，可在用户确认后由程序下载、校验并安装受管理版本，详见[云归档](/docs/guides/minebackup-v1/cloud-archive)。
 
-## 首次启动会做什么
+## 首次启动
 
-首次启动和后续启动会先确定配置档，再加载配置与历史：
-
-- `--data-dir <absolute path>` 可以显式指定完整配置档根目录。
-- Windows 或 AppImage 旁边存在 `portable.flag` 时，会使用相邻的 `MineBackupData`。
-- 没有显式选项时，程序使用系统默认的配置、数据、状态、缓存、运行时、工具和日志目录。
-- 如果发现旧版位置或 1.15 数据，程序会先让用户确认，再执行迁移；源文件不会被静默删除。
-
-这些位置不是 EXE 同级的固定数据文件。完整目录规则见[配置档、便携模式与 1.15 迁移](/docs/guides/minebackup-v1/data-and-migration)。
+向导会查找 Java、基岩版和支持的启动器实例。勾选要备份的实例，或点击“手动添加”选择目录，然后选择存档目录以外的备份位置。确认后，每个实例都有自己的备份配置和子目录。如果已有旧格式的数据，应先完成[配置档升级](./data-and-migration.md#upgrade)。
 
 ## 安装前的目录规划
 
@@ -87,14 +76,7 @@ MineBackup 把 7-Zip 作为备份引擎使用。当前版本通常会按以下�
 4. 使用 Full 模式完成一次手动备份。
 5. 在测试目录或测试世界中执行一次还原。
 
-Windows Service Mode 不属于安装步骤：1.16 不能安装或启动它，只能检查和清理由旧版本遗留且通过安全验证的服务。
+Windows 无人值守备份见[任务计划程序](./cli/windows-task-scheduler.md)。
 
-<span id="a-desktop-gui" />
-<span id="b-headless-cli--server" />
 <span id="gui-下载与运行" />
-<span id="压缩工具" />
-<span id="安装前的目录规划" />
-<span id="安装后最小自检" />
-<span id="选择你的安装方式" />
 <span id="首次启动会做什么" />
-<span id="首次运行检查清单" />

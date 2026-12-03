@@ -2,12 +2,12 @@
 sidebar_position: 20
 title: "Minecraft 故障排查"
 description: "检查 MineRewind、存档路径、游戏协调与归档依赖，定位地图、区域备份、玩家保留和世界合并的问题，并收集有效日志。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Minecraft 故障排查
 
-先在插件管理确认 MineRewind 的实际运行状态，再检查世界路径、Java／Bedrock 类型和相关任务诊断。
+在游戏聊天里遇到备份问题时，先输入 `/mb status` 看当前连接和项目。从 FolderRewind 桌面操作时，可在插件管理中查看 MineRewind 是否已启用，再在项目中核对世界路径和版别。
 
 | 现象 | 检查与处理 |
 | --- | --- |
@@ -23,7 +23,15 @@ reviewed_baseline: "1.10-api3.17"
 
 ## 检查游戏联动
 
-使用 `GET_CAPABILITIES` 查询当前支持的命令，再用 `LIST_BACKUPS` 检查目标。动态文件名按 percent-encoding 编码，通过 `request_id` 关联操作结果。
+| 游戏中看到的情况 | 接下来怎么做 |
+| --- | --- |
+| 找不到 `/mb` 指令 | 确认模组装在托管世界的实例上。专用服请管理员从控制台检查，玩家的指令列表会按权限过滤。 |
+| `/mb status` 显示无法连接或协议不匹配 | 在房主或服务器上启动备份软件。FolderRewind 用户可重新打开「Minecraft 入门预设」查看 MineRewind 和 KnotLink 的安装结果。模组 4.0 需要主程序提供 Minecraft 联动 v3。 |
+| 已连接，但找不到当前世界 | 对照启动器的游戏目录和项目的来源路径。若同名世界来自两个实例，请选中这次打开的那个世界。 |
+| 每次开服后，第一次备份都要选项目 | 用 `/mb status` 查看候选键，再运行 `/mb status fix <候选键>` 固定该世界的项目。 |
+| 专服还原显示 `UNCERTAIN` | 保持离线，在备份软件里按原任务编号核对磁盘结果，确认世界可以重新打开后再启动。[专服配置与恢复](./minebackup-mod.md#server-restore) |
+
+外部工具可以通过 KnotLink 参数化接口（v2）的 `GET_CAPABILITIES` 查询命令，用 `LIST_BACKUPS` 检查目标。动态文件名须按百分号编码，用 `request_id` 查找原请求的结果。[外部工具联调示例](./knotlink-mod.md)
 
 Java、Bedrock 和普通目录使用相应流程。Bedrock 先关闭游戏，再执行完整文件备份；Java 的地图、玩家 NBT 和热协调由 MineRewind 提供。
 

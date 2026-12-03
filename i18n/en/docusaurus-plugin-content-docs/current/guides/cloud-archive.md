@@ -2,16 +2,25 @@
 sidebar_position: 4
 title: "Cloud storage: connect, upload and sync"
 description: "Connect WebDAV, OneDrive, S3 or OpenList storage, verify directory access, upload backup versions and synchronize history for recovery elsewhere."
-reviewed_baseline: "development-1.11-api3.19"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Cloud storage: connect, upload and sync
 
 Keep a cloud copy alongside your local backups. Complete a local backup, connect storage, upload one version and try [recovering to a new folder](/docs/guides/cloud-recovery).
 
+## Choose what to transfer
+
+| What you want to do | Where to start | What you get |
+| --- | --- | --- |
+| Recover last night's backup on another computer | In **History**, select that version and upload a cloud copy. | The recipient can retrieve the version and the archives needed to restore it. |
+| See which backups exist on both computers | Publish the version catalog or sync history from the **Cloud history** menu. | You can browse the records. Restoring one requires the files for that version. |
+| Upload the files currently in a project folder | Choose **Upload current folder…** from the source card in Manage. | The cloud folder contains directly readable files. A download shows the proposed changes before writing them. |
+| Send someone a one-off folder | Open **Tools → Folder delivery**. | The recipient can download the delivery into a new directory using a read-only account. |
+
 ## 1. Prepare rclone and a connection
 
-Open Connect cloud storage / Complete cloud copy from a project's cloud settings, or open cloud connection management in Settings. Prepare the rclone executable, configuration file and working directory, then choose a service:
+Open **Project settings → Cloud storage → Choose location**. Select a verified connection, or add one and verify the directory. Save the project settings to use that location. Manage shared connections in the app settings.
 
 | Service | What to prepare |
 | --- | --- |
@@ -31,15 +40,19 @@ Confirm the account, directory and access result, save the connection, then sele
 
 ## 3. Upload one version
 
-In 1.11.0, check the account, directory and project before initializing a repository at an empty destination. If a previously used destination loses its repository descriptor or a known history pack, the task pauses. Check the mount, credentials and original data, then retry the same task.
+Open **History** and choose **Upload cloud copy** from the version’s menu. Review the location, versions and backup files. The first publication to an empty location asks permission to create project history there. Choose **Cloud history → Publish version catalog** if the other computer only needs to browse versions.
 
-Publish the version catalog to let someone browse history from another computer. To restore files there, select a recoverable version and upload its backup. The task includes the selected representation, its dependencies and the corresponding history. The result shows whether the app checked presence, sizes or content hashes during publication. To test recovery, use a read-only account to restore into a new folder and inspect the files.
+**Get history from cloud** reads remote records. **Sync history both ways** exchanges records between the computers. To retrieve files, choose the download action on the version you want. Open the individual entry in **Backup tasks** to see its destination, results and retry options.
 
-History identifies the state to recover; archives and their complete dependencies provide the files. Use the [notification center](/docs/guides/notifications) to check local backup, upload and history sync results individually.
+## Upload or download the current folder
 
-## Choose which project settings to save (1.11.0)
+In **Manage**, choose **Upload current folder…** from the source card menu. Check the cloud location and target subfolder. This sends the original files. An encrypted project asks for its backup password, but anyone with read access to that cloud folder can open the uploaded files directly. Check the destination before confirming. Matching cloud files will be overwritten, and cloud-only files will be kept.
 
-Portable project settings are off by default. To reuse settings on another PC, open **Choose settings to save** on the project's cloud page. Select the project name, source display names, project kind, relative backup filters or source scopes. Read the actual values shown before confirming. Local paths, account details, passwords and private plugin state stay on the device.
+**Download to current folder** previews additions, replacements and local-only files before writing. Select **New folder** to download elsewhere. Both storage modes support these commands. To send a folder outside a project, open **Tools → Folder delivery**.
+
+## Choose which project settings to save {/* #choose-which-project-settings-to-save-1110 */}
+
+Portable project settings are off by default. To reuse settings on another PC, open **Choose settings to save** under **Project settings → Cloud storage → Project settings saved with history**. Select the project name, source display names, project kind, relative backup filters or source scopes. Read the actual values shown before confirming. Local paths, account details, passwords and private plugin state stay on the device.
 
 Settings are published separately after the corresponding version job succeeds. If the backup or catalog was published and settings failed, select **Retry settings publication**. Turning the option off revokes future publication from this device. Previously published snapshots remain visible to readers.
 
@@ -55,7 +68,7 @@ A started local service continues running. Use Stop this instance in Settings wh
 
 ## Automatic uploads and recovery
 
-After testing upload and recovery, set automatic cloud publication to publish either the version catalog or recoverable backups. This applies to future successful backups. To backfill older versions, review the destination, eligible version count and estimated size before confirming. You can inspect or cancel the queued work in Tasks.
+Under **Project settings → Cloud storage → After each backup**, choose whether to publish history alone or include backup files, then save. This applies to future backups. To upload older versions, choose **History → Cloud history → Upload existing backups**. Review the directory, version count and estimated size, then follow the individual entries in **Backup tasks**.
 
 For lost local archives or another PC, use [cloud recovery](/docs/guides/cloud-recovery). You can also prepare cloud copies for a selected version in history. If a transfer fails, read the stage and diagnostics before retrying.
 

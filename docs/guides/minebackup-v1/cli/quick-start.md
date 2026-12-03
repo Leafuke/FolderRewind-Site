@@ -1,12 +1,10 @@
 ---
 sidebar_position: 2
 title: 5 分钟快速开始：从零完成第一次服务器备份
-description: 使用 MineBackup 1.16.2 CLI 按照 Manifest、备份、历史、校验到还原演练完成服务器首次配置
+description: 使用 MineBackup CLI 按照 Manifest、备份、历史、校验到还原演练完成服务器首次配置
 ---
 
 # 5 分钟快速开始：从零完成第一次服务器备份
-
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
 
 本页只追求一个结果：在不启动 GUI 的情况下完成
 **Profile → doctor → Backup → History → Verify → Restore dry-run**。Job、IPC、rclone 和 KnotLink 请等基础闭环成功后再配置。
@@ -15,10 +13,9 @@ description: 使用 MineBackup 1.16.2 CLI 按照 Manifest、备份、历史、�
 
 从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 获取与你的平台匹配的资产。Windows 使用 `MineBackup-CLI-<version>-windows-x64.zip`；Linux 使用 portable `.tar.gz` 或 `minebackup-cli_<version>_amd64.deb`。macOS 当前只有 CLI-only 构建验证，没有正式 CLI release asset。
 
-把下面两个值替换成你的实际路径：
+在 shell 中设置配置档的绝对路径：
 
 ```bash
-CLI=/opt/minebackup-cli/bin/minebackup-cli
 PROFILE=/var/lib/minebackup/server
 ```
 
@@ -26,8 +23,10 @@ Windows PowerShell 可以写成：
 
 ```powershell
 $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
-$PROFILE = 'D:\MineBackup\server-profile'
+$profileRoot = 'D:\MineBackup\server-profile'
 ```
+
+以下 shell 示例假定 `minebackup-cli` 已加入 PATH。在 PowerShell 中可用 `& $CLI` 调用程序，用 `$profileRoot` 作为 `--data-dir` 的值。
 
 ## Step 2：选择 Profile
 
@@ -101,14 +100,18 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+# 将上一条命令输出中的 configId 填到下面，再查询世界。
+CONFIG='11111111-1111-4111-8111-111111111111'
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 ```
 
 然后执行一次备份：
 
 ```bash
+# 填写 world list 返回的相对路径。
+WORLD=world
 minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
 `<relative-world-path>` 是 Manifest 中相对于 `saveRoot` 的路径，例如 `world`，不是世界的显示名称，也不是绝对路径。
@@ -117,7 +120,7 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
 确认本地 History 已经写入，并且记录对应的归档文件确实存在。
@@ -126,7 +129,7 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
+  --config "$CONFIG" --world "$WORLD" --latest
 ```
 
 `--latest` 选择的是本地 History 中归档实际存在的最新记录。Verify 成功是第一次配置闭环的重要条件，不要只看到 Backup 返回成功就跳过它。
@@ -137,7 +140,7 @@ minebackup-cli --data-dir "$PROFILE" --json verify \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
+  --config "$CONFIG" --world "$WORLD" \
   --latest --mode clean --dry-run
 ```
 
@@ -155,14 +158,3 @@ minebackup-cli --data-dir "$PROFILE" --json restore \
 ```
 
 如果任意命令返回错误，以 CLI 返回的 JSON、退出码和 `doctor` 输出为准；保留原始输出，不要先凭猜测修改路径或删除 Profile。
-
-<span id="step-1安装-cli" />
-<span id="step-2选择-profile" />
-<span id="step-3生成-manifest" />
-<span id="step-4按顺序验证并应用" />
-<span id="step-5运行-doctor" />
-<span id="step-6查-config-和-world再执行第一次-backup" />
-<span id="step-7确认-history" />
-<span id="step-8verify" />
-<span id="step-9restore-dry-run" />
-<span id="完成标志" />

@@ -2,7 +2,7 @@
 sidebar_position: 20
 title: "Switch and merge branches"
 description: "Keep alternative approaches for a source, switch branches, compare text and file results, import resolved files and continue saved merge sessions."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Switch and merge branches
@@ -18,6 +18,12 @@ Select a project and source in history, open advanced view and create a named br
 Select the destination branch, review the source path and uncommitted work, then run Checkout. Choose protection in the confirmation or make a manual backup to keep current work. After switching, check the active branch and files. Subsequent backups continue along that branch.
 
 For adopted legacy backups, restore into a test folder and create a new Full backup as a baseline for everyday branch operations. See [data migration](/docs/guides/data-migration#legacy-upgrade).
+
+## When two computers edit the same file
+
+Suppose both computers had Friday's draft. You revised chapter two offline on the laptop while the desktop uploaded a new chapter one. Sync history on the laptop and check that the desktop version is listed. Syncing the records leaves the laptop's edited document in place.
+
+In History, choose **Preserve local changes**, review the original checkpoint and source folder, and name the new branch. FolderRewind starts it at the laptop's original version and takes a full backup of the current source. Once the backup appears in History, compare the branches or merge their files. If the result is uncertain, leave the folder in place and refresh History before continuing.
 
 ## Open the merge workspace
 

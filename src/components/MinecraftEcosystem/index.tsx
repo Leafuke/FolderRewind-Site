@@ -94,7 +94,7 @@ export default function MinecraftEcosystem(): ReactNode {
       </h2>
       <p className={styles.intro}>
         <Translate id="minecraft.ecosystem.intro">
-          先按运行场景选择组件，再阅读对应页面中的安装步骤、版本矩阵和风险边界。
+          先在托管世界的机器上配置备份主程序，再按游戏加载器或服务器类型选择联动组件。附属模组通过 MineBackup-Mod 请求备份。
         </Translate>
       </p>
       <div className={styles.grid}>

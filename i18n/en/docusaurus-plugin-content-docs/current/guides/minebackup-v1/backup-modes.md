@@ -1,16 +1,14 @@
 ---
 sidebar_position: 7
 title: Backup Modes, Chain Integrity, and Safe Deletion
-description: Full, Smart, and Overwrite modes and Smart-chain maintenance rules in MineBackup 1.16.2
+description: Full, Smart, and Overwrite modes and Smart-chain maintenance rules in MineBackup
 ---
 
 # Backup Modes, Chain Integrity, and Safe Deletion
 
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
-
 MineBackup’s configuration UI still exposes **Full, Smart, and Overwrite** backup modes. They determine how archives are created, how history grows, and which files are required during restore.
 
-Do not confuse these configuration modes with `backup_mode=full|incremental` in a one-shot KnotLink request. The request value is a per-call override; it does not permanently change the configuration.
+Per-operation choices made through the game mod apply only to that backup.
 
 ## Mode comparison
 
@@ -31,27 +29,17 @@ Smart backup requires an available Full baseline. Each Smart archive records:
 
 This data lives under `_metadata/<world>/` in `state.json` and `records/` below the backup root. Keeping only archive files while deleting metadata does not guarantee that a Smart archive can still be Clean-restored.
 
-## When MineBackup creates a new Full
+<span id="when-minebackup-creates-a-new-full" />
 
-MineBackup forces Full when:
+## When a new Full backup is needed
 
-- No usable Full baseline exists.
-- Smart metadata is missing, invalid, or cannot form a complete chain.
-- The 1.15 → 1.16 migration completed only partially and the old chain is unsafe to continue.
-- The Smart count reaches `maxSmartBackupsPerFull`.
-- Another safety check determines that the existing chain cannot be continued reliably.
+A Smart chain needs a usable Full baseline. Once the configured chain-length limit is reached, the next backup starts a new Full. If archives or metadata are missing, check the log and recover the needed files. A new Full gives future backups a starting point. Restoring an older version still requires its original chain.
 
-The default `maxSmartBackupsPerFull` is 5. It limits Smart archives after each Full; it is not the total history retention count.
+<span id="important-parameters" />
 
-## Important parameters
+## How retention counts versions
 
-- `skipIfUnchanged`: skip a backup when nothing changed.
-- `keepCount`: limit automatic retention; `0` means unlimited.
-- `maxSmartBackupsPerFull`: bound a Smart chain and create a new Full at the threshold.
-- `backupBefore`: create a safety backup before restore.
-- `isSafeDelete`: attempt to preserve chain restorability when deleting a Smart archive.
-
-Do not set retention so low that it removes the Full baseline and the Smart archives that depend on it together. After changing policy, observe several real backups before applying it elsewhere.
+With a retention count of three, MineBackup looks for the three most recent verified local versions of each source. The report flags damaged versions and can count an earlier healthy version in their place. Important versions, the current baseline, and required archives are also kept, so more than three files may remain on disk. A normal `keepCount` of zero means unlimited. Overwrite retains the latest usable overwrite backup. `maxSmartBackupsPerFull` controls how many increments can follow a Full.
 
 ## Smart safe deletion
 
@@ -73,9 +61,6 @@ If you only want to hide one history item, choose “history only” deletion in
 
 When starting over or recovering from a broken chain, return to Full. Do not repair Smart by manually copying, renaming, or deleting files.
 
-<span id="how-the-smart-chain-works" />
-<span id="important-parameters" />
-<span id="mode-comparison" />
-<span id="recommendations" />
-<span id="smart-safe-deletion" />
-<span id="when-minebackup-creates-a-new-full" />
+## Preview and run cleanup
+
+Open **Backup cleanup** in the configuration. Review the protected versions, eligible files, estimated new bytes and reclaimable space for each source. Manual compaction can turn eligible retained Smart versions into independent Full backups. By default it aims to free space. The latest report gives the actual byte counts and any new filenames. The desktop app and `serve` reclaim files in background batches. A successfully uploaded archive keeps a cloud-only history entry after local cleanup. [CLI cleanup example](./cli/backup-restore.md#retention)

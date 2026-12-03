@@ -1,16 +1,14 @@
 ---
 sidebar_position: 7
 title: 备份模式、链完整性与安全删除
-description: MineBackup 1.16.2 的 Full、Smart、Overwrite 三种备份模式详解，包含 Smart 增量链工作原理、链维护规则、安全删除策略与基线重建机制
+description: MineBackup 的 Full、Smart、Overwrite 三种备份模式详解，包含 Smart 增量链工作原理、链维护规则、安全删除策略与基线重建机制
 ---
 
 # 备份模式、链完整性与安全删除
 
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
-
 MineBackup 配置界面的备份模式仍然是 **Full、Smart、Overwrite**。它们决定归档如何生成、历史如何增长，以及还原时需要哪些文件。
 
-不要把配置界面的模式与 KnotLink 一次性请求中的 `backup_mode=full|incremental` 混为一谈。后者只是单次调用覆盖项，不会把配置永久改成另一种模式。
+在游戏联动中为一次备份指定的范围仅作用于该次操作。
 
 ## 模式对比
 
@@ -31,27 +29,17 @@ Smart 备份需要一个可用的 Full 基线。每个 Smart 归档会记录：
 
 这些信息位于备份根目录 `_metadata/<世界名>/` 下的 `state.json` 和 `records/`。因此，只保留归档文件而删除元数据，不能保证 Smart 归档仍然可以 Clean 还原。
 
-## 什么时候会重新建立 Full
+<span id="什么时候会重新建立-full" />
 
-MineBackup 会在以下情况强制使用 Full：
+## 何时建立新的完整备份
 
-- 目标目录没有可用的 Full 基线。
-- Smart 元数据缺失、损坏或无法组成完整链。
-- 1.15 → 1.16 迁移只能部分完成，继续沿用旧链不安全。
-- Smart 备份数达到 `maxSmartBackupsPerFull`。
-- 其他安全检查判断现有链不能可靠延续。
+Smart 链需要可用的完整基线。达到备份配置的链长上限时，下一次备份会建立新的 Full。链的元数据或归档缺失时，先检查日志，找回所需的文件。新建 Full 可以作为以后备份的起点，无法修复缺失的旧版本。
 
-默认的 `maxSmartBackupsPerFull` 为 5。它只限制每个 Full 后的 Smart 数量，不等同于总历史保留数。
+<span id="关键参数" />
 
-## 关键参数
+## 保留数量如何计算
 
-- `skipIfUnchanged`：没有变化时跳过备份，减少无意义归档。
-- `keepCount`：限制自动保留的备份数量；`0` 表示不限制。
-- `maxSmartBackupsPerFull`：控制 Smart 链长度，达到阈值后建立新 Full。
-- `backupBefore`：还原前先建立当前状态的兜底备份。
-- `isSafeDelete`：删除 Smart 归档时尝试维护链的可还原性。
-
-保留数量不要小到同时删掉 Full 基线和仍依赖它的 Smart 链。设置变更后先观察几次真实备份，再批量应用到其他配置。
+例如把保留数量设为 3，MineBackup 会按来源寻找最近三个本地校验通过的版本。损坏的版本会在报告中标出，较早的健康版本可以补足名额。重要版本、当前基线与仍被依赖的归档也会保留，所以磁盘上可能有超过三个文件。普通模式的 `keepCount=0` 表示不限；Overwrite 单独保留最近一份可用的覆盖备份。`maxSmartBackupsPerFull` 控制完整备份之间的增量数量。
 
 ## Smart 安全删除
 
@@ -73,9 +61,6 @@ MineBackup 会在以下情况强制使用 Full：
 
 第一次使用或发生链异常时，优先回到 Full，不要通过手动复制、重命名或删除文件修补 Smart 链。
 
-<span id="smart-安全删除" />
-<span id="smart-链是如何工作的" />
-<span id="什么时候会重新建立-full" />
-<span id="关键参数" />
-<span id="模式对比" />
-<span id="选择建议" />
+## 预览并整理备份
+
+在备份配置中打开“备份整理”，先查看每个来源的保护原因、可回收文件、预计新增和回收空间。较长的 Smart 链可以通过手动整理，将符合条件的保留版本重写为独立 Full。默认以释放空间为目标。执行后以最近报告中的实际字节和新文件名为准。桌面端与 `serve` 会在后台分批回收，上传成功的归档回收后保留“仅云端”记录。[CLI 整理示例](./cli/backup-restore.md#retention)

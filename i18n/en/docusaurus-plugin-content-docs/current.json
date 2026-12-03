@@ -16,7 +16,7 @@
     "description": "The label for category 'Minecraft 专题' in sidebar 'docs'"
   },
   "sidebar.docs.category.一代时光机（MineBackup）": {
-    "message": "MineBackup (Legacy)",
+    "message": "MineBackup (first generation)",
     "description": "The label for category '一代时光机（MineBackup）' in sidebar 'docs'"
   },
   "sidebar.docs.category.命令行与服务器（CLI）": {

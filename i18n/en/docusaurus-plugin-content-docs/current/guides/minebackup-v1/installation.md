@@ -1,12 +1,10 @@
 ---
 sidebar_position: 3
 title: Installation and Setup
-description: MineBackup 1.16.2 desktop GUI and headless CLI installation, platform dependencies, and first checks
+description: MineBackup desktop GUI and headless CLI installation, platform dependencies, and first checks
 ---
 
 # Installation and Setup
-
-> This page covers **MineBackup 1.16.2, a separate product**. Use the commands, configuration and backup modes documented here. FolderRewind users should start with the [current guide](/docs/intro).
 
 The goal of this page is not merely to open the program. It is to make the first backup run with the correct paths, tools, and permissions. Establish an ordinary backup-and-restore loop before enabling hot backup, cloud archive, or automation.
 
@@ -26,15 +24,13 @@ MineBackup-CLI-<version>-linux-x64.tar.gz
 minebackup-cli_<version>_amd64.deb
 ```
 
-These are asset naming patterns, not fixed version URLs. Always start at [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases). Before the production site claims that the 1.16.2 CLI is downloadable, confirm that the `v1.16.2` Release has actually been published.
+Replace `<version>` with the release number shown on the downloads page.
 
 The CLI does not require the GUI. Start with [CLI and server overview](/en/docs/guides/minebackup-v1/cli/overview), then complete the [five-minute quick start](/en/docs/guides/minebackup-v1/cli/quick-start).
 
-## Download and run the GUI
+## Choose a desktop package
 
-MineBackup 1.16.2 provides Windows x64, Linux x86_64, and macOS arm64 GUI distributions. Download the asset for your platform from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) and, when available, verify the SHA-256 checksum published with the release.
-
-See [Platform support and installation boundaries](/en/docs/guides/minebackup-v1/platform-support) for platform ranges and desktop capabilities. The macOS DMG is not Apple-notarized; the first launch may require **Open Anyway** in Privacy & Security.
+Choose the package and `SHA256SUMS` from the same [MineBackup release](https://github.com/Leafuke/MineBackup/releases). On Windows x64 use `MineBackup-windows-x64.exe`. On Ubuntu/Debian x86_64 choose `minebackup_<version>_amd64.deb` or `MineBackup-<version>-x86_64.AppImage`. On Apple Silicon choose `MineBackup-<version>-macos-arm64.dmg`. Verify the SHA-256 digest before installation. [Minimum OS requirements](./platform-support.md)
 
 ## Compression tool
 
@@ -48,16 +44,9 @@ If the path shown in Settings is unavailable, select the compression executable 
 
 Cloud archive requires a separate rclone setup. rclone is not distributed with MineBackup; after confirmation, the application can download, verify, and install a managed version. See [Cloud archive](/en/docs/guides/minebackup-v1/cloud-archive).
 
-## What first launch does
+## First launch
 
-The application resolves the profile before loading configuration and history:
-
-- `--data-dir <absolute path>` selects a complete profile root explicitly.
-- On Windows or AppImage, an adjacent `portable.flag` selects the neighboring `MineBackupData` profile.
-- Without an explicit option, the application uses platform-default configuration, data, state, cache, runtime, tools, and log roots.
-- If old locations or 1.15 data are discovered, MineBackup asks for confirmation before migration; source files are not silently deleted.
-
-These rules replace the old assumption that fixed data files always live beside the EXE. See [Profiles, portable mode, and 1.15 migration](/en/docs/guides/minebackup-v1/data-and-migration).
+The wizard scans Java, Bedrock, and supported launcher instances. Select the instances to include or choose **Add Manually** to locate a directory. Select a backup destination outside the save directory. When you confirm, each instance gets its own configuration and backup subdirectory. If you already have legacy data, follow the [profile upgrade instructions](./data-and-migration.md#upgrade) first.
 
 ## Plan the directories
 
@@ -87,14 +76,7 @@ Before creating a configuration, confirm:
 4. Complete one manual Full backup.
 5. Restore once in a test directory or test world.
 
-Windows Service Mode is not an installation step: version 1.16 cannot install or start it. It can only inspect and remove an older service after the safety checks succeed.
+For unattended Windows backups, use the [Task Scheduler guide](./cli/windows-task-scheduler.md).
 
-<span id="a-desktop-gui" />
-<span id="b-headless-cli--server" />
-<span id="choose-your-installation-path" />
-<span id="compression-tool" />
 <span id="download-and-run-the-gui" />
-<span id="minimum-post-install-test" />
-<span id="plan-the-directories" />
-<span id="preflight-checklist" />
 <span id="what-first-launch-does" />

@@ -1,14 +1,12 @@
 ---
 sidebar_position: 2
 title: 平台支持与安装边界
-description: MineBackup 1.16.2 的 Windows、Linux、macOS 桌面与命令行支持范围、发行包形式、安装前置条件及运行边界说明
+description: MineBackup 的 Windows、Linux、macOS 桌面与命令行支持范围、发行包形式、安装前置条件及运行边界说明
 ---
 
 # 平台支持与安装边界
 
-> 本页属于 **MineBackup 1.16.2 独立产品教程**。命令、配置与备份模式按本栏目使用；FolderRewind 用户请从[当前指南](/docs/intro)开始。
-
-MineBackup 1.16.2 的备份、还原、历史记录和核心数据契约跨平台一致；桌面集成与 headless CLI 是两种分发/运行边界，应分别判断。
+MineBackup 的备份、还原、历史记录和核心数据契约跨平台一致；桌面集成与 headless CLI 是两种分发/运行边界，应分别判断。
 
 ## 支持矩阵
 
@@ -46,11 +44,11 @@ KnotLink 联动的核心协议跨平台一致，但服务发现和安装方式�
 - Linux 通过 dpkg 信息发现服务，服务由 systemd 管理。
 - macOS 通过 Installer receipt 发现服务，服务由 launchd 管理。
 
-MineBackup 可以在向导或设置页下载并校验官方服务包，然后交给系统安装器；剩余安装步骤仍由用户完成。联动模组最低版本和热流程见 [KnotLink v2 联动](/docs/guides/minebackup-v1/knotlink-integration)。
+MineBackup 可以在向导或设置页下载并校验官方服务包，然后交给系统安装器；剩余安装步骤仍由用户完成。联动模组最低版本和热流程见 [游戏联动](/docs/guides/minebackup-v1/knotlink-integration)。
 
 ## Windows Service Mode 与 CLI 的边界
 
-1.16.2 不再安装或启动旧 Windows Service Mode。Windows 设置页只保留旧服务检查和安全清理入口；服务器请使用 [CLI `serve`](/docs/guides/minebackup-v1/cli/serve)、systemd 或 Task Scheduler。Linux 与 macOS 不提供旧服务清理能力。详见[旧 Windows 服务清理](/docs/guides/minebackup-v1/service-mode)。
+无人值守备份可以使用 [CLI 作业](./cli/jobs.md)；长期监听游戏联动可以运行 [serve](./cli/serve.md)。旧安装留下的 Windows 服务见[处理指南](./service-mode.md)。
 
 ## 安装后的最小验证
 
@@ -60,10 +58,3 @@ MineBackup 可以在向导或设置页下载并校验官方服务包，然后交
 4. 完成一次 Full 备份。
 5. 在测试目录或测试世界执行一次还原。
 6. 最后再启用热键、托盘、云同步或联动服务。
-
-<span id="knotlink-的平台差异" />
-<span id="macos-首次启动" />
-<span id="windows-service-mode-与-cli-的边界" />
-<span id="安装后的最小验证" />
-<span id="支持矩阵" />
-<span id="核心能力与桌面能力是两回事" />

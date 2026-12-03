@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Minecraft 热还原与玩家保留"
 description: "协调 Java 世界保存、退出与还原，选择目标版本和玩家状态保留方式，通过通知与测试世界检查文件恢复和游戏重进结果。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "development-1.11-api3.25"
 ---
 
 # Minecraft 热还原与玩家保留
@@ -11,9 +11,11 @@ reviewed_baseline: "1.10-api3.17"
 
 ## 选择目标与方式
 
-在历史中选择明确版本，或用 `Alt+Ctrl+Z` 请求活动分支唯一尖端的快速还原。当前内容已经精确匹配时，结果为 `NoChanges`。
+在游戏里运行 `/mb list backups`，按日期和备注找到目标版本，点击这一行的「还原」。默认倒计时为 10 秒，期间可以用 `/mb stop` 取消。专用服要先配置还原后的启动脚本。[游戏内还原](./minebackup-mod.md#restore-world) · [专用服重启](./minebackup-mod.md#server-restore)
 
-远程 RESTORE 默认 Clean；区域备份等部分捕获使用 Overwrite。指定 `file` 时，应用准备相应历史目标和完整依赖。
+在 FolderRewind 桌面端，可以从历史中选一个版本，也可以按 `Alt+Ctrl+Z` 快速还原到活动分支唯一的末端版本。当前内容已与目标完全相同时，结果会显示 `NoChanges`。
+
+从外部面板调用 KnotLink 参数化接口（v2）时，`RESTORE` 默认采用 Clean 模式，区域备份等部分备份使用 Overwrite。指定 `file` 后，应用会准备该版本及其依赖文件。下例请求保留玩家状态。
 
 ```text
 cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=restore-001
@@ -29,7 +31,7 @@ cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=re
 
 ## 保留某个当前文件或目录
 
-`restore_preserve_paths` 使用唯一受管世界根下的相对路径。目录以 `/` 结尾，所选内容及其当前删除状态优先，具体范围和限额见[强保留说明](/docs/guides/filters#restore-preserve-paths)。
+外部面板可在 v2 请求中传入 `restore_preserve_paths`，填写相对于所选世界目录的路径。目录以 `/` 结尾，所选内容及其当前删除状态优先，具体范围和限额见[强保留说明](/docs/guides/filters#restore-preserve-paths)。
 
 ```text
 cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;preserve_player_data=false;from=panel;request_id=restore-preserve-001

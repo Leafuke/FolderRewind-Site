@@ -30,7 +30,7 @@ FolderRewind 为 Windows 上的重要文件夹保存版本。工作前留一个�
 | 升级、换电脑或切换安装渠道 | [数据迁移](/docs/guides/data-migration) |
 | 开发自己的扩展 | [插件开发入门](/docs/plugins/developing/quick-start) |
 
-最新安装版本见[下载页](/download)，每次发布的变化见[更新日志](/blog)。使用一代时光机的朋友可以直接进入 [MineBackup 教程](/docs/guides/minebackup-v1/overview)。
+最新安装版本见[下载页](/download)，每次发布的变化见[更新日志](/blog)。使用一代时光机时，请从 [MineBackup 发布页](https://github.com/Leafuke/MineBackup/releases) 选择桌面版或 CLI，再按 [MineBackup 教程](/docs/guides/minebackup-v1/overview)完成第一次备份。
 
 <span id="folderrewind-现在适合做什么" />
 <span id="三步开始使用" />
