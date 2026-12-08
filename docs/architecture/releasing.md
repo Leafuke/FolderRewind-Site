@@ -95,13 +95,11 @@ dotnet nuget push $ApiCandidate --source https://api.nuget.org/v3/index.json
 Set-Location $HostRoot
 (Invoke-RestMethod 'https://api.nuget.org/v3-flatcontainer/folderrewind.plugin.abstractions/index.json').versions
 ./scripts/release/Export-PublishedPluginContract.ps1 -CandidatePackage $ApiCandidate -PluginRoot $PluginRoot
-Set-Location $PluginRoot
-./tools/Verify-Contract.ps1
 ```
 
-脚本检查 API 源码已提交、候选版本与 repository commit 一致，下载公开包，比对候选 DLL 和 `3.0.0.0` 程序集身份，然后更新 `contracts/source-manifest.json`、`contracts/feed` 与插件 SDK 版本。NuGet 签名可能改变整包哈希，因此记录公开包哈希，要求 DLL 哈希一致。
+脚本检查 API 源码已提交、候选版本与 repository commit 一致，下载公开包，比对候选 DLL 和 `3.0.0.0` 程序集身份，然后更新 `contracts/source-manifest.json` 和插件 SDK 版本。下载的公开包保存在 Host 的 `artifacts/published-contracts/`。NuGet 签名可能改变整包哈希，因此记录公开包哈希，要求 DLL 哈希一致。
 
-正式插件 `NuGet.Config` 只从 NuGet.org 恢复；`contracts/feed` 公开包只用于冻结来源与验证，不作为隐藏的本地恢复源。将新精确 `.nupkg` 纳入插件 Git 输入（需要时 `git add -f`），移除已被替代的契约包。`Export-MergeContract.ps1` 生成本地预览契约，不能代替公开发布。
+提交更新后的插件 SDK 版本和 `contracts/source-manifest.json`。正式构建按 `NuGet.Config` 从 NuGet.org 还原固定版本，打包时核对还原的 SDK 包、包内 DLL 和编译实际引用的 DLL。`Export-MergeContract.ps1` 生成本地预览契约，不能代替公开发布。
 
 确保 NuGet repository commit 可在远端访问。可为候选来源建立独立 SDK 标签，不使用主程序的产品 tag；确认标签不存在后执行：
 
@@ -123,11 +121,11 @@ dotnet build FolderRewind-Plugin-Minecraft.slnx -c Release -p:Platform=x64 --no-
 dotnet test MineRewind.Tests/MineRewind.Tests.csproj -c Release -p:Platform=x64 --no-restore --no-build
 dotnet test MineRewind.World.Tests/MineRewind.World.Tests.csproj -c Release --no-restore --no-build
 dotnet msbuild MineRewind/MineRewind.csproj /t:PackFrPlugin /p:Configuration=Release "/p:Version=$ProductVersion"
-$PluginPackage = Join-Path $PluginRoot "artifacts/MineRewind-$ProductVersion.frplugin"
+$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
-World 测试使用解决方案的默认项目平台，不额外传 `Platform=x64`，否则 `--no-build` 会查错目录。PackFrPlugin 单独生成可移植托管入口；manifest 声明 `any` 时不能装入 x64-only 入口。WinUI 主程序仍使用显式 x64/ARM64。
+World 测试使用解决方案的默认项目平台，不额外传 `Platform=x64`，否则 `--no-build` 会查错目录。PackFrPlugin 单独生成可移植托管入口；manifest 声明 `any` 时不能装入 x64-only 入口。WinUI 主程序仍使用显式 x64/ARM64。运行 `tools/Build-Plugin.ps1` 时，日志和 TRX 默认写入 `artifacts/test-results/`。
 
 打包器使用独立 staging 和固定清单，包含根 manifest、领域 DLL、私有依赖、设置模式和 `contract-source.json`。检查版本、API、入口、架构与哈希；禁止携带 `FolderRewind.Plugin.Abstractions.dll`。安装、启用、取消、停用、升级/回退、失败恢复及真实游戏检查见[插件打包与发布](/docs/plugins/developing/packaging)。
 

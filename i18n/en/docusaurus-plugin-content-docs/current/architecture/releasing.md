@@ -95,13 +95,11 @@ Wait for NuGet validation and indexing. Once the public index includes the versi
 Set-Location $HostRoot
 (Invoke-RestMethod 'https://api.nuget.org/v3-flatcontainer/folderrewind.plugin.abstractions/index.json').versions
 ./scripts/release/Export-PublishedPluginContract.ps1 -CandidatePackage $ApiCandidate -PluginRoot $PluginRoot
-Set-Location $PluginRoot
-./tools/Verify-Contract.ps1
 ```
 
-The script checks committed API sources, candidate version and repository commit, downloads the public package, compares candidate DLLs and assembly identity `3.0.0.0`, then updates `contracts/source-manifest.json`, `contracts/feed` and the plugin SDK version. Registry signing can change the complete package hash, so record the public package hash while requiring identical DLL hashes.
+The script checks committed API sources, candidate version and repository commit, downloads the public package, compares the candidate DLL and assembly identity `3.0.0.0`, then updates `contracts/source-manifest.json` and the plugin SDK version. The download stays under the Host's `artifacts/published-contracts/`. Registry signing can change the complete package hash, so the script records the public package hash and requires identical DLL hashes.
 
-Production plugin `NuGet.Config` restores only from NuGet.org. The public package in `contracts/feed` freezes provenance for verification, not as a hidden local restore source. Track the new exact `.nupkg` as a plugin Git input (`git add -f` when needed), removing superseded contract packages. `Export-MergeContract.ps1` produces local preview contracts and does not replace public publication.
+Commit the updated plugin SDK version and `contracts/source-manifest.json`. Release builds restore the pinned version from NuGet.org through `NuGet.Config`. Packaging verifies the restored SDK archive, the DLL inside it and the DLL selected for compilation. `Export-MergeContract.ps1` produces local preview contracts and does not replace public publication.
 
 Ensure the NuGet repository commit is publicly accessible. An independent SDK tag can identify the candidate source without using the Host product tag. After establishing that the tag does not exist, run:
 
@@ -123,11 +121,11 @@ dotnet build FolderRewind-Plugin-Minecraft.slnx -c Release -p:Platform=x64 --no-
 dotnet test MineRewind.Tests/MineRewind.Tests.csproj -c Release -p:Platform=x64 --no-restore --no-build
 dotnet test MineRewind.World.Tests/MineRewind.World.Tests.csproj -c Release --no-restore --no-build
 dotnet msbuild MineRewind/MineRewind.csproj /t:PackFrPlugin /p:Configuration=Release "/p:Version=$ProductVersion"
-$PluginPackage = Join-Path $PluginRoot "artifacts/MineRewind-$ProductVersion.frplugin"
+$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
-World tests use the solution's default project platform. Adding `Platform=x64` makes `--no-build` search the wrong directory. PackFrPlugin independently produces a portable managed entry; a manifest declaring `any` cannot ship an x64-only entry. WinUI Host still uses explicit x64/ARM64.
+World tests use the solution's default project platform. Adding `Platform=x64` makes `--no-build` search the wrong directory. PackFrPlugin independently produces a portable managed entry; a manifest declaring `any` cannot ship an x64-only entry. WinUI Host still uses explicit x64/ARM64. `tools/Build-Plugin.ps1` writes logs and TRX files to `artifacts/test-results/` by default.
 
 The packer uses isolated staging and an approved inventory containing the root manifest, domain DLL, private dependencies, settings schema and `contract-source.json`. Verify version, API, entry, architecture and hashes. Never bundle `FolderRewind.Plugin.Abstractions.dll`. See [plugin packaging and publication](/docs/plugins/developing/packaging) for installation, activation, cancellation, deactivation, upgrade/rollback, recovery and real-game checks.
 
