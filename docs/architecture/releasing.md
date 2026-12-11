@@ -99,7 +99,7 @@ Set-Location $HostRoot
 
 脚本检查 API 源码已提交、候选版本与 repository commit 一致，下载公开包，比对候选 DLL 和 `3.0.0.0` 程序集身份，然后更新 `contracts/source-manifest.json` 和插件 SDK 版本。下载的公开包保存在 Host 的 `artifacts/published-contracts/`。NuGet 签名可能改变整包哈希，因此记录公开包哈希，要求 DLL 哈希一致。
 
-提交更新后的插件 SDK 版本和 `contracts/source-manifest.json`。正式构建按 `NuGet.Config` 从 NuGet.org 还原固定版本，打包时核对还原的 SDK 包、包内 DLL 和编译实际引用的 DLL。`Export-MergeContract.ps1` 生成本地预览契约，不能代替公开发布。
+提交更新后的插件 SDK 版本和 `contracts/source-manifest.json`。正式构建按 `NuGet.Config` 从 NuGet.org 还原固定版本，打包时核对还原的 SDK 包、包内 DLL 和编译实际引用的 DLL。
 
 确保 NuGet repository commit 可在远端访问。可为候选来源建立独立 SDK 标签，不使用主程序的产品 tag；确认标签不存在后执行：
 
@@ -116,18 +116,12 @@ git -C $HostRoot push origin "refs/tags/plugin-api/v$ApiVersion"
 ```powershell
 Set-Location $PluginRoot
 $PublicCache = "artifacts/public-sdk-$ApiVersion-$([guid]::NewGuid().ToString('N'))"
-dotnet restore FolderRewind-Plugin-Minecraft.slnx -p:Platform=x64 --configfile NuGet.Config --packages $PublicCache --no-http-cache
-dotnet build FolderRewind-Plugin-Minecraft.slnx -c Release -p:Platform=x64 --no-restore
-dotnet test MineRewind.Tests/MineRewind.Tests.csproj -c Release -p:Platform=x64 --no-restore --no-build
-dotnet test MineRewind.World.Tests/MineRewind.World.Tests.csproj -c Release --no-restore --no-build
-dotnet msbuild MineRewind/MineRewind.csproj /t:PackFrPlugin /p:Configuration=Release "/p:Version=$ProductVersion"
+./tools/Build-Plugin.ps1 -PackageCache $PublicCache
 $PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
-World 测试使用解决方案的默认项目平台，不额外传 `Platform=x64`，否则 `--no-build` 会查错目录。PackFrPlugin 单独生成可移植托管入口；manifest 声明 `any` 时不能装入 x64-only 入口。WinUI 主程序仍使用显式 x64/ARM64。运行 `tools/Build-Plugin.ps1` 时，日志和 TRX 默认写入 `artifacts/test-results/`。
-
-打包器使用独立 staging 和固定清单，包含根 manifest、领域 DLL、私有依赖、设置模式和 `contract-source.json`。检查版本、API、入口、架构与哈希；禁止携带 `FolderRewind.Plugin.Abstractions.dll`。安装、启用、取消、停用、升级/回退、失败恢复及真实游戏检查见[插件打包与发布](/docs/plugins/developing/packaging)。
+脚本运行两套插件测试，将日志和 TRX 写入 `artifacts/test-results/`，并生成 `.frplugin` 和 `.sha256`。打包器检查版本、API、可移植入口和固定载荷。`contract-source.json` 随包记录 SDK 来源。安装、启用、取消、停用、升级/回退、失败恢复及真实游戏检查见[插件打包与发布](/docs/plugins/developing/packaging)。
 
 ## 5. 发布插件并冻结 Host 内置副本
 

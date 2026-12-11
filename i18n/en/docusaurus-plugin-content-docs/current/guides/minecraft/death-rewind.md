@@ -1,6 +1,6 @@
 ---
 title: Death Rewind
-description: Request the backend-selected world version from the death screen in Fabric singleplayer and LAN-host games
+description: Ask MineBackup to restore the latest backend version from the singleplayer or LAN host's death screen
 reviewed_baseline: "1.10-api3.17"
 ---
 
@@ -10,7 +10,7 @@ Death Rewind uses the in-game **MineBackup-Mod API v2** to request checkpoints a
 
 ## Support and prerequisites
 
-The checkpoint and death-screen workflow described here is for a singleplayer world or its LAN host. Choose matching game, loader, and add-on builds on the [Death Rewind releases page](https://github.com/Leafuke/DeathRewind/releases). The mod dependency in the loader is **MineBackup-Mod**. A desktop executable does not satisfy it.
+This guide covers `2.2.0`. Periodic checkpoints and death-screen rewind are available to singleplayer and LAN hosts. The maintained targets are Fabric 26.1–26.1.2, Fabric 26.2, Fabric 26.4, NeoForge 1.21–1.21.8, and Forge 1.20–1.20.4. Fabric 26.4 requires the matching **MineBackup-Mod 4.0.1** or later, Fabric Loader 0.20.1 or later, and Fabric API 0.169.3+26.4 or a later 26.4 build. The other targets require the matching **MineBackup-Mod 4.0.0** or later, plus Fabric API on Fabric. [Death Rewind releases](https://github.com/Leafuke/DeathRewind/releases)
 
 ## Installation
 
@@ -18,31 +18,45 @@ Configure a world in MineBackup, or in FolderRewind with MineRewind. Install the
 
 ## Periodic checkpoints
 
-Death Rewind measures the interval in actual server ticks. The timer does not advance while:
+Death Rewind counts ticks from the integrated server. The timer pauses in these cases.
 
-- singleplayer is paused;
-- the world is not running;
-- a Death Rewind checkpoint request is already in flight; or
-- the death screen is open.
+- The world stops ticking, for example when singleplayer is paused.
+- The host has died and is awaiting respawn.
+- Checkpoint creation is manually paused.
+- A Death Rewind checkpoint request is in flight.
+
+While the host is alive and the world is ticking, timing continues when a LAN guest dies.
 
 When the interval is reached, Death Rewind requests a backup for the current world through MineBackup API v2 and passes its full/incremental mode and compression settings.
 
-Only one Death Rewind request can exist at a time. If MineBackup is busy, the backend fails, or the request throws an error, the request is not queued or retried immediately; the next complete cycle tries again.
+Death Rewind keeps at most one checkpoint request in flight. When MineBackup is busy, the backend fails, or the request errors, the next attempt waits for a full interval.
 
-Death Rewind's timer and MineBackup's `/mb auto` schedule are independent. Both can be enabled, but MineBackup's world-operation gate prevents concurrent changes to the same world.
+Death Rewind's timer and MineBackup's `/mb auto` schedule are independent. MineBackup coordinates access to the world.
+
+### Checkpoint commands
+
+On an integrated server, the host, players with operator permission level 2 or higher, and the server console can use these commands.
+
+| Command | Action |
+| --- | --- |
+| `/dr status` | Show checkpoint state and timing |
+| `/dr pause` | Pause periodic checkpoints for this session |
+| `/dr resume` | Clear manual pause. The timer still waits for the host to respawn and any checkpoint in flight to finish |
+| `/dr interval <minutes>` | Set the interval to 1–1440 minutes for this session and reset the timer |
 
 ## Rewinding from the death screen
 
-The death screen adds a “Rewind To A Few Minutes Ago” button below the vanilla buttons. It waits for a 20-tick anti-misclick delay and is enabled only when:
+The host's death screen offers **Rewind to Latest Backup**. It respects the vanilla 20-tick input delay and becomes available under these conditions.
 
-- the game is hosted by the local integrated server;
-- MineBackup reports that the current world is operable;
-- MineBackup has no other backup, catalog, or restore operation; and
-- Death Rewind has not already submitted a restore request.
+- The local player is the integrated server's host.
+- MineBackup reports that the current world is operable and idle.
+- The death screen can submit a new rewind request.
 
-Clicking requests the recovery target selected by the connected backend. With FolderRewind, this is the active branch's unique tip, which may come from Death Rewind, JEA, automatic tasks or manual backups. MineBackup API handles saving, exit, restore and re-entry.
+Clicking immediately requests the latest recovery target selected by the connected backend. With FolderRewind, this is the active branch's unique tip, which may come from Death Rewind, JEA, automatic tasks, or manual backups.
 
-MineBackup-Mod coordinates saving, exit and rejoin with the selected backup application. If a request fails, Death Rewind reports the reason and releases the `forceDeathRewind` lock on the vanilla buttons.
+Rewind uses MineBackup's default feedback. MineBackup also coordinates saving, exit, restore, and rejoin. If a request is rejected, fails, or is cancelled, Death Rewind releases the `forceDeathRewind` lock on the vanilla buttons.
+
+The vanilla buttons become available if the rewind result is unconfirmed. When the original backend and operation ID are known, Death Rewind makes a limited number of read-only checks. Choose **Check Rewind Result** to check that same operation. After a confirmed restore failure, you can request another rewind when the action is available again.
 
 ## Default configuration
 
@@ -67,19 +81,28 @@ The first world session creates `config/death-rewind.json`:
 | --- | --- |
 | `enabled` | Enable Death Rewind for new server sessions |
 | `intervalMinutes` | Checkpoint interval, from 1 to 1440 minutes |
-| `showBackupInfo` | Show checkpoint results in chat |
+| `showBackupInfo` | Show periodic checkpoint results in chat |
 | `forceDeathRewind` | Temporarily disable vanilla death buttons while rewind is available or submitted |
 | `backup.mode` | `full` or `incremental` |
 | `backup.compressionMethod` | `LZMA2`, `Deflate`, `BZip2`, or `zstd` |
-| `backup.compressionLevel` | 1–22 for `zstd`; 0–9 for the other algorithms supported by the implementation |
+| `backup.compressionLevel` | 1–22 for `zstd`, 1–9 for `BZip2`, and 0–9 for `LZMA2` and `Deflate` |
 
 Configuration is read only when the server session starts. Leave and re-enter the world after editing it. Invalid JSON, field types, enums, or ranges disable Death Rewind for that session without silently rewriting the original file.
 
 ## Archive retention and boundaries
 
-Death Rewind checkpoints, JEA snapshots, and normal MineBackup/FolderRewind backups share the same archive-retention policy. Death Rewind has no independent quota, fixed slot, or protected archive.
+Death Rewind checkpoints, JEA snapshots, and regular MineBackup/FolderRewind backups share the bound project's archive-retention policy.
 
-If the first periodic checkpoint has not completed and the selected backup application has no archive for the current world, death-screen rewind fails. It also cannot promise an absolutely safe point before death because the latest archive may already contain damage or other world changes.
+You can create a manual backup before the first periodic checkpoint. The latest archive may already contain damage or world changes. Choose an earlier version from the backup history if needed.
+
+<a id="release-candidate-checks-in-game" />
+
+## In-game checks
+
+1. Create a manual backup in a test world. Use `/dr interval 1` and `/dr status` to watch a periodic checkpoint.
+2. On LAN, have the guest and the host die separately. Verify that timing continues when the guest dies and that `/dr resume` clears only the manual pause while the host awaits respawn.
+3. Enable `forceDeathRewind` in a test world. Verify that the vanilla buttons unlock after a failed rewind and that MineBackup shows feedback and rejoins the world after a successful one.
+4. Simulate a submitted rewind whose final result is temporarily unavailable. Verify that the vanilla buttons remain usable and that automatic checks and **Check Rewind Result** only read the receipt for the original operation.
 
 ## Related documentation
 
@@ -88,5 +111,3 @@ If the first periodic checkpoint has not completed and the selected backup appli
 - [MineBackupPlugin (Spigot/Paper)](/en/docs/guides/minecraft/minebackup-plugin)
 - [Just Enough Accidents](/en/docs/guides/minecraft/just-enough-accidents)
 - [Hot Restore Mechanism](/en/docs/guides/minecraft/hot-restore)
-
-Run a full “create checkpoint → die → rewind → rejoin” drill in a test world before relying on the extension.

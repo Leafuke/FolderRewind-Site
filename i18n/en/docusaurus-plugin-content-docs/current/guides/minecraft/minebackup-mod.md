@@ -30,11 +30,11 @@ MineBackup-Mod lets you save progress and roll back a Minecraft Java world from 
 
 ## Back up the current world and choose a project
 
-Before heading to the End, for example, run `/mb backup Before the Ender Dragon fight`. A single matching project starts the backup immediately. When several projects match, chat shows the application, project, and folders each one covers. Select the project you want. The backup continues with your original comment. The choices expire after two minutes. If you lack permission, ask the host or an administrator to select a project, then run the backup again.
+Before heading to the End, for example, run `/mb backup Before the Ender Dragon fight`. Since mod version 4.0.1, discovery skips confirmed offline instances. With no pin, a single matching online project starts the backup immediately. When several projects match, chat shows the application, project, and folders each one covers. Select the project you want. The backup continues with your original comment. The choices expire after two minutes. If you lack permission, ask the host or an administrator to select a project, then run the backup again.
 
 After the success message, run `/mb list backups` and find your backup by date and comment. Hover over the entry to see the archive name. If the application reports no changes, the previous restore point still applies.
 
-The selection applies to everyone in this world session. To keep using the same project after a restart, run `/mb status`, then use the choice key it shows with `/mb status fix <choice>`. Use `/mb status select <choice>` for a temporary selection or `/mb status ask` to remove the pin. Pin the project before scheduling unattended backups if several match. A scheduled backup that needs a selection waits until the next scheduled attempt. [Full command list](https://github.com/Leafuke/MineBackup-Mod/blob/main/README.md#commands)
+The selection applies to everyone in this world session. To keep using the same project after a restart, run `/mb status`, then use the choice key it shows with `/mb status fix <choice>`. Use `/mb status select <choice>` for a temporary selection. If the pinned project is offline, start its backup application or run `/mb status ask` to clear the pin and match again. Pin the project before scheduling unattended backups if several match. A scheduled backup that needs a selection waits until the next scheduled attempt. [Full command list](https://github.com/Leafuke/MineBackup-Mod/blob/main/README.md#commands)
 
 <span id="hot-restore-flow" />
 
@@ -62,7 +62,9 @@ On a FolderRewind project that supports branches, `/mb list backups` opens on th
 
 To continue playing on another branch, run `/mb checkout` to list branches and `/mb checkout <branch>` to preview the switch. Check the branch, target version, and safety snapshot for unbacked changes before confirming. The world saves, closes, and reopens on the selected branch.
 
-Configure cloud storage in the backup application. Run `/mb cloud upload` and select a version to upload. To see history published by another device, run `/mb cloud sync-history` while the world is open. If an entry shows that its files are unavailable, prepare them in the backup application before restoring. Use the identifiers from the submission message with `/mb cloud status <domain> <operation>` to check the result of that task.
+Configure cloud storage in the backup application. Run `/mb cloud upload` and select a version to upload. To see history published by another device, run `/mb cloud sync-history`. Click **Check task** in chat to see the sync progress or result. Hover over the link to see the full query command. The server console prints that command directly.
+
+On Fabric 26.1, enable automatic downloads in a desktop backend that supports cloud restore. Select an eligible cloud version in `/mb list backups` or `/mb restore` completion. The desktop app downloads and verifies the required archives while the game is running and requests exit when verification succeeds. With older backends, prepare the files in the backup application before restoring in the game.
 
 <span id="dedicated-server-sidecar-restore" />
 

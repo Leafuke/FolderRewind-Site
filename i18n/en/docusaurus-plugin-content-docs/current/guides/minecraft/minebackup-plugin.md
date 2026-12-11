@@ -15,7 +15,7 @@ Choose the plugin JAR for your Spigot/Paper and Java versions on the [plugin rel
 
 ## Prerequisites and installation
 
-Place the JAR in the server’s `plugins` directory. Run the backend and local KnotLink service on the machine hosting the world. After starting the game server, run `/mb status`, then `/mb status fix` to list candidates and pin the intended target. Verify the loaded main world and target before requesting a backup.
+Place the JAR in the server’s `plugins` directory. Run the backend and local KnotLink service on the machine hosting the world. Run `/mb status` to verify the main world and backup project. Starting with 4.0.1, the plugin skips confirmed offline instances and automatically binds a single matching online project when none is pinned. If several match, an admin can choose with `/mb status fix`. If the pinned project is offline, start its application, select a replacement, or use `/mb status ask` to unpin and match again.
 
 ## Command reference
 
@@ -24,10 +24,10 @@ Use `/mb help` to list commands available to the caller. Operators have access b
 | Command | Action |
 | --- | --- |
 | `/mb save` | Save players and loaded worlds. |
-| `/mb backup [comment]` | Request a backup of the pinned world. |
+| `/mb backup [comment]` | Request a backup of the currently bound world. |
 | `/mb list backups` | Browse available versions. |
 | `/mb restore [backup reference]` | Start the restore countdown. Use `/mb confirm` or `/mb stop` before submission. |
-| `/mb cloud upload` / `/mb cloud sync-history` | Upload a backup or fetch history if the target supports it. |
+| `/mb cloud upload` / `/mb cloud sync-history` | Upload a backup or fetch history. Players with query permission can click **Check task**. The console prints the full query command. |
 | `/mb auto status` | Check the automatic backup or reminder plan. |
 
 ## Default configuration

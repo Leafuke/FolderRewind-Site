@@ -15,7 +15,7 @@ MineBackupPlugin 面向 Spigot、Paper 与兼容 Bukkit/Spigot API 的专用服�
 
 ## 前置与安装
 
-将 JAR 放入服务器的 `plugins` 目录。在托管世界的机器上运行备份主程序与本机 KnotLink 服务。启动游戏服务器后运行 `/mb status`，再用 `/mb status fix` 查看候选并固定目标。核对已加载的主世界和目标后再提交操作。
+将 JAR 放入服务器的 `plugins` 目录。在托管世界的机器上运行备份主程序与本机 KnotLink 服务。启动游戏服务器后运行 `/mb status` 核对主世界和备份项目。从插件 4.0.1 起，未固定项目时会跳过已确认离线的实例，自动绑定唯一匹配的在线项目。多个项目匹配时，请管理员用 `/mb status fix` 选择。固定项目失联时，可启动原备份软件、改选，或用 `/mb status ask` 解除固定并重新匹配。
 
 ## 命令参考
 
@@ -24,10 +24,10 @@ MineBackupPlugin 面向 Spigot、Paper 与兼容 Bukkit/Spigot API 的专用服�
 | 命令 | 操作 |
 | --- | --- |
 | `/mb save` | 保存玩家和已加载的世界。 |
-| `/mb backup [备注]` | 为固定的世界请求备份。 |
+| `/mb backup [备注]` | 请求备份当前绑定的世界。 |
 | `/mb list backups` | 浏览可选版本。 |
 | `/mb restore [备份引用]` | 发起还原倒计时。提交前可用 `/mb confirm` 确认或 `/mb stop` 取消。 |
-| `/mb cloud upload` / `/mb cloud sync-history` | 在目标支持时上传备份或拉取历史。 |
+| `/mb cloud upload` / `/mb cloud sync-history` | 上传备份或拉取历史。有查询权限的玩家可点击「查询任务」查看结果，控制台可执行回显的完整查询命令。 |
 | `/mb auto status` | 查看自动备份或提醒计划。 |
 
 ## 默认配置

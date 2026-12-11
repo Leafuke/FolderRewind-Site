@@ -99,7 +99,7 @@ Set-Location $HostRoot
 
 The script checks committed API sources, candidate version and repository commit, downloads the public package, compares the candidate DLL and assembly identity `3.0.0.0`, then updates `contracts/source-manifest.json` and the plugin SDK version. The download stays under the Host's `artifacts/published-contracts/`. Registry signing can change the complete package hash, so the script records the public package hash and requires identical DLL hashes.
 
-Commit the updated plugin SDK version and `contracts/source-manifest.json`. Release builds restore the pinned version from NuGet.org through `NuGet.Config`. Packaging verifies the restored SDK archive, the DLL inside it and the DLL selected for compilation. `Export-MergeContract.ps1` produces local preview contracts and does not replace public publication.
+Commit the updated plugin SDK version and `contracts/source-manifest.json`. Release builds restore the pinned version from NuGet.org through `NuGet.Config`. Packaging verifies the restored SDK archive, the DLL inside it and the DLL selected for compilation.
 
 Ensure the NuGet repository commit is publicly accessible. An independent SDK tag can identify the candidate source without using the Host product tag. After establishing that the tag does not exist, run:
 
@@ -116,18 +116,12 @@ Update product versions in the plugin project and manifest, keeping API requirem
 ```powershell
 Set-Location $PluginRoot
 $PublicCache = "artifacts/public-sdk-$ApiVersion-$([guid]::NewGuid().ToString('N'))"
-dotnet restore FolderRewind-Plugin-Minecraft.slnx -p:Platform=x64 --configfile NuGet.Config --packages $PublicCache --no-http-cache
-dotnet build FolderRewind-Plugin-Minecraft.slnx -c Release -p:Platform=x64 --no-restore
-dotnet test MineRewind.Tests/MineRewind.Tests.csproj -c Release -p:Platform=x64 --no-restore --no-build
-dotnet test MineRewind.World.Tests/MineRewind.World.Tests.csproj -c Release --no-restore --no-build
-dotnet msbuild MineRewind/MineRewind.csproj /t:PackFrPlugin /p:Configuration=Release "/p:Version=$ProductVersion"
+./tools/Build-Plugin.ps1 -PackageCache $PublicCache
 $PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
-World tests use the solution's default project platform. Adding `Platform=x64` makes `--no-build` search the wrong directory. PackFrPlugin independently produces a portable managed entry; a manifest declaring `any` cannot ship an x64-only entry. WinUI Host still uses explicit x64/ARM64. `tools/Build-Plugin.ps1` writes logs and TRX files to `artifacts/test-results/` by default.
-
-The packer uses isolated staging and an approved inventory containing the root manifest, domain DLL, private dependencies, settings schema and `contract-source.json`. Verify version, API, entry, architecture and hashes. Never bundle `FolderRewind.Plugin.Abstractions.dll`. See [plugin packaging and publication](/docs/plugins/developing/packaging) for installation, activation, cancellation, deactivation, upgrade/rollback, recovery and real-game checks.
+The script runs both plugin test suites, writes logs and TRX files under `artifacts/test-results/`, and produces the `.frplugin` and `.sha256` files. The packer checks the version, API, portable entry point and approved payload. The package includes `contract-source.json` to record the SDK source. See [plugin packaging and publication](/docs/plugins/developing/packaging) for installation, activation, cancellation, deactivation, upgrade/rollback, recovery and real-game checks.
 
 ## 5. Publish the plugin and freeze the Host copy
 
