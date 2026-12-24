@@ -17,13 +17,15 @@ MineBackup-Mod 让你直接在 Minecraft Java 版的聊天框里保存进度和�
 
 | 加载器 | 维护中的 Minecraft 版本 |
 | --- | --- |
-| Fabric | 1.21–1.21.8、1.21.11、26.1–26.1.2、26.2、26.3 |
+| Fabric | 1.21–1.21.8、1.21.11、26.1–26.1.2、26.2、26.3、26.4 |
 | NeoForge | 1.21–1.21.8、26.1–26.1.2 |
 | Forge | 1.20–1.20.4 |
 
 1. Windows 用户先在 FolderRewind 中使用「Minecraft 入门预设」，再为正在玩的世界创建项目。想在聊天中按日期回档，请选「版本备份」。文件夹副本项目会更新保存的副本。也可以使用第一代 MineBackup，在首次设置向导中选择存档并安装 KnotLink。让备份软件在托管世界的机器上保持运行。[FolderRewind 快速开始](./quick-start.md) · [一代游戏绑定指南](../minebackup-v1/knotlink-integration.md) · [下载 MineBackup](https://github.com/Leafuke/MineBackup/releases)
 2. 下载对应的模组 JAR。单机或开放局域网时，把它放进房主游戏实例的 `mods` 目录。专用服使用服务端的 `mods` 目录。Fabric 同时安装匹配的 Fabric API。Spigot 或 Paper 使用 MineBackupPlugin。[模组下载](https://github.com/Leafuke/MineBackup-Mod/releases) · [Spigot/Paper 指南](./minebackup-plugin.md)
 3. 进入世界后执行 `/mb status`。查看项目名和来源目录，确认它们对应你刚打开的存档。有浏览权限的访客也能用原版客户端查看聊天备份列表。在访客客户端安装模组后，可以打开设置、查看带日期和备注的指令补全，并在房主还原后自动重连 LAN。
+
+Windows 上使用 FolderRewind 1.11.4 时，请安装上表对应版本的 MineBackup-Mod 4.0.2。模组优先使用新版共享目录。确认新版端点缺席后，会到旧目录寻找一代 MineBackup。已绑定的世界要退出后才能重新选择。请在升级前完成还原和重进，过渡期每个世界使用一套备份软件。
 
 <span id="游戏内命令" />
 <span id="热备份流程" />
