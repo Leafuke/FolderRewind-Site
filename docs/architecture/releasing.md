@@ -63,7 +63,7 @@ $ApiCandidate = Join-Path $HostRoot "$ApiOutput/FolderRewind.Plugin.Abstractions
 
 ### 默认分支自动发布
 
-`plugin-v3-hardening.yml` 是现有 NuGet 自动发布入口。先把目标 API 源码集成到默认分支；`plugin_ref` 必须是已推送的插件提交。工作流从同一候选读取 SDK 版本，覆盖插件 `PluginApiPackageVersion`，测试 adapter 与 World，并要求 Host 测试及 x86/x64/ARM64 Release 构建通过。
+`plugin-v3-hardening.yml` 负责发布 NuGet 包。先把目标 API 源码集成到默认分支，再勾选 `publish_api`。工作流默认使用固定的 MineRewind 和 TextRewind 提交测试同一 SDK 候选，并要求 Host 测试和 x86/x64/ARM64 Release 构建通过。如果要覆盖 MineRewind 的默认版本，请在 `plugin_ref` 中填写已推送的完整提交 SHA。
 
 ```powershell
 $DefaultBranch = gh repo view Leafuke/FolderRewind --json defaultBranchRef --jq .defaultBranchRef.name
@@ -125,13 +125,13 @@ Get-Content "$PluginPackage.sha256"
 
 ## 5. 发布插件并冻结 Host 内置副本
 
-插件 `release-plugin-v3.yml` 只构建、测试并上传 `MineRewind-frplugin` Actions artifact，**不自动创建 GitHub Release**，当前也不由 tag push 触发。可在已推送插件分支手动运行，并核对本次 SHA 对应的测试和产物。
+准备好插件版本、SDK 来源和发布说明后，推送到各自的默认分支。MineRewind 使用 `.github/release-notes/v<版本>.md`，TextRewind 使用 `.github/release-notes/<版本>.md`。
 
-提交最终插件版本、公开 SDK 来源与哈希、`.github/release-notes/v<版本>.md`，推送并记录 `$PluginCommit`。用 `gh release list` 明确确认版本不存在后，发布已验证的两个文件：
+手动运行插件工作流时，默认只构建、测试并上传 Actions 产物。勾选 `publish` 才会用同一次运行中通过测试的插件包和校验文件创建 GitHub Release。TextRewind 需要先等对应版本的 SDK 在 NuGet.org 上可用。两个工作流都会拒绝已有的版本标签。
 
 ```powershell
-$PluginCommit = git -C $PluginRoot rev-parse HEAD
-gh release create "v$ProductVersion" $PluginPackage "$PluginPackage.sha256" -R Leafuke/FolderRewind-Plugin-Minecraft --target $PluginCommit --title "MineRewind $ProductVersion" --notes-file ".github/release-notes/v$ProductVersion.md"
+gh workflow run release-plugin-v3.yml -R Leafuke/FolderRewind-Plugin-Minecraft --ref master -f publish=true
+gh workflow run release-plugin.yml -R Leafuke/FolderRewind-Plugin-Text --ref main -f publish=true
 ```
 
 公开下载并校验包与 SHA-256 后，把**同一份字节**复制到 Host `src/FolderRewind/Assets/Plugins/`，更新 `Assets/PluginPresets/minecraft-enhanced-experience.v1.json` 的 `packagePath`。只移除/移存被替代的仓库内置包，最终恰好一份 MineRewind 及校验文件。发布后不重新打包同版本，不用 `--clobber` 替换附件。
@@ -170,6 +170,8 @@ gh release view "v$ProductVersion" -R Leafuke/FolderRewind --json url,isDraft,is
 确认插件公开下载、版本、哈希、API、架构与 manifest 相符后，按独立 Catalog 仓库规范更新 source 项并通过 CI。内置升级与 Catalog 更新是两个动作，见[官方目录与插件更新](/docs/plugins/developing/auto-update)。
 
 ### Catalog 日常维护
+
+两个插件的稳定版均已发布后，在 Catalog 的 `main` 分支手动运行 **Validate and publish catalog**，勾选 `refresh_official` 可校验附件并同步两个插件的版本、API 和 SHA-256，再部署目录。
 
 Catalog 是安装与更新的目录事实源。替换 Host 内置包不会自动更新 Catalog；先发布并重新下载插件 Release 附件，确认字节后再更新目录。
 

@@ -63,7 +63,7 @@ For local candidate verification, create a temporary configuration containing on
 
 ### Automated default-branch publication
 
-`plugin-v3-hardening.yml` is the existing automated NuGet publication entry point. Integrate intended API sources into the default branch first; `plugin_ref` must identify a pushed plugin commit. The workflow reads the SDK version from the same candidate, overrides plugin `PluginApiPackageVersion`, tests the adapter and World, and requires Host tests and x86/x64/ARM64 Release builds.
+`plugin-v3-hardening.yml` publishes the NuGet package. Integrate the API sources into the default branch and select `publish_api`. The workflow tests pinned MineRewind and TextRewind commits against the same SDK candidate and requires Host tests and x86/x64/ARM64 Release builds. To override the MineRewind revision, set `plugin_ref` to a full commit SHA that has already been pushed.
 
 ```powershell
 $DefaultBranch = gh repo view Leafuke/FolderRewind --json defaultBranchRef --jq .defaultBranchRef.name
@@ -125,13 +125,13 @@ The script runs both plugin test suites, writes logs and TRX files under `artifa
 
 ## 5. Publish the plugin and freeze the Host copy
 
-Plugin `release-plugin-v3.yml` only builds, tests and uploads the `MineRewind-frplugin` Actions artifact. It **does not create a GitHub Release** and is not currently triggered by tag pushes. Dispatch it on a pushed plugin branch and check tests and artifacts against that run's SHA.
+Push the plugin versions, SDK provenance and release notes to their default branches. MineRewind uses `.github/release-notes/v<version>.md` and TextRewind uses `.github/release-notes/<version>.md`.
 
-Commit final plugin versions, public SDK provenance/hashes and `.github/release-notes/v<version>.md`, push and record `$PluginCommit`. Use `gh release list` to establish that the version does not exist before publishing the two verified files:
+Manual plugin workflows build, test and upload Actions artifacts by default. Select `publish` to create a GitHub Release with the tested package and checksum from the same run. Wait for the matching SDK to become available on NuGet.org before running TextRewind. Both workflows reject an existing version tag.
 
 ```powershell
-$PluginCommit = git -C $PluginRoot rev-parse HEAD
-gh release create "v$ProductVersion" $PluginPackage "$PluginPackage.sha256" -R Leafuke/FolderRewind-Plugin-Minecraft --target $PluginCommit --title "MineRewind $ProductVersion" --notes-file ".github/release-notes/v$ProductVersion.md"
+gh workflow run release-plugin-v3.yml -R Leafuke/FolderRewind-Plugin-Minecraft --ref master -f publish=true
+gh workflow run release-plugin.yml -R Leafuke/FolderRewind-Plugin-Text --ref main -f publish=true
 ```
 
 Download and verify the public package and SHA-256, then copy the **same bytes** to Host `src/FolderRewind/Assets/Plugins/` and update `packagePath` in `Assets/PluginPresets/minecraft-enhanced-experience.v1.json`. Remove or move only superseded repository bundles, finishing with exactly one MineRewind package and checksum. Do not rebuild a published version or replace attachments with `--clobber`.
@@ -170,6 +170,8 @@ Reports are preserved in `setup-release-report`. `installerExperience: not-run` 
 Verify public plugin download, version, hash, API, architecture and manifest before updating source entries under the independent Catalog repository's conventions and passing CI. Bundled upgrades and Catalog updates are separate actions; see [official Catalog and plugin updates](/docs/plugins/developing/auto-update).
 
 ### Routine Catalog maintenance
+
+After both stable plugin releases are public, run **Validate and publish catalog** on the Catalog repository's `main` branch with `refresh_official` selected. It verifies the assets and updates the versions, API levels and SHA-256 digests before deploying the catalog.
 
 The Catalog is the source of installation and update facts. Replacing a Host bundle does not update it. Publish the plugin Release attachments, download them again and verify their bytes before promoting the Catalog entry.
 
