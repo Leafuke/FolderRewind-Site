@@ -2,14 +2,22 @@
 sidebar_position: 1
 title: "Minecraft 专题总览"
 description: "使用内置 MineRewind 发现和保护 Minecraft 存档，选择热备份、玩家保留、区域备份、地图预览与世界合并，并配置游戏侧联动。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft 专题总览
 
 <span id="内置与独立发布版本" />
 
-从一份世界备份开始，你可以逐步加入自动保存、地图浏览和游戏内快捷操作。FolderRewind 内置的 MineRewind 负责识别 Minecraft 世界并提供相关能力。
+FolderRewind 1.11.5 内置 MineRewind 1.11.5。项目保存备份规则，每个添加的世界目录都是一个来源。退出游戏后可以直接从桌面备份。要在游戏中备份，先确认世界实际存放在哪台电脑。
+
+| 玩法 | 在哪里准备什么 |
+| --- | --- |
+| Java 单人 | 在本机启用 MineRewind，安装 KnotLink 服务，把 [MineBackup-Mod](./minebackup-mod.md) 放进当前实例的 `mods` |
+| Java 局域网 | 房主按单人方式安装。访客无需安装备份软件 |
+| 模组专服 | 在存档所在的 Windows 服务器运行 FolderRewind 和 KnotLink，模组装在服务端 `mods`。其他系统可查看[一代服务器指南](../minebackup-v1/knotlink-integration.md) |
+| Spigot / Paper | 先停服做离线备份。联动使用服务端 `plugins` 中的专用插件，[核对构建和限制](./minebackup-plugin.md) |
+| 基岩版 | 退出游戏，按完整目录备份。无需 Java 模组或 KnotLink |
 
 <span id="1-存档发现与批量建配置" />
 <span id="minerewind-能力" />

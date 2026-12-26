@@ -1,64 +1,48 @@
 ---
 sidebar_position: 20
-title: "Discover game saves and application data"
-description: "Locate data using manifests, plugins and discovery definitions. Test rules with markers and relative paths, check accounts and decide how to track new instances."
-reviewed_baseline: "development-1.11-api3.25"
+title: "Game save discovery Beta"
+description: "Scan common Windows game save locations, choose resources by game and backup set, review accounts and scope and create a project with a preset."
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
-# Discover game saves and application data
+# Game save discovery Beta
 
-This guide covers the development build with recipe support. Check that the accounts and data are yours before choosing what to back up. Start with the default **Discover and notify** mode to review the first few scans.
+Start from **New backup project → Other games** or **Discover game saves Beta**. To protect a Minecraft world, use the [Minecraft guide](/docs/guides/minecraft/quick-start).
 
 <span id="game-save-discovery-beta" />
 <span id="automatic-game-save-discovery-beta" />
 <span id="what-discovery-means" />
-<span id="prepare-and-scan" />
-
-## Select discovery sources
-
-- **Ludusavi.** Download or update the manifest, or use a valid local manifest and overrides. Select Steam, GOG or Epic locations and check store accounts and scan roots. Review diagnostics for each location and resource support, especially registry entries.
-- **Plugins.** Enable the appropriate plugin. Minecraft discovery can combine known launchers and manually selected locations. See [Minecraft quick start](/docs/guides/minecraft/quick-start).
-- **Official discovery definitions.** Open **Backup recipes → Discovery and tracking** and explicitly enable or refresh this source. The app checks the full set before switching local copies. Later scans use local data. Browsing the official catalog or downloading a recipe leaves this setting unchanged.
-- **Local definitions.** Enable a definition from its details in the local library. Only one local version of an ID can be enabled at a time. If local and official versions of the same ID differ, disable one source or use a new ID for an independent rule, then rescan.
-
-<span id="minecraft-and-custom-locations" />
-
-## Try a custom rule
-
-Suppose each account has a folder under `Profiles/account-name/Saves` within a directory you choose, and valid save folders contain `.sav` files.
-
-1. Create a definition in the local library. Select **Manually selected folder** as the starting location. You can also infer a rule from an existing project and then edit it.
-2. Enter `Profiles/*/Saves` as the relative folder. A whole `*` component matches one directory level. Give the rule a role such as `save` and use the same role in the data group referencing it.
-3. Set `*.sav` as the required marker. When several markers are specified, each must match. Markers identify folders. To include only saves, also enter `*.sav` on a line under relative includes. A blank field passes the whole matching folder to subsequent filters.
-4. Pick the test folder containing `Profiles` and start **Live test**. Matches refresh as you edit this rule. Check active accounts, accounts with no saves and neighboring folders. The test folder stays on this PC.
-5. Save the definition. In a recipe's data group, select **Custom discovery definition** and the desired ID and version. Supply the actual location on each new PC when the rule takes a manual root.
-
-If nothing matches, check the starting location. A running program root needs the specified `.exe` to be running. Store installation roots require the matching game ID. Broad paths, linked folders and inaccessible locations may be skipped. Try narrowing the path and adding specific markers.
-
-<span id="review-and-create" />
-<span id="source-scope" />
-<span id="acceptance" />
 <span id="staged-confirmation-in-193" />
 
-## Check the results and create a project
+## Prepare and scan
 
-Select a game and backup set, then inspect accounts, full paths and relative includes. Use **Find matching recipes** to view recipes for this target. When sources point to identical or nested folders, check which files each one covers.
+Download or update the Ludusavi manifest, or use a valid local copy. Select Steam, GOG or Epic installations and check the account and library folders. Steam starts with a recent account, so check other accounts if a title is missing. Review warnings for each location, including unsupported registry entries.
 
-A source can cover a directory or a subset of files. Project filters and plugin policies further narrow the scope. Check the preview and destination before creating the project. Run a backup and test a restore before setting up [automation](/docs/guides/automation).
+<span id="source-scope" />
+<span id="acceptance" />
 
-<span id="discover-again" />
+## Review and create
+
+1. Choose a game and a backup set. For multiple accounts, check the full save path for each source.
+2. Check the preset, file preview and any relative include rules. Project filters and plugin rules can narrow the list further.
+3. Choose a destination outside the sources. Review the summary, back up and [test the result](/docs/getting-started/first-restore).
+
 <span id="rediscovery" />
 
-## Decide what happens to new data
+## Discover again
 
-In **Backup recipes → Discovery and tracking**, set **New resources in existing instances** and **New instances** separately. For example, get alerts for new worlds but keep a fixed scope for another launcher instance. You can also override tracking for individual projects. These settings cover projects that support discovery, including those created without a recipe.
+Review new saves, moved folders and changes that narrow the scope. Compare them with your manual edits before saving. If a library was unavailable during the scan, reconnect it and scan again before removing a source.
 
-| Mode | When a scan finds new data |
-| --- | --- |
-| Fixed scope | Keeps the existing selection. Rescan manually as needed. |
-| Discover and notify | Prompts you to review and decide what to add. |
-| Track automatically | Adds sources or creates projects when eligible. Ambiguous matches and conflicts still require review. |
 
-When migrating old Minecraft startup discovery settings, disabled options stay off and enabled options switch to notifications. Review and save both settings if you want automatic handling again.
+## Minecraft and custom locations
 
-If a scan is incomplete, check its diagnostics first. Previously excluded or deleted sources need individual confirmation. For sets managed by a recipe instance, go to **Instances** and continue setup. Review the sources and scope before [syncing existing projects](/docs/guides/templates). Refreshing official definitions leaves the instance's pinned version intact.
+For portable installations, select the actual instance or save directory. To pick a policy for a set of matches, see [templates](/docs/guides/templates).
+
+## Development preview
+
+Builds with Backup recipes use [a separate workflow](/docs/preview/discovery). Recipe files (`.frrecipe.json`) and recipe codes are separate from 1.11.5 templates.
+
+- <span id="select-discovery-sources" />[Select discovery sources](/docs/preview/discovery#select-discovery-sources)
+- <span id="try-a-custom-rule" />[Try a custom rule](/docs/preview/discovery#try-a-custom-rule)
+- <span id="check-the-results-and-create-a-project" />[Check the results and create a project](/docs/preview/discovery#check-the-results-and-create-a-project)
+- <span id="decide-what-happens-to-new-data" />[Decide what happens to new data](/docs/preview/discovery#decide-what-happens-to-new-data)

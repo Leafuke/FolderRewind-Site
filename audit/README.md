@@ -1,12 +1,12 @@
 # 文档维护数据
 
-当前内容基准：FolderRewind 1.10.0、内置与独立 MineRewind 1.10.0、Plugin API 3.17、公开 SDK 3.17.0。正式 Host 提交与精确发布标签见 `baseline.json`。
+正式版基准为 FolderRewind 1.11.5（API 3.28）、MineRewind 1.11.5（API 3.25）和可选的 TextRewind 0.3.0（API 3.28）。公开 SDK 为 3.28.0，两个兼容性示例使用 3.17.0。一代 MineBackup 单独按 1.17.0 维护。
 
-- `baseline.json`：发布版本、独立与内置包哈希、原路由与锚点。
-- `pages.json`：中英文页面及事实、截图、验证状态索引。
-- `acceptance.json`：公开发布信息与实际桌面场景状态。
-- `../static/img/docs/v1-10-0/manifest.json`：本次正式版五组截图及原图哈希。
+- [baseline.json](baseline.json) 记录正式发布标签、源码提交、插件包哈希与旧书签。
+- [pages.json](pages.json) 列出中英文页面与证据。`docs/preview/` 的备份方案、分享和发现跟踪单列开发提交，不计入正式版功能。
+- [acceptance.json](acceptance.json) 按日期记录网站、公开资产及桌面场景的验证范围。旧条目保留各次验收的原始版本。
+- [1.11.5 截图清单](../static/img/docs/v1-11-5/manifest.json) 记录五组双语明暗主题截图的来源与哈希。其他截图沿用采集时的版本标注。
 
-旧首页和旧截图清单继续记录各自采集时的版本。本轮原始 PNG、脚本与验证日志存入忽略的 `artifacts/refresh-110/`，新增发布文案模板位于 `scripts/templates/`。
+本轮原始 PNG 和验证日志保存在忽略的 `artifacts/content-refresh-1115/`，发布文案模板位于 `scripts/templates/`。
 
-`npm run check:all` 验证网站内容，`npm run check:release` 核对公开资产。桌面与真实游戏场景按实际结果维护。
+`npm run check:all` 检查网站。`npm run check:release` 核对公开发布资产。`npm run check:acceptance` 读取已有的实机验收记录，未做完的场景保留 pending。固定提交的示例验证见[仓库说明](../README.md)。

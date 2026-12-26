@@ -1,17 +1,21 @@
 ---
 title: MineBackupPlugin (Spigot/Paper Integration)
-description: FolderRewind/MineBackup backup, hot restore, and Sidecar handoff for Spigot and Paper dedicated servers
-reviewed_baseline: "1.10-api3.17"
+description: "Back up Spigot and Paper servers offline, distinguish historical downloads from the 4.0.1 preview and check Sidecar handoff and restarts."
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # MineBackupPlugin (Spigot/Paper Integration)
-MineBackupPlugin targets Spigot, Paper and Bukkit/Spigot-compatible dedicated servers. It saves worlds, requests Host backups through KnotLink and uses a pure-JDK Sidecar to hand off stopped-server restore operations.
+[GitHub v1.0.0](https://github.com/Leafuke/MineBackup-Plugin/releases/tag/v1.0.0) provides `MineBackupPlugin-1.0.jar`. This historical download does not establish support for Minecraft interop v3 or Sidecar. Do not use it to perform the development restore procedure on a live world.
 
-Run MineBackup or FolderRewind + MineRewind alongside a working KnotLink service.
+**Back up an existing server offline first.** Save, shut down normally and disable automatic restarts in the hosting panel. Include the main world and any separate Nether and End folders. Back up from the desktop or [MineBackup CLI](../minebackup-v1/cli/quick-start.md) and check a copy on a test server.
 
 ## Support scope
 
-Choose the plugin JAR for your Spigot/Paper and Java versions on the [plugin releases page](https://github.com/Leafuke/MineBackup-Plugin/releases). For a first-generation backend, enable Minecraft interop v3 in MineBackup and add the main world’s actual directory to a backup configuration. For FolderRewind, configure the world through its MineRewind extension. [First-generation setup](../minebackup-v1/knotlink-integration.md)
+### Development preview · 4.0.1 {/* #preview-401 */}
+
+The installation, commands and Sidecar procedure below cover the **MineBackupPlugin 4.0.1** development build with v3 support. Check the [release list](https://github.com/Leafuke/MineBackup-Plugin/releases) for the exact plugin, Java and server requirements. Stay with offline backups if a matching build is unavailable. MineBackup-Mod uses a separate release sequence.
+
+Run FolderRewind 1.11.5 with MineRewind or follow the [MineBackup 1.17.0 setup](../minebackup-v1/knotlink-integration.md) on the server. Configure the actual main world directory and enable game integration.
 
 ## Prerequisites and installation
 
@@ -33,6 +37,8 @@ Use `/mb help` to list commands available to the caller. Operators have access b
 ## Default configuration
 
 The plugin generates `plugins/MineBackupPlugin/config.yml` on first start. Set `dedicated-restore.restart-script` to the intended startup script. An automatic interval of zero disables the schedule. Use `auto-backup.mode` to select `BACKUP` or `REMIND`, then apply changes with `/mb reload`. [Configuration and permissions](https://github.com/Leafuke/MineBackup-Plugin)
+
+Check the plugin version in the test server’s startup log. Confirm the main world with `/mb status` and complete a backup before trying a restore. If the Sidecar readiness check or script check fails, stop the test and keep the server offline.
 
 ## Hot backup
 

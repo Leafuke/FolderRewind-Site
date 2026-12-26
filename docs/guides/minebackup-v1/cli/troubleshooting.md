@@ -2,6 +2,7 @@
 sidebar_position: 11
 title: CLI 故障排查
 description: 按症状、命令、错误含义和下一步操作定位 MineBackup CLI 故障，附常见错误码对照与处理建议
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # CLI 故障排查
@@ -17,7 +18,22 @@ description: 按症状、命令、错误含义和下一步操作定位 MineBacku
 → archive
 ```
 
-每次排查保留原始 JSON、stderr、退出码、`doctor` 输出和 Profile `logs/`。
+将原始 JSON、标准错误、退出码、`doctor` 输出和日志保留在本机。对外只发[脱敏样本](../logging-and-diagnostics.md)。下面的 Bash 示例沿用同一终端。先输入配置档的绝对路径，列表中有相应对象时，按需要设置变量。
+
+```bash
+read -r -p 'Profile path: ' PROFILE
+minebackup-cli --data-dir "$PROFILE" --json config list
+minebackup-cli --data-dir "$PROFILE" --json job list
+```
+
+```bash
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
+read -r -p 'jobId: ' JOB_ID
+```
+
+无作业时可跳过 `JOB_ID`。命令片段中的 `ARCHIVE` 来自目标世界的 `history list`。以下 JSON 只摘录排错所需字段。
 
 ## `profile_busy`
 
@@ -30,9 +46,9 @@ minebackup-cli --data-dir "$PROFILE" --json serve status
 minebackup-cli --data-dir "$PROFILE" --json doctor
 ```
 
-**含义**：GUI、Serve 或另一个普通 CLI 已经持有同一个 Profile 的单实例锁。
+**输出节选** `{"code":"profile_busy"}`。桌面端或另一个一次性命令可能正在占用配置档。正常运行的 `serve` 可以接受同一账户转发的请求。
 
-**下一步**：确认是否有 GUI、systemd Serve、Task Scheduler Serve 或另一个 SSH 会话；使用同一账户停止真正的拥有者。不要删除 runtime lock、pipe 或 socket，也不要用第二个 CLI 强行旁路执行。
+等待当前任务结束，核对服务账户和配置档路径。请勿直接删除锁文件或停止仍在还原的服务。[判断命令由谁执行](./serve.md)
 
 ## `invalid_profile` / `migration_required`
 
@@ -58,7 +74,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json job list
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
@@ -89,15 +105,14 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
-minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world <relative-world-path>
+
 ```
 
 **含义**：目标、权限、世界占用、归档工具、磁盘空间或备份链阶段失败；具体原因在 diagnostics/logs。
 
-**下一步**：从 `saveRoot` → 权限 → `backupRoot` 写入 → 7-Zip → History 逐层检查。先用 `--no-network` 区分本地备份与云后处理；不要删除旧链或直接切换 Smart/Full 来掩盖错误。
+**下一步**：检查来源权限、备份目录写入、7-Zip 和历史。若需要重试，先确认原任务已结束。用关闭的测试世界进行一次[手动备份](./backup-restore.md)，加全局参数 `--no-network` 可单独检查本地写入。保留旧链，不要切换模式掩盖错误。
 
 ## `verification_failed`
 
@@ -107,15 +122,16 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
-**含义**：最新本地 History 归档链、metadata 或 7-Zip 测试不完整。
+**含义**：选定归档的依赖、元数据或压缩包校验失败。
 
-**下一步**：保留失败归档和日志，确认 backupRoot 未被外部清理，检查是否只复制了单个增量包而漏掉 Full 基线/metadata。修复后重新 Backup，再 Verify；不要手工编辑 `state.json` 或 History。
+**下一步**：保存失败归档及日志，找回缺失的 Full、增量归档或元数据。重新校验同一个文件。若无法补齐，改选已验证的其他版本。新建备份无法修复旧链，请勿手改 `state.json` 或历史。
 
 ## `restore_failed`
 
@@ -125,16 +141,23 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+minebackup-cli --data-dir "$PROFILE" --json history list --config "$CONFIG" --world "$WORLD"
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
-minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
-  --latest --mode clean --dry-run
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-**含义**：归档链/metadata、7-Zip、目标权限或冷还原门禁不满足；真实 restore 还可能在提交或回滚阶段失败。
+如果该世界显示 `{"occupied":true,"coldRestoreReady":false}`，先正常停服再检查。只有 `coldRestoreReady` 为 `true` 且选定归档校验通过后才预演。
 
-**下一步**：先确认 `doctor` 的 `coldRestoreReady`。停止 Minecraft Server 和占用世界的进程，修复路径/权限后重新 dry-run；不要绕过世界占用保护，也不要把 `--confirm` 当成修复开关。
+```bash
+minebackup-cli --data-dir "$PROFILE" --json restore \
+  --config "$CONFIG" --world "$WORLD" \
+  --backup "$ARCHIVE" --mode clean --dry-run
+```
+
+**含义**：预演会检查归档链、元数据、目录权限和世界占用。实际还原还可能在替换或回滚阶段失败。
+
+**下一步**：如果实际还原失败，先保持停服，保留目录及日志，核对 `rollbackAttempted` 和 `rollbackSucceeded`。结果不明时不要再次写入。单纯预演失败则修复路径、依赖或占用问题，重新校验和预演。请勿使用 `--confirm` 处理预演失败。
 
 ## `partial_success`
 
@@ -143,13 +166,13 @@ minebackup-cli --data-dir "$PROFILE" --json restore \
 **检查命令**：
 
 ```bash
-minebackup-cli --data-dir "$PROFILE" --json job show --job <JobId>
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
+
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
-**含义**：部分 Job Stage/Step 成功，或本地备份成功但云后处理失败；本地成果通常不会因此删除。
+**输出节选** `{"code":"partial_success"}`。例如，本机备份成功，云端上传失败。先校验本地归档，再查上传日志。不要为了检查结果重复运行整份作业。
 
 **下一步**：逐个查看 diagnostics，确认每个世界是否都有 History 和 Verify。不要把部分成功当作完整服务器备份，也不要重复启用并行 Job 直到失败层明确。
 
@@ -161,7 +184,14 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json serve status
-Get-ChildItem -LiteralPath (Join-Path $PROFILE 'logs')
+ls -lt -- "$PROFILE/logs"
+```
+
+使用 [PowerShell 变量](./windows-task-scheduler.md)时，改用以下命令。
+
+```powershell
+& $CLI --data-dir $profileRoot --json serve status
+Get-ChildItem -LiteralPath (Join-Path $profileRoot 'logs')
 ```
 
 **含义**：Ctrl+C、SIGTERM、Ctrl+Break 或 `serve stop` 请求了取消；CLI 会尽量等待已启动备份、子进程树和 IPC/KnotLink 操作收尾。
@@ -174,7 +204,7 @@ Get-ChildItem -LiteralPath (Join-Path $PROFILE 'logs')
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
@@ -212,7 +242,7 @@ systemctl status minebackup-serve@server.service
 systemctl status minebackup-backup@server.timer
 systemctl list-timers 'minebackup-backup@*'
 journalctl -u minebackup-backup@server.service
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
 按 scheduler → CLI → Job → Config → World → archive 定位。手动 `job run` 失败时先修复 CLI；不要通过修改 timer 频率掩盖 Job 错误。
@@ -231,4 +261,4 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ## 某个来源整理失败
 
-用 `retention status --config <ConfigId>` 查看报告。核对 `data.sources` 中该来源的保护原因、空间和恢复路径。等待新的 Full 有时是正常结果。显式整理失败返回 6，部分来源失败返回 10，取消返回 9。[预览整理](./backup-restore.md#retention)
+用 `retention status --config "$CONFIG"` 查看报告。核对 `data.sources` 中该来源的保护原因、空间和恢复路径。等待新的 Full 有时是正常结果。显式整理失败返回 6，部分来源失败返回 10，取消返回 9。[预览整理](./backup-restore.md#retention)

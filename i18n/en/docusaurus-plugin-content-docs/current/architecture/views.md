@@ -2,7 +2,7 @@
 sidebar_position: 7
 title: "Views, wizards and navigation"
 description: "Understand manager, history, merge, spatial, cloud connection and recovery pages, lazy settings, notification navigation, themes and keyboard behavior."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Views, wizards and navigation
@@ -49,3 +49,8 @@ The bell opens the notification center. Results link to tasks, logs or history. 
 Settings sections load on demand and release resources during navigation. Appearance supports base font size and light, dark or system themes. Window materials and accent options follow licensing and current settings.
 
 Review English and Chinese, narrow windows, high DPI, keyboard focus, flyouts, cancellation and deep notification navigation. Include loading, empty, diagnostic and resumed-session states for map and merge pages.
+
+## Verify entry points and back navigation
+
+- From Settings open [Plugin center](/docs/plugins/using-plugins) (`PluginStorePage`), find TextRewind and enable it. Open `TextToolsPage` from `PluginToolsPage` and [compare two text samples](/docs/plugins/textrewind#compare-files). Go back and check keyboard focus on Tools.
+- Open a notification linked to a task. Verify the task and return to the original page. Check the filter, selection and scroll position. Press Tab to confirm focus is outside the closed flyout. See [notifications](/docs/guides/notifications).

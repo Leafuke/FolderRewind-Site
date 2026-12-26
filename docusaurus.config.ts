@@ -15,7 +15,12 @@ const config: Config = {
 
   url: 'https://folderrewind.top',
   baseUrl: '/',
-  customFields: {releaseTag: baseline.latestHostRelease, pluginVersion: baseline.plugin},
+  customFields: {
+    releaseTag: baseline.latestHostRelease,
+    pluginVersion: baseline.plugin,
+    pluginTag: baseline.latestPluginRelease,
+    textPlugin: baseline.textPlugin,
+  },
   trailingSlash: true,
 
   organizationName: 'Leafuke',
@@ -70,7 +75,7 @@ const config: Config = {
           editLocalizedFiles: true,
           blogTitle: '更新日志',
           blogDescription: 'FolderRewind 版本发布公告、功能更新说明、问题修复记录与项目动态 — 追踪备份工具的演进历程与新特性',
-          blogSidebarTitle: '所有版本',
+          blogSidebarTitle: '发布记录',
           blogSidebarCount: 'ALL',
           feedOptions: {
             type: ['rss', 'atom'],

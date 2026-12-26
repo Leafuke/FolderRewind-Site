@@ -2,6 +2,7 @@
 sidebar_position: 4
 title: Creating Your First Configuration
 description: Configure paths, worlds, compression, and backup policy using the MineBackup model
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Creating Your First Configuration
@@ -14,12 +15,14 @@ If you use multiple launchers or instances, keep each configuration tied to one 
 
 The save root is the parent directory containing the target world folders, not one world folder itself.
 
+The examples below show a Chinese-language interface. Launcher and instance paths vary. Open your own instance’s save folder and check its location.
+
 ![Save path demonstration](/img/docs/guides/minebackup-v1/where-folder-saves.gif)
 
 Common examples include:
 
-- A Java Edition path such as `%APPDATA%\\.minecraft\\saves`.
-- A Windows Bedrock path under a package directory ending in `games\\com.mojang\\minecraftWorlds`, where the actual folder names may be opaque.
+- A Java Edition path such as `%APPDATA%\.minecraft\saves`.
+- A Windows Bedrock path under a package directory ending in `games\com.mojang\minecraftWorlds`, where the actual folder names may be opaque.
 - A third-party launcher path copied from its “Open save folder” action.
 
 ![Bedrock save naming demonstration](/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg)
@@ -29,6 +32,8 @@ The wizard scans supported launcher instances. If it misses your game directory,
 ![Finding saves with PCL2](/img/docs/guides/minebackup-v1/pcl-to-find.gif)
 
 After selecting the root, scan it and confirm that at least one expected world appears with the correct name and description.
+
+For a world at `saves/Practice`, choose `saves`. If the list is empty, shows `region` or omits `Practice`, check whether you selected the world itself or another instance.
 
 Select the instances you want to include. Each confirmed instance has its own configuration and destination subdirectory.
 
@@ -80,7 +85,7 @@ Each configuration receives a stable `ConfigId`. External integration and portab
 - Retention: choose a value such as 30 according to available disk space
 - Compression method and level: keep the defaults initially
 - Backup before restore: recommended for production worlds
-- Filters: start without complex rules
+- [Filters](./filters.md) — check that the archive contains your world data before adding exclusions.
 
 The aim is to establish a verifiable baseline. Enable Smart, automation, cloud archive, and hot backup one at a time afterward.
 

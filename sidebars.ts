@@ -18,7 +18,7 @@ const sidebars: SidebarsConfig = {
       label: '日常备份',
       items: [
         'guides/backup-modes',
-        'guides/backup-file-spec',
+        'guides/semantic-backup',
         'guides/folder-management',
         'guides/game-discovery',
         'guides/templates',
@@ -29,6 +29,7 @@ const sidebars: SidebarsConfig = {
         'guides/encryption',
         'guides/filters',
         'guides/mini-window',
+        'guides/backup-file-spec',
       ],
     },
     {
@@ -40,6 +41,7 @@ const sidebars: SidebarsConfig = {
         'guides/history-branches',
         'guides/safety-snapshots',
         'guides/data-migration',
+        'guides/troubleshooting',
       ],
     },
     {
@@ -115,6 +117,7 @@ const sidebars: SidebarsConfig = {
       items: [
         'plugins/overview',
         'plugins/using-plugins',
+        'plugins/textrewind',
         'plugins/knotlink',
         'plugins/knotlink-commands',
         {
@@ -152,6 +155,11 @@ const sidebars: SidebarsConfig = {
         'architecture/data-models',
         'architecture/views',
       ],
+    },
+    {
+      type: 'category',
+      label: '开发版预览',
+      items: ['preview/recipes', 'preview/sharing', 'preview/discovery'],
     },
     'faq',
     'support',

@@ -2,7 +2,7 @@
 sidebar_position: 10
 title: "Notification center and task results"
 description: "Review backup, restore and cloud results from the bell, open related tasks and logs, and choose how the app alerts you."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Notification center and task results
@@ -36,3 +36,5 @@ Opening a task or log from a notification may filter the page to that operation.
 Read the details to identify the source and the completed stage. For example, when a local backup succeeds and its cloud upload fails, keep the local version and retry the upload. Recovery requests include diagnostics for completing recovery before further operations.
 
 Continue with [automatic backups](/docs/guides/automation) or [cloud storage](/docs/guides/cloud-archive).
+
+No entry for a scheduled run? [Check the trigger and whether automation stopped](/docs/guides/automation#stopped). If a task needs recovery, [check its last completed step](/docs/guides/troubleshooting#restore).

@@ -2,7 +2,7 @@
 sidebar_position: 10
 title: "通知中心与任务结果"
 description: "通过铃铛查看备份、还原与云操作结果，打开关联任务和日志，设置提醒级别，并管理本次运行的通知记录。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 通知中心与任务结果
@@ -36,3 +36,5 @@ reviewed_baseline: "1.10-api3.17"
 先打开详情，确认具体来源和完成阶段。例如，本地备份已完成、云上传失败时，可以保留本地版本并重试上传。需要恢复处理的结果会说明下一步，请按诊断完成恢复后再继续相关操作。
 
 继续阅读[自动化备份](/docs/guides/automation)和[云存档](/docs/guides/cloud-archive)。
+
+计划时间到了却没有记录？[检查触发条件和自动停止开关](/docs/guides/automation#stopped)。任务提示需要恢复时，先[核对最后完成的步骤](/docs/guides/troubleshooting#restore)。

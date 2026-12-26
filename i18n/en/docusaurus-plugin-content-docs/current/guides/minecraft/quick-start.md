@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "Minecraft quick start"
 description: "Enable bundled MineRewind, discover or select Java and Bedrock worlds, check paths and complete your first backup, restore and map preview."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft quick start
@@ -12,13 +12,11 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 1. Enable MineRewind
 
-To back up a Java world from Minecraft chat, start with the FolderRewind preset.
+Use a practice save. **Offline Java or Bedrock** players can close the game, enable bundled MineRewind in the [Plugin center](../../plugins/using-plugins.md) and skip to step 2. **For backups from Java chat**, complete the preset below.
 
 1. On the Windows computer hosting the world, open **Settings → Presets**, expand **Starter presets**, and click **Install preset** under **Minecraft starter preset**.
 2. The preset prepares and enables the bundled MineRewind plugin and connects to your local KnotLink service. It reuses a compatible installation. If you see download and launch prompts, confirm them and finish the KnotLink installer.
 3. Check the results shown for each step, then return to Home to create a backup project. Once the project is ready, install the MineBackup-Mod JAR for your game to use the chat commands. [Mod installation and first backup](./minebackup-mod.md)
-
-To back up saves with the game closed, you can enable bundled MineRewind directly in plugin management under Settings. [Plugin management and independent updates](../../plugins/using-plugins.md)
 
 <span id="step-2-scan-minecraft" />
 <span id="discover-instances" />
@@ -39,9 +37,13 @@ Select the world and check its edition and full path, particularly if two instan
 
 ## 3. Back up and restore
 
-Once the mod is installed, open the Java world and run `/mb status` to check the project you just created. Run `/mb backup First backup`, wait for the success message, then find the entry by comment with `/mb list backups`. To try a restore from the desktop, close the game, create a Full backup, and restore that entry from History to a test directory.
+| Backup method | How to check the first backup |
+| --- | --- |
+| Java integration · Version history | Install the mod and open the test world. Check the project with `/mb status`. Run `/mb backup First backup`, wait for success and find the comment with `/mb list backups`. Try the [block placement exercise](./minebackup-mod.md#restore-world). |
+| Folder copy | Run a manual backup from the desktop. Select **Open copy** and check the world folder and `level.dat`. Updates replace the same copy, so there is no dated list. See [hot backup](./hot-backup.md) for updates while playing. |
+| Offline Java or Bedrock · Version history | Keep the game closed. Create a Full backup from the desktop, find it by time in History and use **Share this version** to export it separately. Put a copy of the exported world in a compatible test instance and check builds and player positions. |
 
-For Java, open [map preview](/en/docs/guides/minecraft/world-preview) to browse dimensions and player positions. Keep the game closed for Bedrock operations and use ordinary file backup and restore.
+Keep your usual save untouched. Java players can also open the [map preview](./world-preview.md). After this exercise and cloud setup, try [taking turns on two computers](#take-turns-playing-one-java-world-on-two-computers-1110).
 
 <span id="next-steps" />
 <span id="recommended-settings" />

@@ -2,6 +2,7 @@
 sidebar_position: 13
 title: "连接游戏与 MineBackup"
 description: "安装本机通信服务和游戏联动组件，按实际世界目录绑定备份配置，通过桌面或常驻 CLI 检查热备份与还原结果。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 连接游戏与 MineBackup
@@ -14,8 +15,10 @@ description: "安装本机通信服务和游戏联动组件，按实际世界目
 
 ## 安装并选择世界 {/* #install */}
 
+[MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) 需要支持 v3 的游戏组件。该版本的[联动说明](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/headless-cli.md)以 Fabric 26.1 为例。[MineBackup-Mod 4.0.2](https://github.com/Leafuke/MineBackup-Mod/blob/v4.0.2/README-zh.md)明确列出一代 1.17.0+，其[发布包](https://github.com/Leafuke/MineBackup-Mod/releases/tag/v4.0.2)包含 `minebackup-fabric-26.1-4.0.2.jar`。以下以这组版本和匹配的 Fabric API 为例。更换加载器时先在测试世界验证，二代的最低版本要求不能替代一代的兼容性说明。
+
 1. 在实际存储世界的机器上安装 MineBackup 和 [KnotLinkService](https://github.com/KnotLink-Protocol/KnotLinkService/releases)。在备份配置中加入该世界，启用游戏联动。
-2. 模组化游戏安装匹配加载器和游戏的 [MineBackup-Mod](/docs/guides/minecraft/minebackup-mod)。Spigot/Paper 使用[服务端插件](/docs/guides/minecraft/minebackup-plugin)。选择明确支持 v3 的构建。仅支持旧 v2 共享端点的组件无法绑定当前世界。
+2. 将匹配的 [MineBackup-Mod](../minecraft/minebackup-mod.md) 及依赖放进房主或服务端的 `mods`。仅支持旧 v2 共享端点的组件无法绑定世界。Spigot/Paper 先阅读[历史插件包与开发版限制](../minecraft/minebackup-plugin.md)。
 3. 使用桌面端，或以世界所属账户在服务器启动启用网络的 [`serve`](./cli/serve.md)。`--no-network` 会禁用该实例的游戏联动。
 
 <span id="先做能力检查" />

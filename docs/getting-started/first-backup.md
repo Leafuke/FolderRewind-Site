@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "首次备份"
 description: "添加测试文件夹，创建 FolderRewind 备份项目并选择独立备份位置，保存第一个完整版本，再从历史与任务结果中检查。"
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 首次备份
@@ -14,7 +14,7 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 1. 准备文件夹与备份位置
 
-创建测试文件夹，例如 `D:\Demo\Documents`，放入两三个文档。另选 `D:\Demo\Backups` 作为备份位置，让来源与备份分别存放，并留出归档和临时文件的空间。
+新建一个空的练习文件夹，例如 `D:\Demo\Documents`。在里面创建“正文.txt”，写入“一月”，再创建“附录.txt”，写一行备注。另选 `D:\Demo\Backups` 存备份。练习可以用同一块磁盘，日常保护重要资料时建议使用另一块磁盘或另存一份已验证的异地副本。
 
 <span id="1-新建配置" />
 <span id="2-添加要备份的文件夹" />
@@ -25,13 +25,20 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 2. 创建项目
 
-在 1.10 中，打开「新建备份项目」，填写名称，选择普通文件夹类型，添加来源和备份位置。Minecraft 项目可从[存档发现](/docs/guides/minecraft/quick-start)进入。
+1. 首页显示首次设置选项时，选「普通文件夹」。已有项目时，打开「新建备份项目」，选「版本备份」，再选「普通文件夹」。「文件夹副本」用来更新一份能直接打开的副本，没有可回退的版本历史。
+2. 填写项目名，把 `Documents` 添加为来源。核对备份位置。手动指定目录时，应用会直接使用选中的位置。
+3. 检查摘要，确认两个测试文件都在备份范围内，备份目录位于来源之外，这次练习选「仅创建」。
 
-**使用 1.11 开发版时**，请选择「版本备份」来练习找回旧文件。「文件夹副本」保留一份能直接打开的资料，没有版本历史。
+![在创建向导选择版本备份和普通文件夹。](/img/docs/v1-11-5/creation-1115-zh-light-1604.webp)
 
-![创建前检查项目名称、来源与备份位置。](/img/docs/v1-9-6/creation-review-zh-light-1604.webp)
+游戏存档也可以从[游戏发现](/docs/guides/game-discovery)或 [Minecraft 入门](/docs/guides/minecraft/quick-start)开始。
 
-也可以结合模板或游戏发现创建项目。逐项核对实际目录与包含范围，再确认摘要。一个项目可以包含多个来源，每个来源分别保留版本。
+<details>
+<summary>还在使用 1.10？</summary>
+
+直接选「普通文件夹」并填写路径即可。这个版本没有备份方式选择。
+
+</details>
 
 <span id="3-执行备份" />
 
@@ -39,7 +46,7 @@ reviewed_baseline: "development-1.11-api3.25"
 
 在备份策略中选择 **Full**，检查过滤、压缩和加密选项后保存。首次练习可以采用完整来源范围。
 
-执行备份并填写“初始版本”等备注。等待任务结束，从任务页或[通知中心](/docs/guides/notifications)查看每个来源的结果。
+执行一次备份。若在向导中已选「创建并立即备份」，等该任务完成即可。在「备份任务」或[通知中心](/docs/guides/notifications)查看每个来源的结果。打开历史，在新版本的菜单中选「编辑备注」，填入“初始版本”。
 
 <span id="下一步" />
 <span id="方案-a查看历史记录" />
@@ -49,6 +56,6 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 4. 找到历史并练习还原
 
-打开历史，选择项目和来源，找到“初始版本”，查看时间、范围与可还原状态。然后修改一个文件、添加一个文件，按[首次还原](/docs/getting-started/first-restore)找回原来的内容。
+打开历史，选择项目和来源，找到“初始版本”，查看时间、范围与可还原状态。回到练习目录，把“正文.txt”中的“一月”改成“二月”，删除“附录.txt”，新建“草稿.txt”。按[首次还原](/docs/getting-started/first-restore)找回原来的内容。
 
 任务失败时，打开日志检查来源路径、备份位置、压缩工具和密码。完成练习后，再选择[日常备份模式](/docs/guides/backup-modes)，设置[自动化](/docs/guides/automation)或[云副本](/docs/guides/cloud-archive)。

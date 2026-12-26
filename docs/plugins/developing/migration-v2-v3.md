@@ -2,12 +2,14 @@
 sidebar_position: 20
 title: "v2 到 v3 迁移与故障恢复"
 description: "将旧 v2 插件职责迁移到独立 API 3 契约，重新设计激活、发现、设置和备份还原能力。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # v2 到 v3 迁移与故障恢复
 
-将旧 v2 插件职责迁移到独立 API 3 契约，重新设计激活、发现、设置和备份还原能力。
+| 找回旧数据的用户 | 维护旧插件的作者 |
+| --- | --- |
+| 先复制配置、历史、归档和插件私有数据。阅读[迁移步骤](/docs/guides/data-migration)，再到插件中心确认新版插件和来源。 | 保留原来的稳定身份映射和测试数据。从[最小项目](/docs/plugins/developing/quick-start)开始，用下表逐项替换旧接口，并在副本上验证恢复。 |
 
 Plugin System v3 是断代接口，不加载旧 v2 插件。一次性用户数据迁移不构成运行时兼容层。先备份配置、插件数据和归档；作者重新实现并编译独立 SDK 插件。
 
@@ -27,7 +29,7 @@ IFolderRewindPlugin 名称仍在，但方法契约已改变。移除宿主 DLL�
 
 ## 用户升级
 
-Host 可利用捆绑 MineRewind v3 做离线旧数据迁移，保留启用意图和类型化状态；旧 flat payload 放进可恢复 legacy quarantine，不执行、不擅自删除。第三方旧插件须由作者提供兼容 v3 包，不能重命名 ZIP 为 frplugin 就迁移。
+应用可通过内置 MineRewind 离线迁移旧数据，保留启用选择和设置。旧插件文件进入可恢复的隔离区。请保留隔离区原件，第三方插件需等待作者提供 v3 包和迁移说明。把 ZIP 改名为 `.frplugin` 无法转换旧插件。
 
 ## 故障处理
 

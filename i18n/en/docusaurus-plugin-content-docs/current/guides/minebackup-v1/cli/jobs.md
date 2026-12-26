@@ -2,6 +2,7 @@
 sidebar_position: 6
 title: Job Workflows
 description: Understand MineBackup CLI Jobs, Stages, Steps, and external scheduling
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Job Workflows
@@ -44,13 +45,19 @@ Windows Task Scheduler invokes the same `job run` command. A Job does not store 
 
 ## List, inspect, and run Jobs
 
+Reuse `PROFILE` from the [quick start](./quick-start.md). Enter a `jobId` from the list and review the stage order, worlds and arguments to any external programs.
+
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json job list
-minebackup-cli --data-dir "$PROFILE" --json job show --job <JobId>
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+read -r -p 'jobId: ' JOB_ID
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
-Before the first Job run, execute Backup, History, and Verify separately for each Config/World. Then run the Job manually. Keep the structured Job/Stage/Step response and exit code for diagnosis.
+Back up, verify and preview a restore for each world separately. Run the job manually only after reviewing every step.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json job run --job "$JOB_ID"
+```
 
 ## Job shape in a Manifest
 
@@ -98,6 +105,8 @@ Do not add `--prune` to the initial Job flow, and do not make a confirmed real r
 ## Failure, cancellation, and partial success
 
 A Job can finish successfully, fail, be cancelled, or be partially successful. Partial success means that some Stages/Steps completed while others failed; it is not proof that the whole Job is recoverable.
+
+Suppose stage 1 backs up the survival and test worlds in parallel, and stage 2 runs a report. If the test world fails, match its step ID and diagnostics against `job show`. Check history for the survival world’s archive. Stage 2 is skipped. Fix the test path or permissions and review any completed external steps before deciding whether to rerun them.
 
 When an error occurs:
 

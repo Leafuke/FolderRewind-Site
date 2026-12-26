@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "Installation"
 description: "Install FolderRewind from Microsoft Store or GitHub, choose x64 or ARM64, verify the package and find the data directory for your channel."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 import InstallationPaths from '@site/src/components/InstallationPaths';
@@ -30,12 +30,19 @@ Open [Microsoft Store](https://apps.microsoft.com/detail/9nwsdgxdqws4) and insta
 
 ## GitHub Setup package {/* #verify-setup */}
 
-1. Open [GitHub Releases](https://github.com/Leafuke/FolderRewind/releases).
-2. Choose x64 for Intel/AMD PCs or ARM64 for Windows on ARM.
-3. Download the matching `.sha256` file and check the SHA-256 value in PowerShell:
+1. Open the [1.11.5 release](https://github.com/Leafuke/FolderRewind/releases/tag/v1.11.5). Under **Assets**, choose `FolderRewind_1.11.5.0_Setup_x64.exe` for an Intel or AMD PC, or `FolderRewind_1.11.5.0_Setup_arm64.exe` for Windows on ARM.
+2. Download the matching file ending in `.exe.sha256` into the same folder. Keep both names unchanged.
+3. Open PowerShell in that folder and run the following block. At the prompt, type the exact name of the downloaded EXE without quotes. Continue only if it prints **OK**. If either file is missing or the values differ, stop and download both files again from the same release.
 
 ```powershell
-Get-FileHash .\FolderRewind_1.10.0.0_Setup_x64.exe -Algorithm SHA256
+& {
+    $ErrorActionPreference = 'Stop'
+    $setup = Read-Host 'Setup file name'
+    $expected = ((Get-Content -LiteralPath "$setup.sha256" -Raw).Trim() -split '\s+')[0]
+    $actual = (Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash
+    if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
+    'OK'
+}
 ```
 
 4. Run the installer and choose the installation path and scope in the English or Chinese wizard. The default is `%LOCALAPPDATA%\Programs\FolderRewind` for the current user. Installation for all users requires administrator access.
@@ -49,6 +56,12 @@ Setup includes the .NET and Windows App SDK runtimes. The installer currently ha
 <span id="requirements-and-data-paths" />
 
 ## Data directories and channels
+
+For the Store path, replace `<PackageFamilyName>` with the value printed by this PowerShell command. If there is no result, check the Windows account and the installation channel first.
+
+```powershell
+(Get-AppxPackage -Name Leafuke.FolderRewind).PackageFamilyName
+```
 
 <InstallationPaths />
 

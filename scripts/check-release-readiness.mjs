@@ -37,7 +37,7 @@ export async function checkPublicRelease({baseline, evidence, fetchImpl = fetch,
     if (required.length !== 2 || required.some(v => !Number.isInteger(v) || v < 0)
       || required[0] !== api[0] || required[1] > api[1]) failures.push(`${name} API is incompatible with the reviewed Host.`);
   }
-  if (baseline.sdk.split('.').slice(0, 2).join('.') !== exampleApi.join('.'))
+  if ((baseline.exampleSdk ?? baseline.sdk).split('.').slice(0, 2).join('.') !== exampleApi.join('.'))
     failures.push('Public SDK version does not match the example API.');
   async function response(url) {
     let result;
@@ -71,6 +71,9 @@ export async function checkPublicRelease({baseline, evidence, fetchImpl = fetch,
   const sdkVersions = await json('https://api.nuget.org/v3-flatcontainer/folderrewind.plugin.abstractions/index.json');
   if (!sdkVersions.versions.includes(baseline.sdk)) failures.push(`Public SDK ${baseline.sdk} is not listed.`);
   else if (!await restoreSdk(baseline.sdk)) failures.push('Clean public SDK restore failed.');
+  if (baseline.exampleSdk && baseline.exampleSdk !== baseline.sdk &&
+      (!sdkVersions.versions.includes(baseline.exampleSdk) || !await restoreSdk(baseline.exampleSdk)))
+    failures.push('Example SDK could not be restored from NuGet.');
   const hostTag = evidence.officialHostTag;
   if (!/^v?\d+\.\d+\.\d+(?:\.\d+)?$/.test(hostTag ?? '') || hostTag !== baseline.latestHostRelease) {
     failures.push('Official Host tag does not match the reviewed release.');
@@ -114,6 +117,24 @@ export async function checkPublicRelease({baseline, evidence, fetchImpl = fetch,
     || entry.pluginApi?.major !== pluginApi[0] || entry.pluginApi?.minor !== pluginApi[1]
     || entry.artifact?.sha256 !== baseline.pluginSha256 || entry.artifact?.url !== pluginUrl)
     failures.push(`Official Catalog does not bind reviewed MineRewind ${baseline.plugin}/API ${pluginApi.join('.')} artifact.`);
+  if (baseline.textPlugin) {
+    const {version, tag, api: required, sha256} = baseline.textPlugin;
+    if (!/^v?\d+\.\d+\.\d+$/.test(tag) || tag.replace(/^v/, '') !== version)
+      throw new Error('Invalid reviewed TextRewind tag.');
+    const name = 'TextRewind-' + version + '.frplugin';
+    const url = 'https://github.com/Leafuke/FolderRewind-Plugin-Text/releases/download/' + tag + '/' + name;
+    const matches = (catalog.entries ?? []).filter(p => p.pluginId === 'com.folderrewind.textrewind');
+    const text = matches[0];
+    if (matches.length !== 1 || text.channel !== 'stable' || text.version !== version ||
+        text.artifact?.url !== url || text.artifact?.sha256 !== sha256 ||
+        text.pluginApi?.major !== api[0] || text.pluginApi?.minor > api[1] ||
+        [text.pluginApi?.major, text.pluginApi?.minor].join('.') !== required)
+      failures.push('Official Catalog does not bind the reviewed TextRewind release.');
+    const assets = (await release('FolderRewind-Plugin-Text', tag)).assets;
+    const packageAsset = assets.find(a => a.name === name && a.browser_download_url === url);
+    if (!packageAsset) failures.push('TextRewind release package missing or mismatched.');
+    else await verify(packageAsset, sha256);
+  }
   const manualFailures = checkManualAcceptance(evidence);
   return {ready: failures.length === 0, failures, downloads, sdk: baseline.sdk, hostTag, pluginTag,
     manualAcceptance: {ready: manualFailures.length === 0, failures: manualFailures}};

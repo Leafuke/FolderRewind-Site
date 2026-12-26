@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {parse} from 'node-html-parser';
+import {parse as parseHtml} from 'node-html-parser';
+
+// The minifier emits e.g. <a href=/blog/v1.11.5-release/>. In HTML the final
+// slash belongs to href, but node-html-parser treats the anchor as self-closing.
+const parse = html => parseHtml(html.replace(/\bhref=(\/[^"'\s<>]*\/)>/g, 'href="$1">'));
 const baseline = JSON.parse(fs.readFileSync('audit/baseline.json', 'utf8'));
 const errors=[];
 let checked=0;
@@ -24,7 +28,7 @@ for (const locale of ['','en']) {
     const root=parse(fs.readFileSync(pageFile,'utf8'));
     for (const image of root.querySelectorAll('img[src]')) {
       const src = image.getAttribute('src');
-      if (!/^\/img\/(?:homepage|docs\/v1-(?:9-6|10-0))\//.test(src)) continue;
+      if (!/^\/img\/(?:homepage|docs\/v1-(?:9-6|10-0|11-5))\//.test(src)) continue;
       if (!image.getAttribute('srcset') || !image.closest('a')) errors.push(`Capture lost responsive preview: ${url} → ${src}`);
     }
     for (const image of root.querySelectorAll('article img[src]')) {
@@ -45,6 +49,18 @@ for (const locale of ['','en']) {
 
 // Existence alone is insufficient: an alias after the article scrolls to the footer.
 const bookmarks = [
+  ['docs/faq', '安装后无法启动怎么办', 'startup-help'],
+  ['en/docs/faq', 'what-should-i-do-if-the-app-wont-launch-after-installation', 'startup-help'],
+  ['docs/faq', '为什么自动备份突然停止了', 'auto-stopped'],
+  ['en/docs/faq', 'why-did-auto-backup-stop-unexpectedly', 'auto-stopped'],
+  ['docs/faq', '可以只还原部分文件吗', 'one-file'],
+  ['en/docs/faq', 'can-i-restore-only-selected-files', 'one-file'],
+  ['docs/plugins/knotlink-commands', 'backup', '备份参数'],
+  ['en/docs/plugins/knotlink-commands', 'backup_all', 'backup-options'],
+  ['docs/plugins/knotlink-commands', 'mark_important', 'mark_important-与当前世界'],
+  ['en/docs/plugins/knotlink-commands', 'mark_important', 'importance-and-current-world-selectors'],
+  ['docs/plugins/knotlink-commands', '信号', '响应与信号'],
+  ['en/docs/plugins/knotlink-commands', 'signals', 'responses-and-signals'],
   ['docs/intro', '三步开始使用', '从一个文件夹开始'],
   ['en/docs/intro', 'start-in-3-steps', 'start-with-one-folder'],
   ['docs/getting-started/installation', 'setup-exe', 'verify-setup'],
@@ -68,6 +84,21 @@ for (const prefix of ['', 'en/']) {
   if (!download.querySelectorAll('a').some(link => link.getAttribute('href') === tagUrl)) {
     errors.push(`/${prefix}download/ must link to the reviewed release ${baseline.latestHostRelease}`);
   }
+  for (const [repo, tag] of [
+    ['FolderRewind-Plugin-Minecraft', baseline.latestPluginRelease],
+    ['FolderRewind-Plugin-Text', baseline.textPlugin.tag],
+  ]) {
+    const url = 'https://github.com/Leafuke/' + repo + '/releases/tag/' + tag;
+    if (!download.querySelectorAll('a').some(link => link.getAttribute('href') === url))
+      errors.push('Missing plugin release link: ' + prefix + url);
+  }
+  const blog = parse(fs.readFileSync(path.join(root, 'blog/index.html'), 'utf8'));
+  const current = blog.querySelector('main strong')?.closest('a')?.getAttribute('href');
+  if (current !== '/' + prefix + 'blog/' + baseline.latestHostRelease + '-release/')
+    errors.push('Wrong current release on /' + prefix + 'blog/');
+  const modes = parse(fs.readFileSync(path.join(root, 'docs/guides/backup-modes/index.html'), 'utf8'));
+  if (!modes.querySelectorAll('img[srcset]').some(img => img.getAttribute('src')?.includes('/retention-detail-') && img.closest('a')))
+    errors.push('Missing responsive retention preview in ' + (prefix || 'zh'));
   const indexName = fs.readdirSync(root).find(name => /^search-index-\w+\.json$/.test(name));
   const titles = indexName && JSON.parse(fs.readFileSync(path.join(root, indexName), 'utf8'))[0].documents;
   if (!titles?.some(doc => doc.u === '/' + prefix + 'download/' && doc.t)) {

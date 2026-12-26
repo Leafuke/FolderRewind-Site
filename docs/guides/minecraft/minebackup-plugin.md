@@ -1,17 +1,21 @@
 ---
 title: MineBackupPlugin（Spigot/Paper 联动插件）
-description: 为 Spigot 和 Paper 专用服务器提供 FolderRewind/MineBackup 联动能力，通过 KnotLink 协议请求备份与热还原，并由纯 JDK Sidecar 安全交接文件释放流程
-reviewed_baseline: "1.10-api3.17"
+description: "为 Spigot 和 Paper 服务器安排离线备份，识别历史下载包与 4.0.1 开发版，了解联动 v3、Sidecar 和重启验证。"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # MineBackupPlugin（Spigot/Paper 联动插件）
-MineBackupPlugin 面向 Spigot、Paper 与兼容 Bukkit/Spigot API 的专用服务器。它保存世界，通过 KnotLink 请求主程序备份，并在还原时使用纯 JDK Sidecar 交接停服后的文件操作。
+[GitHub 上的 v1.0.0](https://github.com/Leafuke/MineBackup-Plugin/releases/tag/v1.0.0) 提供 `MineBackupPlugin-1.0.jar`。这是历史包，不能据此确认支持 Minecraft 联动 v3 或 Sidecar。不要用它按本页的开发版步骤还原正式世界。
 
-同时运行 MineBackup 或 FolderRewind + MineRewind，并准备可用的 KnotLink 服务。
+**现有服务器先做离线备份。** 正常保存并停服，确认面板不会自动重启。将主世界及需要的下界、末地目录一并加入备份范围，用桌面端或[一代 CLI](../minebackup-v1/cli/quick-start.md) 创建备份并在测试服务器检查副本。
 
 ## 适用范围
 
-在[插件发布页](https://github.com/Leafuke/MineBackup-Plugin/releases)选择与 Spigot/Paper 和 Java 匹配的 JAR。一代 MineBackup 需要启用 Minecraft 联动 v3，并将主世界实际目录加入备份配置。使用二代 FolderRewind 时通过 MineRewind 配置世界。[一代联动设置](../minebackup-v1/knotlink-integration.md)
+### 开发版预览 · 4.0.1 {/* #preview-401 */}
+
+下文的安装、指令和 Sidecar 流程仅适用于明确支持 v3 的 **MineBackupPlugin 4.0.1** 开发构建。先在[发布列表](https://github.com/Leafuke/MineBackup-Plugin/releases)核对插件名称、版本、Java 和服务端要求。没有对应构建时停在离线备份。模组版 MineBackup-Mod 的版本号不适用于本插件。
+
+在服务器上运行 FolderRewind 1.11.5 和 MineRewind，或按[一代设置](../minebackup-v1/knotlink-integration.md)运行 MineBackup 1.17.0。将实际主世界目录加入项目，确认备份端已启用游戏联动。
 
 ## 前置与安装
 
@@ -33,6 +37,8 @@ MineBackupPlugin 面向 Spigot、Paper 与兼容 Bukkit/Spigot API 的专用服�
 ## 默认配置
 
 首次启动会生成 `plugins/MineBackupPlugin/config.yml`。在 `dedicated-restore.restart-script` 中指定重启脚本。自动任务间隔为零时关闭，`auto-backup.mode` 可设为 `BACKUP` 或 `REMIND`。修改后用 `/mb reload` 重载。[配置与权限](https://github.com/Leafuke/MineBackup-Plugin)
+
+在测试服务器启动日志核对插件版本。确认 `/mb status` 显示目标主世界并能备份，再试还原。若没有 Sidecar 就绪提示或重启脚本检查失败，停止测试并保持离线。
 
 ## 热备份
 

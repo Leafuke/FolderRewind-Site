@@ -2,48 +2,37 @@
 sidebar_position: 5
 title: Backup, History, Verify, and Restore
 description: Use MineBackup CLI for Backup, History, Verify, Restore dry-runs, and cold restores
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Backup, History, Verify, and Restore
 
-After the Profile has passed `profile apply` and `doctor`, use this task flow to complete the first verifiable loop:
+Use the Bash variable `PROFILE` from the [quick start](./quick-start.md), set to the absolute path of your MineBackup 1.17.0 profile. To recover an existing backup, skip the new backup in step 3 and choose the record in step 4.
 
 ```text
-Find Config
-  ↓
-Find World
-  ↓
-Run Backup
-  ↓
-Inspect History
-  ↓
-Verify
-  ↓
-Restore dry-run
-  ↓
-(after separate approval) real Restore
+Select the configuration and world → Back up if needed → Choose an archive in history
+→ Close the world and check for open files → Verify the selected file → Preview the restore
+→ Perform a real restore only after separate confirmation
 ```
 
 ## 1. Find the Config
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
+read -r -p 'configId: ' CONFIG
 ```
 
 Record the `configId` you will use. Do not guess it from the Manifest name, array order, or a screenshot; use the canonical UUID returned by the CLI.
-
-Set `CONFIG` to the returned UUID before continuing.
 
 ## 2. Find the World
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json world list \
   --config "$CONFIG"
+read -r -p 'world path: ' WORLD
 ```
 
 Record the relative path returned by the CLI. `--world` accepts the canonical relative path from the Config, such as `world` or `world_nether`; it does not accept a display name, numeric index, or absolute path.
-
-Set `WORLD` to the relative path shown above.
 
 ## 3. Run Backup
 
@@ -53,7 +42,7 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
   --comment "before upgrade"
 ```
 
-Direct `backup` and a Job Backup Step share change detection, SkipIfUnchanged, Smart chains, retention, metadata, HistoryRepository, and optional cloud post-processing. `--no-network` disables KnotLink and cloud post-processing; judge the local result from the CLI response.
+Direct backups and job steps detect changes, apply retention rules and update history. `--no-network` disables KnotLink and subsequent cloud operations. For a live world, check for warnings about an uncoordinated backup. If necessary, stop the server normally and repeat the backup.
 
 ## 4. Inspect History
 
@@ -62,28 +51,41 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
   --config "$CONFIG" --world "$WORLD"
 ```
 
-History records the archive chain, metadata, and local-file relationships. History is not the archive itself; disaster recovery must preserve metadata with the archives instead of copying one `.7z` file alone.
+Check the time, world and comment in `data.history`. Choose a local Full backup or a Smart backup with all dependencies. Note its `backupFile`. When [moving machines](../data-and-migration.md), bring the Full archive, required increments and `_metadata`.
 
-## 5. Verify the latest archive
+## 5. Verify the selected archive {/* #5-verify-the-latest-archive */}
+
+For a restore rehearsal, shut down the server normally, run `minebackup-cli --data-dir "$PROFILE" --json --no-network doctor` and check `coldRestoreReady=true` for this world.
+
+Enter the selected record’s `backupFile`. Keep the same terminal and variables for the remaining steps.
 
 ```bash
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config "$CONFIG" --world "$WORLD" --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-`--latest` selects only the newest local History record whose archive actually exists. Verify checks the archive chain and package contents. A successful Verify is stronger evidence of recoverability than a Backup command that merely returned exit code 0.
-
-Make `verify --latest` and the Restore dry-run below part of a regular recovery drill rather than waiting until an incident.
+Each use of `--latest` selects the newest record with a file still on disk. A new backup or cleanup can change that selection. If verification fails, check the archives and metadata before attempting a restore.
 
 ## 6. Restore dry-run
+
+**The world must be idle even for a preview.** Save and exit, stop the server and close any program using the world. Check again.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+```
+
+Continue only if `coldRestoreReady` is `true` for the target world. A dry run checks the plan and archives without replacing the world folder.
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --dry-run
+  --backup "$ARCHIVE" --mode clean --dry-run
 ```
 
-The dry-run plans the complete restore chain, validates metadata, and tests each 7-Zip archive without changing the world. Start here during initial setup; do not use `--confirm` yet.
+Check the filename in `data.selectedBackup`, the full path in `targetWorld`, the dependencies in `archiveChain` and the `mode`. This example uses `clean`. If cleanup renames the file, the archive is replaced or the plan changes, select and verify it again.
+
+End your first exercise here.
 
 ### `clean` and `overwrite`
 
@@ -96,25 +98,27 @@ Neither mode bypasses world-occupancy protection. A normal CLI restore is a cold
 
 :::warning A real restore writes to the world
 
-A real restore requires explicit approval and is outside the first CLI tutorial. Complete Verify, the Restore dry-run, server shutdown, and the `doctor` checks first. Confirm the archive, mode, target path, and `backupBefore` behavior. Use `--confirm` only when the CLI explicitly requires it.
+The next command replaces the target world. With `clean`, current files outside the archive are removed unless preservation rules cover them. Keep an independent copy, pause scheduled jobs, stop the server normally and check `coldRestoreReady=true`. Verify and preview the chosen file. Check `backupBefore`, the target and the chain. If you choose `overwrite`, repeat the preview in that mode first.
 
 :::
 
-After the cold-restore conditions are confirmed, the command shape is:
+Once the administrator confirms the same file, path, chain and mode, reuse `ARCHIVE`. This command performs the real `clean` restore.
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --confirm
+  --backup "$ARCHIVE" --mode clean --confirm
 ```
 
 When `restore.backupBefore` is enabled, the actual restore performs a safety backup first. Do not put `--confirm` into the initial setup script, and do not use it to bypass `coldRestoreReady=false`.
 
+After success, open the test world and check key builds and player positions. On failure, keep the diagnostics and recovery folders. Inspect `rollbackAttempted` and `rollbackSucceeded`. If the rollback outcome is uncertain, keep the server offline and avoid further writes.
+
 ## `coldRestoreReady` and `serve`
 
-`doctor` reports whether the world exists, whether it is occupied, and whether the environment is ready for a cold restore. `coldRestoreReady=true` means the ordinary CLI cold-restore gate is satisfied; it does not mean that the selected History record is the right one.
+`doctor` reports whether the world exists and is in use. `coldRestoreReady=true` applies only at the time of the check. Still verify the selected record and destination. If the world reopens, shut it down and check again.
 
-With a long-running `serve` runtime and KnotLink, CLI/GUI can also use the coordinated hot-restore path. That is a separate workflow requiring the server, companion mod, and runtime integration. Complete the local History, Verify, and cold-restore drill here first, then read [Serve runtime](/en/docs/guides/minebackup-v1/cli/serve) and the KnotLink documentation.
+With KnotLink enabled, `serve` can coordinate an [in-game restore](../knotlink-integration.md) with the game component. Ordinary CLI restores still require an idle world. Finish this backup and preview exercise before [deploying the service](./serve.md).
 
 ## What to preserve when something fails
 

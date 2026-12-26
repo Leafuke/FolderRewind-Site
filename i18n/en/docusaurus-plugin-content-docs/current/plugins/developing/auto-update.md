@@ -2,7 +2,7 @@
 sidebar_position: 7
 title: "Official Catalog and plugin updates"
 description: "Publish catalog entries that bind versions, URLs and hashes, and understand trusted updates, compatibility checks and rollback responsibilities."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Official Catalog and plugin updates
@@ -32,3 +32,12 @@ Updates preserve Enabled Intent, drain operations and keep current/previous know
 ## Manual distribution
 
 Manual packages undergo the same checks and retain Manual provenance. Equal IDs/names cannot confer Official status. Explain maintenance/compatibility and use local install rather than overwriting assemblies.
+
+## Review a catalog change
+
+Compare the [TextRewind source entry](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/blob/main/source/com.folderrewind.textrewind.json) with the packaged `manifest.json`.
+
+- For a display fix with unchanged declarations, update the product version, fixed asset URL and SHA-256. Download the asset again and validate the catalog.
+- If adding `fileComparison` and raising the API requirement from 3.17 to 3.28, review minimum Host support, services, architectures, formats and strategies. Submit the full declaration change so compatibility checks cover the new requirements.
+
+See the [release workflow](/docs/architecture/releasing) and [local installation](/docs/plugins/using-plugins).

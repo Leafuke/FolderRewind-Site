@@ -2,16 +2,16 @@
 sidebar_position: 2
 title: "Five-Minute Quick Start: Complete the First Server Backup"
 description: Use MineBackup CLI to go from a Manifest to Backup, History, Verify, and a Restore dry-run
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Five-Minute Quick Start: Complete the First Server Backup
 
-This page has one goal: complete
-**Profile → doctor → Backup → History → Verify → Restore dry-run** without starting the GUI. Configure Jobs, IPC, rclone, and KnotLink only after this basic loop works.
+Use MineBackup 1.17.0 to back up a **closed test world**. Start with a separate profile, a copy of the save and an empty backup folder. Keep the server offline and pause jobs that write to this world. Verify one archive and preview a restore of that same file. This exercise ends before any files are restored.
 
 ## Step 1: Install the CLI
 
-Get the asset for your platform from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases). Windows uses `MineBackup-CLI-<version>-windows-x64.zip`; Linux uses the portable `.tar.gz` or `minebackup-cli_<version>_amd64.deb`. macOS currently has CLI-only build validation but no formal CLI release asset.
+Download and verify the Windows or Linux CLI package in the [platform table](../platform-support.md). The commands below use Bash. On Windows, follow the [PowerShell example](./windows-task-scheduler.md) to set variables and join each multi-line command into a single line.
 
 Set the absolute profile path in your shell:
 
@@ -26,7 +26,7 @@ $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
 $profileRoot = 'D:\MineBackup\server-profile'
 ```
 
-The shell examples below assume `minebackup-cli` is on PATH. In PowerShell, invoke it as `& $CLI` and pass `$profileRoot` to `--data-dir`.
+The Bash examples assume `minebackup-cli` is on PATH. In PowerShell, start commands with `& $CLI` and use `$profileRoot` instead of `"$PROFILE"`. Omit Bash `read` commands and trailing backslashes. A PowerShell exercise follows the checklist.
 
 ## Step 2: Choose a Profile
 
@@ -50,10 +50,12 @@ Have the CLI create the official template first, then edit the save root, backup
 minebackup-cli --json profile init --output server.json
 ```
 
-You have two choices:
+Check 7-Zip before applying the manifest. If the CLI cannot find it, set `configs[].archive.tool` to the absolute path of your 7-Zip executable, then run validation and `doctor` again. The Windows CLI ZIP for 1.17.0 does not include the executable.
 
-- **Option A: edit it manually**, preserving the template fields and UUIDs while changing the real paths and policy.
-- **Option B: ask AI to fill it in**, using [Use AI to generate a configuration](/en/docs/guides/minebackup-v1/cli/ai-assisted-config); AI is optional and cannot replace CLI validation.
+Choose how to edit the manifest.
+
+- **Edit locally.** Use the [one-world example](./profile-manifest.md#one-world) and keep your own UUIDs. When you edit `worlds[].path`, update `worldPath` in any job that refers to it.
+- **Ask for help with fields.** Keep the original locally, share only [redacted excerpts](./ai-assisted-config.md) and fill in real paths on your computer.
 
 ## Step 4: Validate and apply in order
 
@@ -92,7 +94,7 @@ Do not add `--prune --confirm-prune` to the initial setup; it explicitly removes
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
-`profile apply` succeeding does not prove that the worlds, permissions, or tools are usable. `doctor` checks the save path, writable backup root, 7-Zip capability, world occupancy, and cold-restore state.
+Find the intended configuration and world in `data.paths`. Check that `saveRootReady`, `backupRootWritable`, `exists` and `coldRestoreReady` are all `true` for that target and that 7-Zip is available. An occupied world may produce only a warning even when the command succeeds. If `occupied` is `true` or `coldRestoreReady` is `false`, save and exit the game, stop the server normally and repeat `doctor`. [Troubleshoot](./troubleshooting.md) before continuing if the check still fails.
 
 ## Step 6: Find the Config and World, then run the first Backup
 
@@ -100,21 +102,17 @@ Do not guess a Config ID or a displayed world name. Inspect the actual ID and ca
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-# Copy configId from the output above before running world list.
-CONFIG='11111111-1111-4111-8111-111111111111'
+read -r -p 'configId: ' CONFIG
 minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
 ```
 
-Run one backup:
+At the prompts, enter the `configId` from `config list` and the world’s `path` from `world list`, for example `world`. The latter is relative to `saveRoot`. Confirm that `exists` is `true` for the right world before backing up.
 
 ```bash
-# Use a path returned by world list.
-WORLD=world
 minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config "$CONFIG" --world "$WORLD"
+  --config "$CONFIG" --world "$WORLD" --comment "first-test"
 ```
-
-`<relative-world-path>` is the path relative to `saveRoot` in the Manifest, such as `world`. It is not a display name or an absolute path.
 
 ## Step 7: Confirm History
 
@@ -123,28 +121,39 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
   --config "$CONFIG" --world "$WORLD"
 ```
 
-Confirm that local History was written and that the referenced archive exists.
+In `data.history`, find this run by time and the comment `first-test`. Check that the archive exists locally and note its exact `backupFile`, including the extension. If only older records appear, check the backup result first.
 
 ## Step 8: Verify
 
+Enter the selected record’s `backupFile`. Keep the same terminal and variables for the remaining steps.
+
 ```bash
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config "$CONFIG" --world "$WORLD" --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-`--latest` selects the newest record in local History whose archive actually exists. A successful Verify is an important condition for a completed first setup; do not skip it just because Backup returned success.
+Each use of `--latest` selects the newest record with a file still on disk. A new backup or cleanup can change that selection. If verification fails, check the archives and metadata before attempting a restore.
 
 ## Step 9: Restore dry-run
 
-Plan the restore, validate metadata, and test the archives without writing to the world:
+**The world must be idle even for a preview.** Save and exit, stop the server and close any program using the world. Check again.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+```
+
+Continue only if `coldRestoreReady` is `true` for the target world. A dry run checks the plan and archives without replacing the world folder.
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --dry-run
+  --backup "$ARCHIVE" --mode clean --dry-run
 ```
 
-Do not perform a real restore or use `--confirm` in the first tutorial. `clean` removes target content outside the archive chain during a real restore, so read [Backup, History, Verify, and Restore](/en/docs/guides/minebackup-v1/cli/backup-restore) separately and confirm that the world is stopped before any real operation.
+Check the filename in `data.selectedBackup`, the full path in `targetWorld`, the dependencies in `archiveChain` and the `mode`. This example uses `clean`. If cleanup renames the file, the archive is replaced or the plan changes, select and verify it again.
+
+**End the first exercise here.** Leave out `--confirm`. Read [restore modes and confirmation](./backup-restore.md) before writing anything back.
 
 ## Completion checklist
 
@@ -158,3 +167,30 @@ Do not perform a real restore or use `--confirm` in the first tutorial. `clean` 
 ```
 
 If any command returns an error, treat the CLI JSON, exit code, and `doctor` output as authoritative. Keep the raw output instead of guessing a path or deleting the Profile.
+
+## PowerShell exercise for Windows {/* #powershell */}
+
+Use these commands in place of steps 6–9. First follow the [Task Scheduler PowerShell example](./windows-task-scheduler.md) to compare, apply and check your configuration. Keep the test world closed and confirm `coldRestoreReady=true`. Run one command at a time and stop on any error.
+
+```powershell
+& $CLI --data-dir $profileRoot --json config list
+$configId = Read-Host 'configId'
+& $CLI --data-dir $profileRoot --json world list --config $configId
+$world = Read-Host 'world path'
+```
+
+Check the configuration and world path. After backup, enter the `backupFile` shown for that record.
+
+```powershell
+& $CLI --data-dir $profileRoot --json backup --config $configId --world $world --comment 'first-test'
+& $CLI --data-dir $profileRoot --json history list --config $configId --world $world
+$archive = Read-Host 'backupFile'
+& $CLI --data-dir $profileRoot --json verify --config $configId --world $world --backup $archive
+& $CLI --data-dir $profileRoot --json --no-network doctor
+```
+
+Once verification succeeds and the world is still idle, preview the same archive. Check the destination, file, dependencies and mode as in step 9.
+
+```powershell
+& $CLI --data-dir $profileRoot --json restore --config $configId --world $world --backup $archive --mode clean --dry-run
+```

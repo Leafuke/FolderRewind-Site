@@ -2,6 +2,7 @@
 sidebar_position: 4
 title: Profile 与 Manifest
 description: "用 MineBackup CLI 清单描述服务器的备份配置、世界和作业，检查稳定标识、相对路径及导入变更，再应用到配置档。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Profile 与 Manifest
@@ -79,7 +80,33 @@ minebackup-cli --data-dir /var/lib/minebackup/server/config --json doctor
 }
 ```
 
-完整的服务器示例以 MineBackup 仓库的 `packaging/cli/server-manifest.example.json` 为准。不要从旧 GUI automation、Special Config 或旧 Windows Service Mode 文件拼出新的 CLI Job；CLI 只接受当前 schema v1 支持的字段。
+### 单世界清单 {/* #one-world */}
+
+将下面的内容另存为 `practice.json`。如果文件位于 `/srv/practice/`，则 `saveRoot` 和 `backupRoot` 从这里解析，世界目录为 `/srv/practice/saves/world`。只有 `worlds[].path` 从 `saveRoot` 开始计算。校验命令请在清单所在目录执行。
+
+```json
+{
+  "schemaVersion": 1,
+  "profile": { "restorePreserve": ["session.lock"] },
+  "configs": [{
+    "configId": "11111111-1111-4111-8111-111111111111",
+    "name": "Practice",
+    "saveRoot": "./saves",
+    "backupRoot": "./backups",
+    "worlds": [{ "path": "world", "description": "Practice world" }],
+    "backup": { "mode": "full", "skipIfUnchanged": true, "maxSmartBackupsPerFull": 5 },
+    "restore": { "backupBefore": true },
+    "exclude": ["session.lock"]
+  }],
+  "jobs": []
+}
+```
+
+```bash
+minebackup-cli --json profile validate --file practice.json
+```
+
+通过格式校验后仍需检查实际路径。示例 ID 只用于练习，新配置请保留 `profile init` 生成的 UUID。需要作业时参考[带作业的完整示例](https://github.com/Leafuke/MineBackup/blob/v1.17.0/packaging/cli/server-manifest.example.json)。
 
 ## Manifest 生命周期
 
@@ -127,7 +154,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
   profile export --output exported.json
 ```
 
-`profile export` 适合审计、迁移和交给 AI 做无秘密审查。导出后不要直接把客户端绝对路径带到服务器；修改 `saveRoot`、`backupRoot`、工具路径和云工作目录后，重新执行 validate → diff → dry-run → apply → doctor。
+导出的清单请留在本机。迁移时更新存档、备份和工具路径以及云工作目录，再验证、比较、预演、应用并运行 `doctor`。需要协助时只分享[脱敏后的必要字段](./ai-assisted-config.md)。
 
 ## Merge 与 prune：何时会发生删除？
 

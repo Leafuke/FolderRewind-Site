@@ -2,6 +2,7 @@
 sidebar_position: 10
 title: "Automatic backups and system scheduling"
 description: "Set up desktop interval or exit-triggered backups, or run a server job with an operating-system scheduler and check the resulting history."
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Automatic backups and system scheduling
@@ -29,3 +30,5 @@ Use a [job](./cli/jobs.md) to group the steps. To back up a world before running
 ## Check an unattended run {/* #check */}
 
 Check the profile path, tool permissions, and backup destination under the scheduling account. Check the exit code after a manual run, then inspect history and logs for the first scheduled run. When skipping unchanged worlds is enabled, the result distinguishes an unchanged world from a failed backup.
+
+For example, if the 8 pm backup has no new archive, check whether the task ran. With `no_changes` and skipping unchanged files enabled, check the last usable record in history. If there is no run, inspect the scheduler’s last run time, account and profile. For a failure, check the [log](./logging-and-diagnostics.md) before retrying.

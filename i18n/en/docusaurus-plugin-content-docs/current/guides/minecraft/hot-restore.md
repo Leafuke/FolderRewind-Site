@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Minecraft hot restore and player preservation"
 description: "Coordinate Java world saving, exit and restore, choose a target and player preservation, and inspect recovery and re-entry results in a test world."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft hot restore and player preservation
@@ -23,11 +23,23 @@ In game chat, run `/mb list backups`, find the version by date and comment, and 
 
 In FolderRewind on the desktop, select a version in History or use `Alt+Ctrl+Z` for Quick Restore to the active branch's unique tip. An exact match returns `NoChanges`.
 
-An external panel using the parameterized KnotLink interface (v2) can send `RESTORE`. The default mode is Clean. Partial captures such as region backups use Overwrite. With `file`, the application prepares the selected version and its dependencies. This example requests player preservation.
+With MineBackup-Mod 4.1.0 and [automatic downloads before restore](../cloud-recovery.md), select a downloadable version. FolderRewind downloads and checks the required files while the world is still open. Only then does it ask Minecraft to save and exit. On failure, check cloud access and missing files on the desktop. Never resubmit a restore with an uncertain outcome.
 
-```text
-cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=restore-001
+### Pin a restore point in an external panel {/* #panel-restore */}
+
+FolderRewind 1.11.5 uses Minecraft interop v3 for writes. Legacy `cmd=RESTORE;current_save=true` requests are rejected. Read the `backups` catalog for the bound `targetRef`. Verify the world, date and comment and have the operator confirm the destination and restore mode.
+
+This example shows only the `options` object for a v3 `restore` operation. Replace the sample UUID with the selected `backupRef`. Keep the verified session, binding and target and generate a unique `operationId`. The `clean` mode removes current files outside the archive unless preservation rules protect them. Use `overwrite` for a partial backup.
+
+```json
+{
+  "backupRef": "35dfccc7-2e64-4b25-bcdc-04f62079b788",
+  "mode": "clean",
+  "preservePlayerData": true
+}
 ```
+
+Use the same `operationId` to check the version and effective mode in the result. Wait for completion after a queued receipt. Keep the world closed if the outcome is uncertain. [Integration and queries](./knotlink-mod.md)
 
 <span id="player-preservation" />
 
@@ -35,7 +47,7 @@ cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=re
 
 Enable `PreservePlayerData` in plugin settings to keep selected NBT fields for every player during ordinary restore: position, orientation, dimension, inventory, ender chest, experience and related state. Players absent from the backup retain their complete current NBT. Statistics and advancements restore from the backup.
 
-Omitting remote `preserve_player_data` inherits the local setting; true or false controls this operation explicitly. Player layouts must be compatible. Follow diagnostics when moving between older layouts and the 26.1 layout.
+Omit the v3 option `preservePlayerData` to use the local setting. An explicit `true` or `false` affects this operation only. If older and 26.1 player layouts conflict, check player data on a copy in the original game version.
 
 The app combines target and preserved data in staging before applying. Checkout and Merge use branch results; player preservation here belongs to ordinary Restore.
 
@@ -44,10 +56,15 @@ The app combines target and preserved data in staging before applying. Checkout 
 
 ## Preserve a current file or directory
 
-External panels can pass `restore_preserve_paths` in a v2 request with paths relative to the selected world's root. A directory ends with `/`. Selected content and current deletions take priority. See [one-time preservation](/en/docs/guides/filters#restore-preserve-paths) for scope and limits.
+A bound v3 panel can include `preservePaths` in the same `options` object. Use paths relative to the world and end directory names with `/`. Current contents and deletions take precedence. Follow the checks above and replace `backupRef`. See [preservation rules](../filters.md#restore-preserve-paths) for scope and limits.
 
-```text
-cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;preserve_player_data=false;from=panel;request_id=restore-preserve-001
+```json
+{
+  "backupRef": "35dfccc7-2e64-4b25-bcdc-04f62079b788",
+  "mode": "clean",
+  "preservePaths": ["data/local.dat", "datapacks/"],
+  "preservePlayerData": false
+}
 ```
 
 <span id="common-failure-points" />
@@ -63,4 +80,4 @@ cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;p
 
 Review file recovery and game re-entry separately in the [notification center](/en/docs/guides/notifications). If re-entry fails, check the game environment; file recovery remains recorded in the details. Complete requested recovery steps before entering the world.
 
-Test multiple players, explicit preservation disable, missing players, cancellation and re-entry on a copy. Bedrock uses ordinary file restore with the game closed.
+Check player inventories and positions on a copy. Repeat with preservation turned off and check that statistics and advancements come from the backup. Close Bedrock before restoring it as an ordinary folder.

@@ -3,7 +3,7 @@ using FolderRewind.Plugin.Abstractions;
 
 namespace GameRewind;
 
-public sealed class Plugin : IFolderRewindPlugin, IDiscoveryCapability,
+public sealed partial class Plugin : IFolderRewindPlugin, IDiscoveryCapability,
     IDiscoveryDefinitionCatalog, IFilePolicyCapability, IPluginCommandCapability,
     IKnotLinkIntegrationCapability
 {
@@ -70,27 +70,9 @@ public sealed class Plugin : IFolderRewindPlugin, IDiscoveryCapability,
         return ValueTask.FromResult(new FilePolicyResult(["*.tmp", "cache/**"], [], []));
     }
 
-    public IReadOnlyList<PluginCommandDescriptor> Commands { get; } =
-        [new(new PluginCommandId(Id, "backup"), "Back up a reviewed example config",
-            JsonSerializer.SerializeToElement(new {
-                type = "object", properties = new { configId = new { type = "string" } },
-                required = new[] { "configId" }, additionalProperties = false }))];
-
-    public async ValueTask<PluginCommandResult> ExecuteAsync(
-        PluginCommandRequest request, PluginInvocationContext context)
-    {
-        if (request.Id != Commands[0].Id || !request.Arguments.TryGetValue("configId", out var id)
-            || id.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(id.GetString()))
-            return Result(OperationOutcome.Blocked);
-        context.HostServices.Logger.Log(DiagnosticSeverity.Information, "Example backup requested.");
-        var outcome = await context.HostServices.Backups.RequestAsync(id.GetString()!, null,
-            new BackupRequestOptions { Comment = "GameRewind example" }, context.OperationCancellation);
-        return Result(outcome);
-    }
-
     IReadOnlyList<KnotLinkCommandDescriptor> IKnotLinkIntegrationCapability.Commands { get; } =
         [new("EXAMPLE_ECHO", "Echo text without changing data") {
-            Arguments = [new("text", "Text to return")], Returns = ["data"] }];
+            Arguments = [new("text", "Text to return")], Returns = ["message"] }];
 
     public ValueTask<PluginCommandResult> ExecuteAsync(string command,
         IReadOnlyDictionary<string, string> arguments, PluginInvocationContext context)
@@ -99,7 +81,7 @@ public sealed class Plugin : IFolderRewindPlugin, IDiscoveryCapability,
         return ValueTask.FromResult(command == "EXAMPLE_ECHO"
             ? new PluginCommandResult(OperationOutcome.Success,
                 new Dictionary<string, JsonElement> {
-                    ["data"] = JsonSerializer.SerializeToElement(arguments.GetValueOrDefault("text", "")) }, [])
+                    ["message"] = JsonSerializer.SerializeToElement(arguments.GetValueOrDefault("text", "")) }, [])
             : Result(OperationOutcome.Blocked));
     }
 

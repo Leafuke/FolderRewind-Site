@@ -36,7 +36,7 @@ export function useHomepageCopy() {
       message: '在测试副本上确认还原结果，然后开启自动备份。',
     }),
     previewLabel: translate({id: 'homepage.v2.previewLabel', message: '界面一览'}),
-    previewTitle: translate({id: 'homepage.v2.previewTitle', message: '每一次改变，都有迹可循。'}),
+    previewTitle: translate({id: 'homepage.v2.previewTitle', message: '从已保存的版本中找回文件。'}),
     previewCopy: translate({
       id: 'homepage.v2.previewCopy',
       message: '从整理备份项目，到查看历史与确认还原，在熟悉的 Windows 界面中完成。',
@@ -54,7 +54,7 @@ export function useHomepageCopy() {
     }),
     restoreCaption: translate({
       id: 'homepage.v2.restoreCaption',
-      message: '执行前核对版本、目标和还原前备份。旧图中的「安全还原」在 1.10 中叫「清理还原」，会删除受管范围内多出的文件。',
+      message: '核对目标和还原前备份。清理还原会删除范围内多出的文件，覆盖还原则会保留它们。',
     }),
     homeAlt: translate({
       id: 'homepage.v2.homeAlt',
@@ -66,7 +66,7 @@ export function useHomepageCopy() {
     }),
     restoreAlt: translate({
       id: 'homepage.v2.restoreAlt',
-      message: 'FolderRewind 还原确认窗口，展示目标、范围和未启用还原前备份的提示',
+      message: 'FolderRewind 还原确认窗口，展示目标、范围和已启用的还原前备份',
     }),
     mergeTab: translate({id: 'homepage.v2.mergeTab', message: "合并方案"}),
     mapTab: translate({id: 'homepage.v2.mapTab', message: "浏览地图"}),
@@ -74,6 +74,7 @@ export function useHomepageCopy() {
     mapCaption: translate({id: 'homepage.v2.mapCaption', message: "只读浏览 Java 世界地形，切换维度、定位坐标并查看区块详情。"}),
     mergeAlt: translate({id: 'homepage.v2.mergeAlt', message: "FolderRewind 1.9.6 合并工作页，展示文本差异、文件冲突与结果审阅"}),
     mapAlt: translate({id: 'homepage.v2.mapAlt', message: "FolderRewind 1.9.6 的 Minecraft Java 世界只读地形地图"}),
+    restoreImageVersion: translate({id: 'homepage.v2.restoreImageVersion', message: '界面截图：1.11.5'}),
     newImageVersion: translate({id: 'homepage.v2.newImageVersion', message: '界面截图：1.9.6'}),
     viewOriginal: translate({id: 'homepage.v2.viewOriginal', message: '查看原图'}),
     close: translate({id: 'homepage.v2.close', message: '关闭预览'}),

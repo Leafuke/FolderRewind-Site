@@ -3,7 +3,11 @@
 `acceptance.json` is the machine-readable gate. A `pending` result cannot be
 promoted to passed because source/unit tests or site compilation succeeded.
 
-## 已观察的候选界面
+## 1.11.5 文档验证
+
+2026-12-26 使用正式标签源码的隔离 x64 验证构建、测试目录与生成的 Java 世界，检查创建、还原、迁移、插件中心及地图选区。覆盖还原和清理还原分别验证了已改、已删和新增文件的结果。详情见 [1.11.5 截图清单](../static/img/docs/v1-11-5/manifest.json) 与 [验收记录](acceptance.json)。以下综合场景仍需各自的实机证据。
+
+## 历史记录 · 1.9.2 候选界面
 
 2026-10-02 使用已有1.9.2.0/API3.5候选可执行文件，独立
 `FOLDERREWIND_TEST_DATA_ROOT` 指向网站 artifacts/desktop-candidate。

@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: "来源范围、过滤与还原保留"
 description: "为文件、文件夹或两者设置备份过滤规则，通过有效文件预览确认来源范围，并选择还原白名单或单次强保留。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 来源范围、过滤与还原保留
@@ -59,7 +59,17 @@ reviewed_baseline: "1.10-api3.17"
 <span id="验证" />
 <span id="单次文件与目录强保留" />
 
+| 规则匹配的当前路径 | 桌面清理还原的白名单 | 单次强保留 |
+| --- | --- | --- |
+| 备份后修改了同名文件 | 写回备份内容 | 保留当前内容 |
+| 备份后新增文件 | 保留 | 保留 |
+| 备份后删除文件 | 从归档恢复 | 保持删除 |
+
+以上假设路径在还原范围内且匹配相应规则。使用桌面界面时，可以[先导出一份旧版本](/docs/guides/history-timeline#one-file)，直接比较，避免覆盖当前文件。
+
 ## 单次文件与目录强保留 {/* #restore-preserve-paths */}
+
+这是[外部工具](/docs/plugins/knotlink-commands)或[插件](/docs/plugins/developing/capabilities)的调用参数，桌面还原窗口没有此选择框。以下以普通文件夹为例，Minecraft 游戏内请求请走[游戏联动流程](/docs/guides/minecraft/hot-restore)。
 
 通过 KnotLink 的 `restore_preserve_paths` 或 SDK 的 `RestoreRequestOptions.RestorePreservePaths`，可以为一次普通还原选择当前优先的文件或目录。
 
@@ -69,6 +79,6 @@ notes.txt,config/
 
 使用来源相对路径，目录以 `/` 结尾，多个选择用逗号分隔。所选文件保留当前字节，当前已经删除的文件保持删除；目录内的新增和删除也保留当前状态。
 
-每次最多 16 个选择器，暂存最多 4096 个文件操作、64 MiB 当前内容。选择范围限定在有效受管边界内；Minecraft 路径相对唯一受管世界根。使用明确文件或目录路径即可，范围表达式留给备份过滤。
+每次最多 16 个选择器，暂存最多 4096 个文件操作、64 MiB 当前内容。选择范围限定在有效受管边界内。使用明确文件或目录路径即可，范围表达式留给备份过滤。
 
 这些保留选项用于普通 Restore 和 Quick Restore。Checkout 与 Merge 按所选分支或合并结果处理。规则设置完成后，可用新增、修改、删除三个小样例测试一次还原。

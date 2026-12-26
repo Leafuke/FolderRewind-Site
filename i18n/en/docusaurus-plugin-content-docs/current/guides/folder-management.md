@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Manage folders and historical bindings"
 description: "Add and organize backup sources, edit ranges, rename folders and keep their historical source bindings."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Manage folders and historical bindings
@@ -31,6 +31,12 @@ For example, you may have annotated a document on the external drive holding you
 <span id="where-to-rename" />
 
 ## Rename a folder
+
+| Goal | What changes |
+| --- | --- |
+| Rename a folder on disk | Use Rename and read the preview of source and backup directories that will change. |
+| Reconnect a source after moving a drive | Use [path relocation](/docs/guides/data-migration#relocate) to point to the files you already moved. Check the actual directory first. |
+| Use existing history with a missing source path | Confirm the old source identity and the new local path. Export to a separate folder if you only need the files. |
 
 Choose Rename in the source action menu. Review the proposed changes to source directories, archive locations, metadata and configuration references. Resolve naming conflicts before confirming.
 

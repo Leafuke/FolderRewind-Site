@@ -2,16 +2,32 @@
 sidebar_position: 4
 title: "KnotLink 命令参考"
 description: "查阅 KnotLink 核心命令、参数与信号，用运行时能力清单验证备份、还原和重要标记操作。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # KnotLink 命令参考
 
-查阅 KnotLink 核心命令、参数与信号，用运行时能力清单验证备份、还原和重要标记操作。
+以下示例使用 FolderRewind 1.11.5 的[核心命令](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/KnotLinkCoreCommands.cs)。先用只读命令找对版本。备份、还原和标记示例用于不同场景，请勿整页连发。
 
-本页以 API 3.17 的 KnotLinkCoreCommands 和当前 funcList 为基线。运行时先请求 GET_CAPABILITIES；清单 manifestVersion=3.0.0，specVersion=1.0，wire 协议 v2。
+**1.11.5 的 Minecraft 限制。** 以下写操作只用于普通文件夹项目。对 `BACKUP`、`BACKUP_ALL`、`RESTORE`、`MARK_IMPORTANT`、`AUTO_BACKUP`，只要带 `current_save=true`、来自 `minebackup.mod` 或目标属于 MineRewind，Host 就会拒绝 v2 请求并提示升级。请改用[Minecraft 联动 v3](/docs/guides/minecraft/knotlink-mod)。
+
+<span id="公共格式" />
+<span id="连接与发现" />
+<span id="配置与历史查询" />
 
 ## 查询与公共目标
+
+先做只读检查。逐条发送下列请求，用前三条的结果核对连接、能力和项目，将 `demo`、`Notes` 换成实际项目和来源。先按分号拆分响应字段，再对值做百分号解码。`func_list` 是能力清单，`LIST_VERSIONS` 的 `data` 是 JSON 数组，包含 `version_id`、`file` 和 `important`。
+
+```text
+cmd=PING
+cmd=GET_CAPABILITIES
+cmd=LIST_CONFIGS
+cmd=LIST_FOLDERS;config_id=demo
+cmd=LIST_VERSIONS;config_id=demo;folder=Notes
+```
+
+参数格式见[联动协议](/docs/plugins/knotlink)。以实际返回的 `func_list` 为准，当前清单 `manifestVersion=3.1.0`、`specVersion=1.0`，参数化协议为 v2。
 
 | 命令 | 目标／结果 |
 |---|---|
@@ -19,13 +35,19 @@ reviewed_baseline: "1.10-api3.17"
 | GET_CAPABILITIES | content_type、encoding、manifest_version、func_list |
 | LIST_CONFIGS、GET_STATUS | data |
 | LIST_FOLDERS、GET_CONFIG | config_id，返回 data |
-| LIST_BACKUPS | config_id、folder，返回 data |
+| `LIST_BACKUPS` | `config_id`、`folder`，返回可用作 `file` 的名称，包括 `frv_` 虚拟名称 |
+| `LIST_VERSIONS` | 同一来源的逻辑版本，优先使用稳定的 `version_id` |
 
 config_id 接受稳定 ID，也支持名称／零基索引；folder 接受稳定 ID、名称、路径或零基索引。长期脚本优先稳定 ID，避免列表变动。会话操作 BACKUP、BACKUP_ALL、RESTORE、AUTO_BACKUP、STOP_AUTO_BACKUP、MARK_IMPORTANT、GET_IMPORTANCE 需 from、request_id。
 
+<span id="backup" />
+<span id="backup_all" />
+<span id="备份与还原" />
+<span id="自动备份控制" />
+
 ## 备份参数
 
-BACKUP 指定一个 folder；BACKUP_ALL 针对配置且不接受 folder；AUTO_BACKUP 绑定一个 folder，并要求 interval_minutes≥1（描述默认 10 分钟）。三个操作共享以下参数：
+`BACKUP` 指定一个来源，`BACKUP_ALL` 面向整个项目，不能传 `folder`。`AUTO_BACKUP` 绑定一个来源，显式传入至少为 1 的整数 `interval_minutes`。三者共用以下参数。
 
 | 字段 | 语义 |
 |---|---|
@@ -42,58 +64,87 @@ BACKUP 指定一个 folder；BACKUP_ALL 针对配置且不接受 folder；AUTO_B
 操作覆盖不写持久配置；有效范围仍受来源硬边界约束。STOP_AUTO_BACKUP 只停止指定来源的远程周期任务。
 
 ```text
-cmd=BACKUP;config_id=demo;folder=World;backup_mode=smart;from=panel;request_id=backup-001
+cmd=BACKUP;config_id=demo;folder=Notes;backup_mode=smart;from=panel;request_id=backup-001
 ```
 
 ## RESTORE
 
+例如，对 `LIST_VERSIONS` 响应中的 `data` 解码后，可能看到下列记录。
+
+```json
+[{"version_id":"982e53a5329941cdb8b83decf453ed94","file":"example.7z","important":"false"}]
+```
+
+先核对查询返回的来源、文件名和版本 ID。以下命令会写入目标，默认清理可能删除备份中没有的文件。请先保护当前文件，只在练习目录内测试，并将示例 ID 换为上一步选中的值。
+
+```text
+cmd=RESTORE;config_id=demo;folder=Notes;version_id=982e53a5329941cdb8b83decf453ed94;from=panel;request_id=restore-by-id-001
+```
+
 | 字段 | 语义 |
 |---|---|
-| file | 可选；省略使用活动 Workspace 唯一本地分支尖端 |
+| `version_id` | `LIST_VERSIONS` 返回的非空 GUID，不可与 `file` 同传 |
+| `file` | 无歧义的旧文件名或 `frv_` 虚拟名，动态值需百分号编码 |
 | mode | clean／overwrite，省略默认 clean |
 | restore_whitelist | 与本地规则追加；Clean 保留匹配的当前路径，归档同路径内容优先 |
 | restore_preserve_paths | 本次普通还原的相对文件／目录强保留；逗号分隔，目录以 / 结尾；当前内容与删除优先，不能扩大来源边界 |
-| preserve_player_data | Minecraft null／true／false：省略继承本地值，显式覆盖仅本次有效 |
+| `preserve_player_data` | Minecraft 可省略以继承本地设置，传 `true` 或 `false` 仅覆盖本次 |
 
-部分捕获始终 Overwrite，即使表示可 Exact 物化。Quick Restore 遇到分叉、不可恢复目标或前置条件缺失时阻断；已精确处于目标版本时 NoChanges，不自动选更早备份。
+### 快速还原
+
+仅当 `version_id` 和 `file` 都省略时，使用活动分支唯一且与本机一致的尖端。无活动分支时可选最近可恢复的旧备份。分支分叉、锚点过期或目标不可恢复时会阻止操作。已精确处于目标版本时返回 `NoChanges`。部分备份始终使用覆盖模式。以下为两种独立的快速还原写法。按需选用其中一种，不能把两行一起发送。
 
 ```text
-cmd=RESTORE;config_id=demo;folder=World;from=panel;request_id=restore-001
-cmd=RESTORE;current_save=true;preserve_player_data=false;from=panel;request_id=restore-002
-cmd=RESTORE;config_id=demo;folder=World;restore_preserve_paths=data/local.dat,datapacks/;from=panel;request_id=restore-003
+cmd=RESTORE;config_id=demo;folder=Notes;from=panel;request_id=restore-001
 ```
 
-玩家保留针对全部 UUID 的选定 NBT 字段；备份中没有该玩家时保留其当前完整 NBT，stats／advancements 仍随备份恢复。跨 26.1 布局的保留拒绝；Checkout／Merge 不启用保留。
+如果要保留 `data/local.dat` 文件和 `datapacks/` 目录的当前状态，请改用下面的请求。
+
+```text
+cmd=RESTORE;config_id=demo;folder=Notes;restore_preserve_paths=data%2Flocal.dat,datapacks%2F;from=panel;request_id=restore-003
+```
+
+清单中的 `preserve_player_data` 是 Minecraft 选项。游戏世界的操作请走联动 v3，详见[热还原](/docs/guides/minecraft/hot-restore)。
+
+<span id="mark_important" />
 
 ## MARK_IMPORTANT 与当前世界
 
-MARK_IMPORTANT 需 file，important 省略默认 true。MineRewind 将 current_save=true 扩展到 BACKUP、LIST_BACKUPS、RESTORE、AUTO_BACKUP、STOP_AUTO_BACKUP、MARK_IMPORTANT、GET_IMPORTANCE，发现名不同但 wire cmd 不变。按运行时返回的目标信息使用。
+MineRewind 的清单为下列八条命令声明了 `current_save=true` 选择器。声明用于发现，执行仍受上面的 v2 限制。只读查询可用 `cmd=LIST_VERSIONS;current_save=true`。需唯一活动世界，不能同传 `config_id` 或 `folder`。
+
+`BACKUP`、`LIST_BACKUPS`、`LIST_VERSIONS`、`RESTORE`、`AUTO_BACKUP`、`STOP_AUTO_BACKUP`、`MARK_IMPORTANT`、`GET_IMPORTANCE`
+
+标记和查询都必须指定 `version_id` 或 `file`，只能选其一。`GET_IMPORTANCE` 返回 `version_id`、`file` 和 `important`，仅说明是否受保护。`MARK_IMPORTANT` 默认设为 `true`，传 `important=false` 解除保护。
+
+```text
+cmd=GET_IMPORTANCE;config_id=demo;folder=Notes;version_id=982e53a5329941cdb8b83decf453ed94;from=panel;request_id=importance-001
+```
+
+<span id="信号" />
+<span id="命令生命周期" />
+<span id="响应状态" />
 
 ## 响应与信号
 
-响应至少有 status=ok／error。会话回显 from／request_id；动态值 percent-encoded。长任务的 ok 是接受信号，最终备份／还原和模组协同结果按同一 request_id 的生命周期信号判定。不要把自动重进失败等同于归档还原失败，也不要自动重复恢复。
+`status=error` 表示请求失败。`status=ok` 对长任务只表示已受理。发送前订阅信号，为每次调用使用新的 `request_id`，按原请求号查看 `event`。
 
-<span id="backup" />
-<span id="backup_all" />
-<span id="mark_important" />
+- `command_accepted` 表示请求已被接收。请等待最终结果，再判断备份或还原是否完成。
+- `command_started` 和 `command_progress` 表示开始和进度。
+- `command_completed` 后检查 `result`，受保护备份可再检查 `file` 和 `important`。
+- 遇到 `command_failed` 或 `command_error`，检查 `reason`、`error` 和任务日志。信号丢失或自动重进失败时先检查历史与实际文件，避免重复还原。
 
-<span id="信号" />
-<span id="公共格式" />
-<span id="命令生命周期" />
-<span id="响应状态" />
-<span id="备份与还原" />
-<span id="相关链接" />
-<span id="自动备份控制" />
-<span id="连接与发现" />
-<span id="配置与历史查询" />
+<span id="创建受保护备份与查询标记" />
 
-## 创建受保护备份与查询标记
+## 创建受保护备份
 
 `BACKUP` 可传 `protect=true`，在同一次操作中保护完整、无过滤的单来源版本；数据无变化时复用并保护已有版本。部分范围或过滤备份不满足条件时会拒绝。`BACKUP_ALL` 和 `AUTO_BACKUP` 不接受此参数。
 
-`GET_IMPORTANCE` 要求 `file`，返回 `file` 与 `important`；只查询保护标记，不表示该版本一定可还原。`MARK_IMPORTANT` 的 `important` 默认 true，返回操作信息及最终标记。两者也支持新版 MineRewind 的 `current_save` 目标解析。
-
 ```text
-cmd=BACKUP;config_id=demo;folder=World;protect=true;from=panel;request_id=protected-001
-cmd=GET_IMPORTANCE;config_id=demo;folder=World;file=example.7z;from=panel;request_id=importance-001
+cmd=BACKUP;config_id=demo;folder=Notes;protect=true;from=panel;request_id=protected-001
 ```
+
+<span id="相关链接" />
+
+## 相关指南
+
+[当前世界与联动组件](/docs/guides/minecraft/knotlink-mod) · [开发集成](/docs/plugins/developing/knotlink-api)

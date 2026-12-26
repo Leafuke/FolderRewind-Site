@@ -2,6 +2,7 @@
 sidebar_position: 14
 title: 云归档
 description: MineBackup 使用 rclone 同步历史记录、备份包和便携配置，把存档安全延伸到云端存储
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 云归档
@@ -71,5 +72,7 @@ rclone 不随 MineBackup 程序包分发。设置页可以在用户确认后下�
 - 历史可导入但归档下载失败：检查远端路径映射、工作目录和权限。
 - 提示 metadata 部分同步：先补同步，再验证 Smart 链，不要直接删除本地基线。
 - 超时或重试耗尽：保留本地归档，查看日志中的退出码和远端错误。
+
+例如，本地历史已显示新归档，上传却提示远端拒绝访问。先在本机确认该版本可校验，保留文件。用执行任务的同一账户检查 rclone 权限，再重试上传并核对远端记录。CLI 此时可能返回 `partial_success`（10）。仍无法取回时，按[日志与诊断](./logging-and-diagnostics.md)定位失败阶段，换机请再核对[归档和元数据](./data-and-migration.md#transfer)。
 
 第一次上线时完整演练：本地 Full → 上传 → 云端分析/下载 → 本地还原。确认成功后再把云同步接到自动化任务。

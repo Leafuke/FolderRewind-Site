@@ -2,48 +2,37 @@
 sidebar_position: 5
 title: 备份、历史、校验与还原
 description: "用 MineBackup CLI 备份世界、查询历史、校验归档链，预演冷还原和本地备份整理，并按来源查看最近的回收报告。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 备份、历史、校验与还原
 
-当 Profile 已经通过 `profile apply` 和 `doctor` 后，按下面的用户任务完成第一个可验证闭环：
+下文沿用[首次备份](./quick-start.md)中的 Bash 变量 `PROFILE`，指向 MineBackup 1.17.0 的配置档绝对路径。恢复旧备份时，直接在第 4 步选择已有记录，可跳过第 3 步的新备份。
 
 ```text
-查 Config
-  ↓
-查 World
-  ↓
-执行 Backup
-  ↓
-查看 History
-  ↓
-Verify
-  ↓
-Restore dry-run
-  ↓
-（另行确认后）真实 Restore
+选定配置和世界 → 备份（可跳过）→ 从历史中选择归档
+→ 关闭世界并检查占用 → 校验所选归档 → 预演还原
+→ 另行确认后才执行真实还原
 ```
 
 ## 1. 查 Config
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
+read -r -p 'configId: ' CONFIG
 ```
 
 记录要使用的 `configId`。不要从 Manifest 的名称、数组顺序或网页截图猜 ID；以 CLI 返回的规范 UUID 为准。
-
-把查到的 UUID 赋给 shell 变量 `CONFIG`，再继续。
 
 ## 2. 查 World
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json world list \
   --config "$CONFIG"
+read -r -p 'world path: ' WORLD
 ```
 
 记录 CLI 返回的相对路径。`--world` 接受 Config 中的规范相对路径，例如 `world` 或 `world_nether`，不接受显示名称、数字索引或绝对路径。
-
-把确认过的世界相对路径赋给 `WORLD`。
 
 ## 3. 执行 Backup
 
@@ -53,7 +42,7 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
   --comment "before upgrade"
 ```
 
-直接 `backup` 与 Job 的 Backup Step 共用变化检测、SkipIfUnchanged、Smart 链、保留策略、metadata、HistoryRepository 和可选云后处理。若使用 `--no-network`，会禁用 KnotLink 和云后处理；本地备份成果仍应按 CLI 返回结果判断。
+直接运行 `backup` 和执行作业中的备份步骤都会检查文件变化、应用保留策略并记录历史。`--no-network` 会禁用 KnotLink 和后续云操作。遇到在线存档，请检查是否有降级警告，必要时正常停服后重做备份。
 
 ## 4. 查看 History
 
@@ -62,28 +51,41 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
   --config "$CONFIG" --world "$WORLD"
 ```
 
-History 记录归档链、元数据和本地文件关系。历史记录不是归档文件本身；灾难恢复时必须连同 metadata 一起保存，不能只复制某个 `.7z` 文件。
+按时间、世界和备注核对 `data.history` 中的记录。选择本机可用的完整版本或具备全部依赖的 Smart 版本，记下 `backupFile`。跨机恢复时要带齐 Full、所需增量归档和 `_metadata`。[迁移指南](../data-and-migration.md)
 
-## 5. Verify 最新归档
+## 5. 校验选定的归档 {/* #5-verify-最新归档 */}
+
+如果接下来要做还原预演，先正常停服，运行 `minebackup-cli --data-dir "$PROFILE" --json --no-network doctor`，确认对应世界 `coldRestoreReady=true`。
+
+输入选定记录的 `backupFile`，此后保持同一终端和变量。
 
 ```bash
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config "$CONFIG" --world "$WORLD" --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-`--latest` 只会选择本地 History 中最新且归档实际存在的记录。Verify 会检查归档链和包内容；Verify 成功比“Backup 命令退出码为 0”更能证明可恢复性。
-
-建议定期把 `verify --latest` 和下面的 `restore --dry-run` 作为灾难恢复演练，而不是等到真正故障时才第一次运行。
+每次使用 `--latest` 都会重新选择本地仍有文件的最新记录。新备份或清理都可能改变结果。校验失败时先检查所需归档和元数据，切勿继续还原。
 
 ## 6. Restore dry-run
+
+**预演也要求世界空闲。** 保存并退出游戏、停止服务器和占用世界的程序，重新检查状态。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+```
+
+只有目标世界的 `coldRestoreReady` 为 `true` 才继续。预演检查还原计划和归档，不替换世界目录。
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --dry-run
+  --backup "$ARCHIVE" --mode clean --dry-run
 ```
 
-dry-run 会规划完整恢复链、验证 metadata 并测试每个 7-Zip 包，不修改世界。首次部署只能从这里开始，不要直接使用 `--confirm`。
+核对 `data.selectedBackup` 的文件名、`targetWorld` 的完整路径、`archiveChain` 的依赖文件和 `mode`。本例模式为 `clean`。如果归档被替换、整理改名或清单发生变化，请重新选取并校验。
+
+首次练习到此结束。
 
 ### `clean` 和 `overwrite`
 
@@ -96,25 +98,27 @@ dry-run 会规划完整恢复链、验证 metadata 并测试每个 7-Zip 包，�
 
 :::warning[真实恢复会写入世界]
 
-真实恢复必须明确确认，并且不属于第一次 CLI 教程。先完成 Verify、Restore dry-run、服务器停机和 `doctor` 检查，再由管理员确认归档、模式、目标路径和 `backupBefore` 行为。只有 CLI 明确要求时才使用 `--confirm`。
+以下操作将替换目标世界。`clean` 会移除归档以外且未被保留的当前文件。先保留一份独立副本，暂停定时任务，正常停服，确认 `coldRestoreReady=true`，再对选定文件校验和预演。确认 `backupBefore` 设置、目标目录和依赖链。选择 `overwrite` 时先用相同模式重新预演。
 
 :::
 
-确认冷还原条件后，命令的形式是：
+管理员确认上一步的文件、路径、依赖和模式都未改变后，沿用同一个 `ARCHIVE`。以下是 `clean` 模式的真实还原。
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --confirm
+  --backup "$ARCHIVE" --mode clean --confirm
 ```
 
 如果 Config 开启 `restore.backupBefore`，实际还原前会先执行安全备份。不要把 `--confirm` 写进首次安装脚本，也不要用它绕过 `coldRestoreReady=false`。
 
+成功后，打开测试世界核对建筑与玩家位置。如果失败，保留诊断和恢复目录，检查 `rollbackAttempted` 和 `rollbackSucceeded`。回滚结果不明时保持停服，避免继续覆盖。
+
 ## `coldRestoreReady` 与 `serve`
 
-`doctor` 会报告世界是否存在、是否被占用以及是否满足冷还原条件。`coldRestoreReady=true` 只表示普通 CLI 冷还原的运行环境门禁已满足，不代表你已经选择了正确的历史记录。
+`doctor` 显示世界是否存在、是否正在使用。`coldRestoreReady=true` 只能说明检查当时世界可用于冷还原。仍需核对历史记录和目标世界，此后若世界重新打开，须再次停服并检查。
 
-长期运行 `serve` 并配合 KnotLink 时，CLI/GUI 还可以使用热还原协调器；这是另一条需要服务器、模组和运行时联动的路径，不会改变普通 `restore --dry-run` 的安全要求。先把本页的本地 History、Verify 和冷还原演练做好，再阅读 [Serve 常驻运行时](/docs/guides/minebackup-v1/cli/serve) 和 KnotLink 文档。
+`serve` 可在启用 KnotLink 时配合游戏组件协调[游戏内还原](../knotlink-integration.md)。这条路径与普通 CLI 的冷还原操作分别处理。先完成本页的备份与还原预演，再部署[常驻进程](./serve.md)。
 
 ## 出现错误时保留什么？
 

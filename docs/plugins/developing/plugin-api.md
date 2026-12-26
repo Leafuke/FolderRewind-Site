@@ -1,17 +1,19 @@
 ---
 sidebar_position: 3
 title: "Plugin API 参考"
-description: "查阅公开 SDK 3.17.0 的生命周期、十九种能力、类型化过滤、空间预览与对比，以及语义合并和宿主服务契约。"
-reviewed_baseline: "1.10-api3.17"
+description: "对照公开 SDK 3.17.0 与 3.28.0 的 23 种插件能力，查阅清单服务名称、生命周期、类型化过滤、独立工具和合并契约。"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Plugin API 参考
 
 <span id="plugin-api-39-参考" />
 
-FolderRewind 1.10.0 支持 **Plugin API 3.17**，公开 NuGet 包为 **FolderRewind.Plugin.Abstractions 3.17.0**，目标框架为 `net10.0`。API 3.x 的程序集身份保持 `3.0.0.0`。
+FolderRewind 1.11.5 支持 **Plugin API 3.28**。使用 [FolderRewind.Plugin.Abstractions 3.28.0](https://www.nuget.org/packages/FolderRewind.Plugin.Abstractions/3.28.0) 和 `net10.0`。API 3.x 共享程序集身份 `3.0.0.0`。
 
 插件请求相同 API major，且 minor 小于或等于 Host 支持值时兼容。应用版本、插件产品版本、SDK 包版本分别用于各自的发布与兼容判断。
+
+两个教学项目固定使用 [SDK 3.17.0](https://www.nuget.org/packages/FolderRewind.Plugin.Abstractions/3.17.0)，便于在 1.10.0 与 1.11.5 比较行为。MineRewind 1.11.5 要求 API 3.25，TextRewind 0.3.0 要求 API 3.28。需要新契约时，更新包引用、`pluginApi`、`capabilities` 和服务声明，用最低支持版本和当前 Host 分别验证。
 
 <span id="manifest-与目标框架" />
 <span id="核心接口与生命周期" />
@@ -38,6 +40,8 @@ Host 验证注册集合和状态 patch 后原子提交，随后开放能力调�
 
 ## 全部能力
 
+### API 3.17 已有的 19 项
+
 | 接口 | 能力名 | 负责的内容 |
 | --- | --- | --- |
 | `IDiscoveryCapability` | `Discovery` | 发现候选和配置草稿 |
@@ -62,6 +66,17 @@ Host 验证注册集合和状态 patch 后原子提交，随后开放能力调�
 
 manifest 中的能力字符串采用 camelCase，如 `spatialComparison`、`mergeProvider`。`IDiscoveryDefinitionCatalog`、`IKnotLinkTargetResolver` 和 `IArtifactFileViewProvider` 附加在相应能力实现上，随该实现提供服务。
 
+### 升级到 API 3.28 可用的另外四项
+
+| 接口 | 能力名 | 清单值与用途 |
+| --- | --- | --- |
+| [`IBackupRunCoordinationCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/BackupRunCoordination.cs) | `BackupRunCoordination` | `backupRunCoordination` 协调一次备份中的多个来源 |
+| [`IStoppedSourceProtectionCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StoppedSourceProtection.cs) | `StoppedSourceProtection` | `stoppedSourceProtection` 在操作期间防止来源被重新打开 |
+| [`IStandaloneSpatialTransferCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StandaloneSpatialTransfer.cs) | `StandaloneSpatialTransfer` | `standaloneSpatialTransfer` 从两个独立世界规划、构建并校验地形转移 |
+| [`IFileComparisonCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/FileComparison.cs) | `FileComparison` | `fileComparison` 读取指定文件两侧的有界内容并返回差异 |
+
+在 `fileComparisonProviders` 中声明提供器和适用项目类型。已注册的比较器还可以实现 [`IStandaloneTextTools`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StandaloneTextTools.cs) 支持[独立文本工具](/docs/plugins/textrewind)。它无需单独注册，Host 负责选择文件、遍历目录和导出。
+
 <span id="身份与快照" />
 <span id="host-服务" />
 
@@ -69,7 +84,20 @@ manifest 中的能力字符串采用 camelCase，如 `spatialComparison`、`merg
 
 使用 `PluginId` 标识产品，`ConfigKindRef` 标识领域类型，`DiscoveryProviderId` 标识发现提供器，`StateOwnerId` 标识状态所有者。名称用于显示，稳定 ID 用于路由和持久化。
 
-`IPluginHostServices` 提供 Configs、Backups、Restores、History、Notifications、KnotLink、DataStore、TemporaryStorage 和 Logger。需要的服务在 `requestedHostServices` 中声明；Artifact 读取与暂存服务由具体操作上下文提供。
+`requestedHostServices` 使用[清单枚举](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/Manifest.cs)对应的 camelCase 字符串。例如，读取项目、请求备份、写日志需分别声明 `configQuery`、`backupRequest` 和 `logging`。
+
+| 调用入口 | 清单字符串 |
+| --- | --- |
+| `IPluginHostServices.Configs` | `configQuery` |
+| `IPluginHostServices.Backups` | `backupRequest` |
+| `IPluginHostServices.Restores` | `restoreRequest` |
+| `IPluginHostServices.History` | `historyQuery` |
+| `IPluginHostServices.Notifications` | `notification` |
+| `IPluginHostServices.KnotLink` | `knotLink` |
+| `IPluginHostServices.DataStore` | `dataStore` |
+| `IPluginHostServices.TemporaryStorage` | `temporaryStorage` |
+| `IPluginHostServices.Logger` | `logging` |
+| 仅在相应制品操作上下文中可用 | `artifactRead`, `artifactTransformStaging`, `restoreMaterializationWorkspace` |
 
 插件以当前用户权限在进程内运行。选择可信代码；服务声明用于说明和约束正式 Host API 的调用范围。
 

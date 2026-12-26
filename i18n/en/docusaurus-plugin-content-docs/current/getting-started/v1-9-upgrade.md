@@ -1,7 +1,7 @@
 ---
 title: "Upgrade and data migration"
 description: "The upgrade workflow now lives in data migration, covering configuration, history, legacy backup adoption, local paths and recovery tests."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 unlisted: true
 ---
 
@@ -10,9 +10,9 @@ unlisted: true
 import {Redirect} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<Redirect to={useBaseUrl('/docs/guides/data-migration') + '#legacy-upgrade'} />
+<Redirect to={useBaseUrl('/docs/guides/data-migration') + '#upgrade'} />
 
-Continue with the consolidated [data migration guide](/docs/guides/data-migration#legacy-upgrade).
+Continue with the consolidated [data migration guide](/docs/guides/data-migration#upgrade).
 
 <span id="upgrading-to-19-migration-and-recovery" />
 <span id="before-upgrading" />

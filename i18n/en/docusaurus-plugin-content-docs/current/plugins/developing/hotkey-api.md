@@ -2,29 +2,28 @@
 sidebar_position: 3
 title: "Command and hotkey API"
 description: "Declare plugin commands and default hotkeys, execute typed arguments and handle cancellation, conflicts and persisted overrides."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Command and hotkey API
 
 Declare plugin commands and default hotkeys, execute typed arguments and handle cancellation, conflicts and persisted overrides.
 
-API 3.17 uses IPluginCommandCapability. PluginCommandDescriptor contains Id, DisplayName and ArgumentSchema, with optional DefaultHotkey/IsGlobalHotkey. The Host owns binding persistence and dispatch.
+Supply an ID, name and argument schema through `IPluginCommandCapability`. Only descriptors with a `DefaultHotkey` register a shortcut. The Host persists bindings and dispatches shortcuts with an empty argument dictionary.
 
 <span id="interface" />
 <span id="key-fields" />
 
 ## Description and execution
 
-This descriptor fragment assumes Id is the plugin's PluginId:
+[GameRewind](/docs/plugins/developing/tutorial) requires `configId` for `backup`. The in-app shortcut `Ctrl+Shift+F8` invokes a separate `backup-single` command that uses `configQuery` to find projects of its own kind. The manifest also requests `backupRequest` and `logging`.
 
-```csharp
-new PluginCommandDescriptor(new PluginCommandId(Id, "backup"), "Backup",
-    JsonSerializer.SerializeToElement(new { type = "object" }))
-{ DefaultHotkey = "Ctrl+Shift+B", IsGlobalHotkey = true };
-```
+import CodeBlock from '@theme/CodeBlock';
+import GameCommands from '!!raw-loader!@site/examples/plugins/GameRewind/Plugin.Commands.cs';
 
-See the [buildable GameRewind tutorial](/docs/plugins/developing/tutorial). ExecuteAsync receives a command identity, JsonElement arguments and invocation context; return OperationOutcome/diagnostics. Request Host Backups/Restores through declared services rather than duplicating workflows.
+<CodeBlock language="csharp" title="GameRewind/Plugin.Commands.cs">{GameCommands}</CodeBlock>
+
+Test with zero, two and one GameRewind projects. The first two cases return `Blocked` with `example.no_project` or `example.multiple_projects` before requesting a backup. A single project triggers an actual backup. Check its sources in history. The linked token passes cancellation and plugin shutdown to both services.
 
 <span id="practical-advice" />
 

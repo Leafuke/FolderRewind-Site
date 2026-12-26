@@ -33,3 +33,16 @@ test('results keep the section fragment after highlighted query terms', () => {
   const link = destination({...hits[0], tokens: ['save', 'A&B']});
   assert.equal(link, '/blog/v1.4.0-release/?_highlight=save&_highlight=A%26B#download');
 });
+
+test('recovery questions open the relevant instructions and templates stay separate from preview builds', () => {
+  const top = query => rankResults(query, [], '/', false)[0]?.url;
+  assert.equal(top('找回一个文件'), '/docs/guides/history-timeline/#one-file');
+  assert.equal(top('.frhistory'), '/docs/guides/data-migration/#package');
+  assert.equal(top('备份盘'), '/docs/guides/data-migration/#backup-drive');
+  assert.equal(top('自动备份停止'), '/docs/guides/automation/#stopped');
+  assert.equal(top('恢复中心'), '/docs/guides/troubleshooting/#startup');
+  assert.equal(top('模板'), '/docs/guides/templates/');
+  assert.equal(top('备份方案'), '/docs/preview/recipes/');
+  assert.equal(rankResults('TextRewind', [], '/en/', true)[0].url, '/en/docs/plugins/textrewind/');
+  assert.equal(rankResults('recover a single file', [], '/en/', true)[0].url, '/en/docs/guides/history-timeline/#one-file');
+});

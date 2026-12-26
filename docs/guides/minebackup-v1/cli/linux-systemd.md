@@ -2,6 +2,7 @@
 sidebar_position: 8
 title: Linux 与 systemd
 description: 使用 MineBackup CLI 和官方 systemd 模板配置 Linux 服务器、常驻服务与定时任务
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Linux 与 systemd
@@ -34,10 +35,11 @@ doctor
 
 ## 1. 安装 CLI
 
-从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 下载 `minebackup-cli_<version>_amd64.deb` 或 portable `MineBackup-CLI-<version>-linux-x64.tar.gz`。`.deb` 示例：
+从 [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) 下载 Linux x64 的 CLI 包，核对 `SHA256SUMS`。在下载目录安装 Debian 包。
 
 ```bash
-sudo apt install ./minebackup-cli_<version>_amd64.deb
+PACKAGE=minebackup-cli_1.17.0_amd64.deb
+sudo apt install "./$PACKAGE"
 minebackup-cli --version
 ```
 
@@ -51,7 +53,7 @@ minebackup-cli --version
 PROFILE=/var/lib/minebackup/server
 SAVE_ROOT=/srv/minecraft
 BACKUP_ROOT=/var/backups/minecraft
-JOB_ID=22222222-2222-4222-8222-222222222222
+id -un
 ```
 
 运行 MineBackup 的 Unix 用户（官方模板默认 `minecraft`）必须：
@@ -61,20 +63,22 @@ JOB_ID=22222222-2222-4222-8222-222222222222
 - 可读写 Profile；
 - 与 `serve` 和 one-shot CLI 使用同一账户。
 
-不要让 GUI 以另一个用户同时打开同一个 Profile。Profile、世界和备份目录的权限问题通常会先表现为 `doctor` 或 `target_not_found`，不要用 root 运行一次后把所有权弄乱。
+将 `id -un` 与两个服务的 `User`、`Group` 对照。若交互账户不同，请切到服务账户再测。核对清单里的存档和备份目录、`--data-dir`、压缩工具路径和权限。还原还需要在世界旁创建目录。下文用服务账户可读的清单，`sudo` 仅用于安装和管理系统服务。
 
 ## 3. 准备并验证 Manifest
 
 按[Profile 与 Manifest](/docs/guides/minebackup-v1/cli/profile-manifest)生成或编辑 `server.json`，确保 `saveRoot` 是世界父目录，`backupRoot` 是备份根，`worlds[].path` 是相对路径。然后按完整顺序执行：
 
+将清单存为服务账户主目录中的 `server.json`，用绝对路径填写根目录。逐条执行下列命令，只有差异符合预期时才实际应用。
+
 ```bash
-minebackup-cli --json profile validate --file /etc/minebackup/server.json
+minebackup-cli --json profile validate --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile diff --file /etc/minebackup/server.json
+  profile diff --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile apply --file /etc/minebackup/server.json --dry-run
+  profile apply --file "$HOME/server.json" --dry-run
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile apply --file /etc/minebackup/server.json
+  profile apply --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
@@ -82,8 +86,11 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json job list
+read -r -p 'jobId: ' JOB_ID
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
 ## 4. 先手动运行一次 Job
@@ -108,13 +115,13 @@ minebackup-cli --data-dir "$PROFILE" --json \
 复制为实例配置并编辑：
 
 ```bash
-sudo install -d -m 0750 /etc/minebackup
+sudo install -d -m 0750 -g minecraft /etc/minebackup
 sudo cp /usr/share/doc/minebackup-cli/examples/systemd.env \
   /etc/minebackup/server.env
 sudoedit /etc/minebackup/server.env
 ```
 
-至少确认这些变量：
+将下列示例替换为实际值，尤其要把 `job list` 返回的 UUID 写入 `MINEBACKUP_JOB_ID`。配置档和作业号用于启动命令，存档与备份根仍需与清单一致。
 
 ```dotenv
 MINEBACKUP_DATA_DIR=/var/lib/minebackup/server
@@ -146,7 +153,7 @@ minebackup-backup@.timer
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now minebackup-serve@server.service
-sudo systemctl enable --now minebackup-backup@server.timer
+
 ```
 
 先确认常驻 runtime：
@@ -157,6 +164,10 @@ minebackup-cli --data-dir "$PROFILE" --json serve status
 ```
 
 再确认 timer 和最近一次 Job：
+
+```bash
+sudo systemctl enable --now minebackup-backup@server.timer
+```
 
 ```bash
 systemctl list-timers 'minebackup-backup@*'

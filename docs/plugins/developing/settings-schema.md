@@ -2,14 +2,14 @@
 sidebar_position: 6
 title: "静态设置模式与类型化读取"
 description: "定义插件静态设置模式，声明字段类型、默认值和本地化文案，读取 JsonElement 快照，并处理设置更新与重新激活。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 静态设置模式与类型化读取
 
 定义插件静态设置模式，读取类型化快照，并在更新失败时保留已知良好的运行状态。
 
-API 3.17 的设置是安装包静态数据。manifest 的 settingsSchema 指向 JSON 文件；安装校验无需执行插件。Host 渲染界面、验证候选并事务化重激活，不让无效设置覆盖已知良好配置。
+API 3.17 和 3.28 均从 manifest 的 `settingsSchema` 读取静态设置文件。安装时无需执行插件就能校验，保存后由 Host 校验并重新激活插件。
 
 <span id="boolean--布尔开关" />
 <span id="integer--整数" />
@@ -28,7 +28,7 @@ API 3.17 的设置是安装包静态数据。manifest 的 settingsSchema 指向 
 {"schemaVersion":1,"settings":[{"key":"EnabledFeature","type":"boolean","default":true,"required":false,"displayName":"启用示例功能","localizedDisplayName":{"en-US":"Enable example feature"}}]}
 ```
 
-schemaVersion 当前只支持 1。key 必须合法且唯一；default 必须匹配声明类型；required 是 JSON 布尔值。settings 即使为空也必须是数组。
+`schemaVersion` 当前为 `1`。每个 `key` 长 1–128 个字符，仅限 ASCII 字母、数字、点、下划线和连字符，按大小写区分且不能重复。`default` 必须匹配声明类型，`required` 是布尔值，`settings` 为空时写 `[]`。
 
 | type | JSON 值 | 用途 |
 |---|---|---|
@@ -59,4 +59,4 @@ bool enabled = settings.TryGetValue("EnabledFeature", out var value)
 
 ## 更新验收
 
-保存非法类型应失败并保留原值。激活新设置失败时应保留／恢复已知良好状态，检查诊断与运行状态。取消或停用超时需要遵循 Host 的 RequiresRestart 提示。
+在 [GameRewind 实战](/docs/plugins/developing/tutorial)中，`DiscoverSaves` 是布尔值。先保存 `false`，确认发现停止。在隔离测试中把候选值改成字符串 `"true"`，校验应失败。重新读取后应仍为 `false`，再提交布尔值 `true` 并复测。若新设置激活失败，先核对诊断和原值，按 `RequiresRestart` 提示重启。

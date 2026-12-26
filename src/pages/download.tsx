@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
-import {FaWindows, FaGamepad, FaArrowRight, FaDesktop, FaMicrochip, FaCode, FaHardDrive, FaBoxOpen} from 'react-icons/fa6';
+import {FaWindows, FaGamepad, FaFileLines, FaArrowRight, FaDesktop, FaMicrochip, FaCode, FaHardDrive, FaBoxOpen} from 'react-icons/fa6';
 
 import styles from './download.module.css';
 import SiteSurface from '@site/src/components/SiteSurface';
@@ -13,7 +13,7 @@ export default function Download(): ReactNode {
   const release = useRelease();
   return (
     <Layout title={translate({id: 'download.title', message: '下载'})}
-      description={translate({id: 'download.description', message: '下载 FolderRewind Windows 版，选择 Microsoft Store 或 x64、ARM64 Setup EXE，了解安装渠道、系统要求和内置 MineRewind 插件。'})}>
+      description={translate({id: 'download.description', message: '下载 FolderRewind Windows 版，选择 Microsoft Store 或 x64、ARM64 Setup EXE，了解安装渠道、系统要求、内置的 MineRewind 和可选的 TextRewind 插件。'})}>
       <SiteSurface>
         <main className={styles.page}>
           <header className={styles.hero}>
@@ -42,7 +42,7 @@ export default function Download(): ReactNode {
               <h2><FaBoxOpen aria-hidden="true" /> <Translate id="download.setup">Setup 安装包</Translate>
                 <small>{release.version}</small>
               </h2>
-              <p><Translate id="download.archHint">无法使用商店时，Intel / AMD 电脑选 x64，Windows on ARM 设备选 ARM64。</Translate></p>
+              <p><Translate id="download.archHint">Intel / AMD 电脑选 x64，Windows on ARM 设备选 ARM64。同时下载同名的 .sha256 文件。</Translate></p>
               <Link className="button button--outline button--primary" href={release.url}>
                 <Translate id="download.setup.btn">前往 GitHub 选择安装包</Translate> <span aria-hidden="true">↗</span>
               </Link>
@@ -53,7 +53,7 @@ export default function Download(): ReactNode {
           </section>
           <div className={styles.note}>
             <strong><Translate id="download.notice.title">升级或切换渠道？</Translate></strong>
-            <span><Translate id="download.notice.desc">先退出旧版，保留配置、历史和归档，切换后核对来源路径。</Translate></span>
+            <span><Translate id="download.notice.desc">先保留配置、历史和归档，再退出旧版。升级到 1.11 后请检查备份方式，原 Minecraft 选区需要重新设置。</Translate></span>
             <Link to="/docs/guides/data-migration"><Translate id="download.notice.upgradeLink">查看迁移指南</Translate> →</Link>
           </div>
           <div className={styles.note}>
@@ -109,7 +109,7 @@ export default function Download(): ReactNode {
                 <p className={styles.cardDesc}><Translate id="download.plugin.minerewind.desc" values={{version: release.pluginVersion}}>{'内置 MineRewind {version}，支持存档发现、Java 地图与历史对比、区域备份和世界合并。独立插件也可从官方发布页下载。'}</Translate></p>
                 <Link
                   className="button button--outline button--primary"
-                  href={'https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/releases/tag/' + release.pluginVersion}>
+                  href={release.pluginUrl}>
                   <Translate id="download.plugin.downloadBtn">查看独立插件发布</Translate>
                 </Link>
                 <span style={{margin: '0 0.5rem'}} />
@@ -117,6 +117,24 @@ export default function Download(): ReactNode {
                   className="button button--outline button--secondary"
                   to="/docs/guides/minecraft/overview">
                   <Translate id="download.plugin.docsBtn">查看文档</Translate> <FaArrowRight style={{marginLeft: '0.3rem', fontSize: '0.75em'}} />
+                </Link>
+              </div>
+            </div>
+            <div className="text--center margin-top--lg">
+              <div className={styles.pluginCard}>
+                <div className="download-icon-wrap download-icon-wrap--store"><FaFileLines /></div>
+                <Heading as="h3">TextRewind</Heading>
+                <p className={styles.cardDesc}>
+                  <Translate id="download.plugin.text" values={{version: release.textPlugin.version, api: release.textPlugin.api}}>
+                    {'可选插件 TextRewind {version} 需要 Plugin API {api}。从插件中心安装并启用后，可在「工具」中比较文件、文件夹或合并三份文本。'}
+                  </Translate>
+                </p>
+                <Link className="button button--outline button--primary"
+                  href={'https://github.com/Leafuke/FolderRewind-Plugin-Text/releases/tag/' + release.textPlugin.tag}>
+                  <Translate id="download.plugin.textRelease">下载 TextRewind</Translate>
+                </Link>{' '}
+                <Link className="button button--outline button--secondary" to="/docs/plugins/textrewind">
+                  <Translate id="download.plugin.textGuide">查看比较与合并指南</Translate> <FaArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </div>

@@ -2,6 +2,7 @@
 sidebar_position: 8
 title: 历史记录与还原策略
 description: "在 MineBackup 历史记录中查看备注、重要标记和云端状态，了解删除选项，以及换电脑后如何重新关联本机世界。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 历史记录与还原策略
@@ -53,6 +54,10 @@ MineBackup 支持区分：
 - 需要从 Smart 链较新状态退回某个节点：确认链完整后再考虑 `Reverse`。
 
 详细操作见[首次还原](/docs/guides/minebackup-v1/first-restore)。第一次演练应在测试世界完成，并开启还原前备份。
+
+### 只找回误删的文件 {/* #custom-file */}
+
+假设误删了世界根目录中的 `notes.txt`。先关闭测试世界并保存当前目录的副本。在桌面历史中选中仍含该文件的版本，使用高级选项 `Custom`，只填相对路径 `notes.txt`。核对列表非空、没有其他条目且已开启还原前备份。完成后比较文件内容，确认其他文件未变。若涉及区块、实体或多个关联文件，请改在副本上演练[完整世界还原](./first-restore.md)。
 
 ## 云端历史
 

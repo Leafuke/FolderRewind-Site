@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Minecraft 热还原与玩家保留"
 description: "协调 Java 世界保存、退出与还原，选择目标版本和玩家状态保留方式，通过通知与测试世界检查文件恢复和游戏重进结果。"
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft 热还原与玩家保留
@@ -25,11 +25,23 @@ reviewed_baseline: "development-1.11-api3.25"
 
 在 FolderRewind 桌面端，可以从历史中选一个版本，也可以按 `Alt+Ctrl+Z` 快速还原到活动分支唯一的末端版本。当前内容已与目标完全相同时，结果会显示 `NoChanges`。
 
-从外部面板调用 KnotLink 参数化接口（v2）时，`RESTORE` 默认采用 Clean 模式，区域备份等部分备份使用 Overwrite。指定 `file` 后，应用会准备该版本及其依赖文件。下例请求保留玩家状态。
+使用 MineBackup-Mod 4.1.0 和[还原前自动下载](../cloud-recovery.md)时，选中可下载的版本后，FolderRewind 先在游戏仍打开时下载并校验所需归档，再请求保存和退出。下载或校验失败时，先到桌面检查云端授权及缺失的文件。不要重复提交结果不明的还原。
 
-```text
-cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=restore-001
+### 外部面板如何固定还原版本 {/* #panel-restore */}
+
+FolderRewind 1.11.5 的 Minecraft 写入走联动 v3。旧面板的 `cmd=RESTORE;current_save=true` 会被拒绝。先在已绑定的 `targetRef` 下读取 `backups` 目录，核对世界、日期和备注，再让操作者确认将被覆盖的目录和还原模式。
+
+下面只展示 v3 的 `restore` 操作中 `options` 的内容。请将示例 UUID 换成所选记录的 `backupRef`，沿用已核实的会话、绑定和来源，为本次请求生成独立的 `operationId`。`clean` 会移除备份范围以外且未被保留的当前内容。部分备份用 `overwrite`。
+
+```json
+{
+  "backupRef": "35dfccc7-2e64-4b25-bcdc-04f62079b788",
+  "mode": "clean",
+  "preservePlayerData": true
+}
 ```
+
+按原 `operationId` 核对结果中的版本和实际采用的方式。收到排队回执后请等待完成，结果不明时保持世界关闭。[联动与查询](./knotlink-mod.md)
 
 <span id="玩家保留" />
 
@@ -37,7 +49,7 @@ cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=re
 
 在插件设置中启用 `PreservePlayerData`，普通还原会保留所有玩家的位置、朝向、维度、背包、末影箱、经验等选定 NBT 字段。备份中没有的玩家保留完整当前 NBT；统计与进度随备份恢复。
 
-远程参数 `preserve_player_data` 省略时继承本地设置，true／false 明确控制本次操作。玩家布局需兼容，跨旧布局与 26.1 布局时按诊断处理。
+v3 选项 `preservePlayerData` 省略时沿用本地设置。`true` 或 `false` 只影响本次操作。若旧布局与 26.1 玩家数据布局不兼容，先在原游戏版本的测试副本中核实玩家数据。
 
 应用先在暂存区组合目标与保留数据，再执行还原。Checkout 和 Merge 使用分支结果；此处玩家保留用于普通 Restore。
 
@@ -46,10 +58,15 @@ cmd=RESTORE;current_save=true;preserve_player_data=true;from=panel;request_id=re
 
 ## 保留某个当前文件或目录
 
-外部面板可在 v2 请求中传入 `restore_preserve_paths`，填写相对于所选世界目录的路径。目录以 `/` 结尾，所选内容及其当前删除状态优先，具体范围和限额见[强保留说明](/docs/guides/filters#restore-preserve-paths)。
+已绑定的 v3 面板可在同一份 `options` 中使用 `preservePaths`。每项相对于目标世界，目录以 `/` 结尾。现有文件内容和已删除状态都优先保留。沿用上面的核对步骤并替换 `backupRef`。范围和限额见[强保留说明](../filters.md#restore-preserve-paths)。
 
-```text
-cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;preserve_player_data=false;from=panel;request_id=restore-preserve-001
+```json
+{
+  "backupRef": "35dfccc7-2e64-4b25-bcdc-04f62079b788",
+  "mode": "clean",
+  "preservePaths": ["data/local.dat", "datapacks/"],
+  "preservePlayerData": false
+}
 ```
 
 <span id="关键状态与结果" />
@@ -65,4 +82,4 @@ cmd=RESTORE;current_save=true;restore_preserve_paths=data/local.dat,datapacks/;p
 
 从[通知中心](/docs/guides/notifications)分别查看文件恢复和游戏重进结果。重进失败时先检查游戏环境，文件恢复结果保留在详情中。需要恢复处理时，完成应用诊断中的步骤后再进入世界。
 
-先在副本中检查多个玩家、显式关闭保留、缺失玩家、取消和游戏重进。Bedrock 使用关闭游戏后的普通文件还原。
+先在副本中逐项检查玩家背包和位置。关闭保留再测试一次，确认统计和进度来自备份。基岩版请先关闭游戏，再按普通文件夹还原。

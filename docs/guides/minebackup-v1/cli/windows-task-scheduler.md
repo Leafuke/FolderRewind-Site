@@ -2,6 +2,7 @@
 sidebar_position: 9
 title: Windows Task Scheduler
 description: MineBackup 命令行使用官方 XML 模板部署 Windows 常驻服务任务和 Job 定时任务的步骤
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Windows Task Scheduler
@@ -37,13 +38,13 @@ Serve Task 与 Job Task 必须使用同一个服务器账户，并且该账户�
 
 ## 1. 准备 CLI、Profile 和 Manifest
 
-从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 下载 `MineBackup-CLI-<version>-windows-x64.zip`，把它解压到稳定目录，例如：
+从 [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) 下载 `MineBackup-CLI-1.17.0-windows-x64.zip`，核对校验值后解压，确认实际程序路径。如果以前装过[旧版 Windows 服务](../service-mode.md)，请先核对服务归属，避免旧计划与新任务同时执行。
 
 ```text
 C:\Program Files\MineBackup CLI\minebackup-cli.exe
 ```
 
-准备 Profile 和 Manifest 后，在同一服务器账户下执行：
+将示例路径改为本机值，以运行计划任务的账户逐条执行。检查差异和预演结果后才应用清单。
 
 ```powershell
 $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
@@ -57,13 +58,21 @@ $MANIFEST = 'D:\MineBackup\server.json'
 & $CLI --data-dir $profileRoot --json --no-network doctor
 ```
 
-然后用 `config list`、`world list` 找到实际 ID/路径，确认一次 Backup、History、Verify 和 Restore dry-run。
+按 [PowerShell 练习](./quick-start.md#powershell)用关闭的测试世界创建一份备份，按文件名校验并预演还原。
 
 ## 2. 先手动运行 Job
 
 ```powershell
 & $CLI --data-dir $profileRoot --json job list
-& $CLI --data-dir $profileRoot --json job run --job <JobId>
+$jobId = Read-Host 'jobId'
+& $CLI --data-dir $profileRoot --json job show --job $jobId
+```
+
+输入 `data.jobs` 中目标作业的 `jobId`，核对每个步骤后运行。
+
+```powershell
+& $CLI --data-dir $profileRoot --json job run --job $jobId
+$LASTEXITCODE
 ```
 
 检查命令退出码、JSON envelope、History 和 Verify。手动运行失败时先修复 CLI 输出指向的问题，不要让计划任务重复失败。
@@ -111,7 +120,7 @@ Serve 正常后再导入 `MineBackup-Job.xml`：
 
 1. 导入 XML 并使用同一个服务器账户。
 2. 在 **Actions** 中确认参数为 `--data-dir "..." --json job run --job <JobId>`。
-3. 检查 XML 中的 Calendar trigger、开始时间和启用状态，按你的维护窗口调整计划。
+3. 保存导入设置前，打开「触发器」，先取消日历触发器的「已启用」。模板可能默认启用每天执行。保留任务本身可手动运行，按维护时间调整触发器。
 4. 暂时不要依赖计划；先在 Task Scheduler 中选择 **Run** 手动触发。
 5. 检查 **Last Run Result**、Task History、CLI JSON envelope、History 和 Verify。
 6. 只有手动运行成功后，才启用计划触发。

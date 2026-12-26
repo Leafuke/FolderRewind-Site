@@ -2,33 +2,29 @@
 sidebar_position: 2
 title: 平台支持与安装边界
 description: MineBackup 的 Windows、Linux、macOS 桌面与命令行支持范围、发行包形式、安装前置条件及运行边界说明
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 平台支持与安装边界
 
-MineBackup 的备份、还原、历史记录和核心数据契约跨平台一致；桌面集成与 headless CLI 是两种分发/运行边界，应分别判断。
+下面列出 [MineBackup 1.17.0 正式发布](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0)的安装包。用窗口管理世界选桌面版，通过终端或系统任务运行选 CLI。
 
 ## 支持矩阵
 
-| 平台 | Desktop | CLI |
+| 系统要求 | 桌面端 | CLI |
 | --- | --- | --- |
-| Windows x64 | 正式支持；Windows 10 22H2、Windows 11 | 正式 CLI ZIP：`MineBackup-CLI-<version>-windows-x64.zip` |
-| Linux x86_64 | 正式支持；Ubuntu 24.04/glibc 2.39 基线 | portable `.tar.gz` 与 `.deb` |
-| macOS arm64 | 正式支持；macOS 15 及更高版本 | CLI-only 构建验证；当前不提供正式 CLI release asset |
+| Windows 10 22H2 或 Windows 11，x64 | `MineBackup-windows-x64.exe` | `MineBackup-CLI-1.17.0-windows-x64.zip` |
+| Ubuntu 24.04+ 或 Debian 13+，x86_64 | `minebackup_1.17.0_amd64.deb` 或 `MineBackup-1.17.0-x86_64.AppImage` | `minebackup-cli_1.17.0_amd64.deb` 或 `MineBackup-CLI-1.17.0-linux-x64.tar.gz` |
+| macOS 15+，Apple 芯片 | `MineBackup-1.17.0-macos-arm64.dmg` | 此版本未提供正式 CLI 包 |
 
-Linux 正式构建以 Ubuntu 24.04 工具链和 glibc 2.39 为基线；Ubuntu 22.04 和 Debian 12 不在当前支持范围内。桌面资产和 CLI 资产的具体版本、校验值以 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 为准。
-
-macOS 的 CLI-only 构建会继续参与构建与回归验证，但不要把自行构建结果误认为官方服务器下载包。
+Linux 构建基于 glibc 2.39。Ubuntu 22.04 和 Debian 12 不在支持范围内。下载同一版本的 `SHA256SUMS`，比对同名文件的 SHA-256。不一致时停止安装。继续[安装与首次运行](./installation.md)。
 
 ## 核心能力与桌面能力是两回事
 
 Linux 桌面服务会报告 `Available`、`Unavailable`、`PermissionRequired` 或 `Failed` 等状态，并给出原因。缺少托盘宿主、门户或快捷键权限时：
 
-- 备份、还原和历史记录仍应保持可用。
-- 主窗口不应因为桌面集成失败而无法打开。
-- 需要依赖桌面服务的功能应显示明确诊断，而不是静默假装成功。
-
-因此，第一次运行时请先验证普通备份和还原，再处理托盘、自动启动或全局热键。
+1. 确认主窗口可以打开，在测试世界完成一次本地备份，核对历史并试还原。
+2. 分别检查托盘、通知和快捷键。遇到 `PermissionRequired` 时查看桌面会话的授权设置。遇到 `Unavailable` 或 `Failed` 时记录功能名和原因，再查[诊断日志](./logging-and-diagnostics.md)。
 
 ## macOS 首次启动
 

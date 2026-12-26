@@ -2,6 +2,7 @@
 sidebar_position: 16
 title: Logging and Diagnostics
 description: Structured logs, session records, and privacy-safe diagnostic exports in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Logging and Diagnostics
@@ -45,7 +46,7 @@ The log root follows the [profile](/en/docs/guides/minebackup-v1/data-and-migrat
 | macOS | `~/Library/Logs/MineBackup` |
 | Explicit or portable profile | `<profile>/logs` |
 
-If the profile directory is unwritable, the Log panel and special-mode console remain usable and the status area reports the file-backend error. Do not conclude that MineBackup is idle only because no file appears; inspect the Log panel’s backend status and startup errors first.
+If the log file is missing, check the current profile and write errors in the Log panel. Confirm that the running account can write to the log directory.
 
 ## Diagnostic export and redaction
 
@@ -58,6 +59,19 @@ minebackup-diagnostics-YYYYMMDD-HHMMSS.txt
 The export contains only the version, platform, profile mode, session/backend status, and currently retained log records. It does not read or package the complete configuration, history, rclone credential file, or other user files. Known profile and home directories, world/archive/snapshot roots, compression and rclone paths, task working directories, rclone remote paths, and URL userinfo/query parameters are replaced.
 
 Arbitrary secrets in external process stdout/stderr cannot be recognized reliably. Open and review the diagnostic export before sharing it. The export is redacted, but local rotating logs can still contain real paths and should be sent only to trusted maintainers.
+
+### Public diagnostic sample {/* #sample */}
+
+For a blocked restore preview, share an excerpt like this. Keep raw JSON, full paths and logs on your computer. Substitute your version and observed values, using the same alias for the same world throughout.
+
+```text
+MineBackup 1.17.0 CLI · Ubuntu 24.04
+Test world A · ran doctor before previewing a restore
+exists=true, occupied=true, coldRestoreReady=false
+Paused the exercise to check for processes still using the world.
+```
+
+Apply the same limits when [asking an assistant about configuration or errors](./cli/ai-assisted-config.md).
 
 ## Legacy log files are not the current mechanism
 

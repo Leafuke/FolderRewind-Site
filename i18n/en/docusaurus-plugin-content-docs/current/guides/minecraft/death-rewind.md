@@ -1,7 +1,7 @@
 ---
 title: Death Rewind
 description: Ask MineBackup to restore the latest backend version from the singleplayer or LAN host's death screen
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Death Rewind
@@ -10,7 +10,16 @@ Death Rewind uses the in-game **MineBackup-Mod API v2** to request checkpoints a
 
 ## Support and prerequisites
 
-This guide covers `2.2.0`. Periodic checkpoints and death-screen rewind are available to singleplayer and LAN hosts. The maintained targets are Fabric 26.1–26.1.2, Fabric 26.2, Fabric 26.4, NeoForge 1.21–1.21.8, and Forge 1.20–1.20.4. Fabric 26.4 requires the matching **MineBackup-Mod 4.0.1** or later, Fabric Loader 0.20.1 or later, and Fabric API 0.169.3+26.4 or a later 26.4 build. The other targets require the matching **MineBackup-Mod 4.0.0** or later, plus Fabric API on Fabric. [Death Rewind releases](https://github.com/Leafuke/DeathRewind/releases)
+[Death Rewind 2.2.0](https://github.com/Leafuke/DeathRewind/releases/tag/v2.2.0) provides timed checkpoints and death-screen rewind for singleplayer and LAN hosts. Match the add-on to the [base mod](./minebackup-mod.md) for FolderRewind 1.11.5.
+
+| Game and loader | MineBackup-Mod |
+| --- | --- |
+| Fabric 26.1–26.1.2, 26.2, 26.4 | Matching 4.1.0 build and Fabric API |
+| NeoForge 1.21–1.21.8 | 4.1.0 for the exact range |
+| Forge 1.20–1.20.1 | 4.1.0 |
+| Forge 1.20.2–1.20.4 | [Historical 4.0.2 Forge build](https://github.com/Leafuke/MineBackup-Mod/releases/tag/v4.0.2). This range is no longer maintained. |
+
+Fabric 26.4 also requires Loader 0.20.1+ and Fabric API 0.169.3+26.4 or a later 26.4 build. Test older combinations on a copy. Avoid downgrading a world.
 
 ## Installation
 

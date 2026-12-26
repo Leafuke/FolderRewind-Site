@@ -2,12 +2,12 @@
 sidebar_position: 6
 title: "KnotLink and Minecraft companion components"
 description: "Configure KnotLink integration with Minecraft and check protocols, component versions, current-world targets and final results."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # KnotLink and Minecraft companion components
 
-KnotLink runs on the computer hosting the world and connects the game to the backup application. MineBackup-Mod 4.0 uses Minecraft interoperability v3 over that connection to identify the project for the open world and submit a backup or restore.
+KnotLink connects Minecraft to the backup app on the computer hosting the world. FolderRewind 1.11.5 and MineRewind 1.11.5 use Minecraft interop v3 to bind a world. For Java, use [MineBackup-Mod 4.0.2 or later](./minebackup-mod.md).
 
 <span id="prerequisites" />
 
@@ -19,24 +19,24 @@ In FolderRewind settings on Windows, open **Minecraft starter preset** and choos
 
 ## Minimal integration
 
-Enter the world and run `/mb status` to see matching projects. Run `/mb backup Connection test`, read the result in chat, and find the entry with `/mb list backups`. If the mod reports a protocol mismatch, check that the running backup application supports Minecraft interoperability v3. Older endpoints provide read-only diagnostics.
+Start with a version history project. Open the world and run `/mb status` to see matching projects. Run `/mb backup Connection test`, check the chat result and find the record in `/mb list backups`. For a folder copy, [check the saved files](./hot-backup.md). If the protocol does not match, check for Minecraft interop v3 in the backup app. Older endpoints provide diagnostics only.
 
 <span id="current-world-commands" />
 <span id="related-links" />
 
 ### Use v2 commands from an external management panel
 
-FolderRewind also exposes a parameterized KnotLink interface (v2) for external tools. Send the first two requests below to inspect its capabilities, then choose the request for your task. The last example restores the world. Send it only when you intend to restore.
+An external panel can send these read-only requests individually. The last request needs an identifiable active world with a version history project.
 
 ```text
 cmd=PING
 cmd=GET_CAPABILITIES
-cmd=LIST_BACKUPS;current_save=true
-cmd=BACKUP;current_save=true;from=panel;request_id=mc-001
-cmd=RESTORE;current_save=true;preserve_player_data=false;from=panel;request_id=mc-002
+cmd=LIST_VERSIONS;current_save=true
 ```
 
-Use the parameters advertised by the application. `current_save=true` selects the running world. The `from` and `request_id` fields identify the tool and its request. [External command reference](/en/docs/plugins/knotlink-commands)
+Check `version_id` and `file` in the response’s `data`. If no world is found, check the game binding. For ordinary folders see the [parameterized command reference](../../plugins/knotlink-commands.md).
+
+**Check the protocol before starting a backup or restore.** FolderRewind 1.11.5 rejects v2 `BACKUP` and `RESTORE` requests targeting the current world or a MineRewind project. Use Minecraft interop v3. From the bound world run `/mb backup Connection test` or select an explicit restore point in `/mb list backups`. See [restore options for panel developers](./hot-restore.md#panel-restore).
 
 <span id="integration-callbacks" />
 <span id="minerewind-signals" />

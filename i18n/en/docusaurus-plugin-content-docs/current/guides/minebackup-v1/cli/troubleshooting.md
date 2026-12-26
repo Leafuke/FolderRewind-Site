@@ -2,6 +2,7 @@
 sidebar_position: 11
 title: CLI Troubleshooting
 description: Diagnose MineBackup CLI issues by symptom, command, meaning, and next step
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # CLI Troubleshooting
@@ -17,7 +18,22 @@ scheduler
 → archive
 ```
 
-For every investigation, preserve the raw JSON, stderr, exit code, `doctor` output, and Profile `logs/`.
+Keep the original JSON, stderr, exit code, `doctor` output and logs local. Share only [redacted examples](../logging-and-diagnostics.md). Use one Bash session for the commands below. Enter the absolute profile path first, then set only the variables you need from the lists.
+
+```bash
+read -r -p 'Profile path: ' PROFILE
+minebackup-cli --data-dir "$PROFILE" --json config list
+minebackup-cli --data-dir "$PROFILE" --json job list
+```
+
+```bash
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
+read -r -p 'jobId: ' JOB_ID
+```
+
+Skip `JOB_ID` if there are no jobs. `ARCHIVE` comes from `history list` for the selected world. The sample JSON below shows only the relevant fields.
 
 ## `profile_busy`
 
@@ -30,9 +46,9 @@ minebackup-cli --data-dir "$PROFILE" --json serve status
 minebackup-cli --data-dir "$PROFILE" --json doctor
 ```
 
-**Meaning**: the GUI, Serve, or another normal CLI owns the Profile’s single-instance lock.
+**Example output** `{"code":"profile_busy"}`. The desktop app or another one-time command may hold the profile. A running `serve` normally handles forwarded commands from the same account.
 
-**Next step**: check for a GUI, systemd Serve, Task Scheduler Serve, or another SSH session. Stop the real owner using the same account. Do not delete a runtime lock, pipe, or socket, and do not force a bypass CLI.
+Wait for active work to finish. Check the service account and profile path. Leave lock files in place and never stop a service mid-restore. [Check which process handles a command](./serve.md)
 
 ## `invalid_profile` / `migration_required`
 
@@ -58,7 +74,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json job list
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
@@ -89,15 +105,14 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
-minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world <relative-world-path>
+
 ```
 
 **Meaning**: the target, permissions, world occupancy, archive tool, disk space, or backup-chain stage failed; the precise cause is in diagnostics/logs.
 
-**Next step**: inspect `saveRoot` → permissions → writable `backupRoot` → 7-Zip → History. Use `--no-network` to separate local backup from cloud post-processing. Do not delete the old chain or switch Smart/Full just to hide the failure.
+**Next step**: Check source permissions, destination access, 7-Zip and history. Before retrying, confirm the original task ended. Try a [manual backup](./backup-restore.md) of a closed test world. Add the global `--no-network` option to isolate local writes. Preserve the old chain and avoid switching modes to hide the error.
 
 ## `verification_failed`
 
@@ -107,15 +122,16 @@ minebackup-cli --data-dir "$PROFILE" --json backup \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
-**Meaning**: the latest local History archive chain, metadata, or 7-Zip test is incomplete.
+**Meaning**: A dependency, metadata or archive test failed for the chosen backup.
 
-**Next step**: preserve the failed archive and logs, check that an external cleanup did not remove files from backupRoot, and confirm that the Full baseline and metadata were not omitted. Repair the source and make a new Backup before verifying again; never edit `state.json` or History by hand.
+**Next step**: Preserve the failed archive and logs. Recover missing Full or incremental archives and metadata. Verify the same file again. If dependencies cannot be recovered, choose another verified version. A new backup cannot repair the old chain. Leave `state.json` and history intact.
 
 ## `restore_failed`
 
@@ -125,16 +141,23 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+minebackup-cli --data-dir "$PROFILE" --json history list --config "$CONFIG" --world "$WORLD"
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config <ConfigId> --world <relative-world-path> --latest
-minebackup-cli --data-dir "$PROFILE" --json restore \
-  --config <ConfigId> --world <relative-world-path> \
-  --latest --mode clean --dry-run
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-**Meaning**: the archive chain/metadata, 7-Zip, target permissions, or cold-restore gate is not satisfied; a real restore can also fail during commit or rollback.
+If the world shows `{"occupied":true,"coldRestoreReady":false}`, shut the server down normally and check again. Preview only when `coldRestoreReady` is `true` and the selected archive passes verification.
 
-**Next step**: check `coldRestoreReady` from `doctor`. Stop the Minecraft server and processes holding the world, fix paths/permissions, and repeat the dry-run. Do not bypass world-occupancy protection or use `--confirm` as a repair switch.
+```bash
+minebackup-cli --data-dir "$PROFILE" --json restore \
+  --config "$CONFIG" --world "$WORLD" \
+  --backup "$ARCHIVE" --mode clean --dry-run
+```
+
+**Meaning**: A preview checks the archive chain, metadata, folder permissions and whether the world is idle. A real restore can also fail during replacement or rollback.
+
+**Next step**: If a real restore failed, keep the server offline, preserve folders and logs and check `rollbackAttempted` and `rollbackSucceeded`. Stop writing if the outcome is uncertain. For a failed preview alone, fix paths, dependencies or open files and repeat verification and preview. Never use `--confirm` to fix a failed preview.
 
 ## `partial_success`
 
@@ -143,13 +166,13 @@ minebackup-cli --data-dir "$PROFILE" --json restore \
 **Check**:
 
 ```bash
-minebackup-cli --data-dir "$PROFILE" --json job show --job <JobId>
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
+
 minebackup-cli --data-dir "$PROFILE" --json history list \
-  --config <ConfigId> --world <relative-world-path>
+  --config "$CONFIG" --world "$WORLD"
 ```
 
-**Meaning**: some Job Stages/Steps succeeded while others failed, or local Backup succeeded while cloud post-processing failed; local results are normally not deleted.
+**Example output** `{"code":"partial_success"}`. For instance, the backup succeeded locally but the upload failed. Verify the local archive and check the upload log. Avoid rerunning the whole job just to check its result.
 
 **Next step**: inspect every diagnostic and confirm that every world has History and Verify. Do not treat partial success as a complete server backup, and do not add parallel Jobs until the failing layer is understood.
 
@@ -161,7 +184,14 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json serve status
-Get-ChildItem -LiteralPath (Join-Path $PROFILE 'logs')
+ls -lt -- "$PROFILE/logs"
+```
+
+With the [PowerShell variables](./windows-task-scheduler.md), use these commands instead.
+
+```powershell
+& $CLI --data-dir $profileRoot --json serve status
+Get-ChildItem -LiteralPath (Join-Path $profileRoot 'logs')
 ```
 
 **Meaning**: Ctrl+C, SIGTERM, Ctrl+Break, or `serve stop` requested cancellation. The CLI tries to let started backups, child process trees, and IPC/KnotLink work finish cancellation.
@@ -174,7 +204,7 @@ Always use these three checks:
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
@@ -212,7 +242,7 @@ systemctl status minebackup-serve@server.service
 systemctl status minebackup-backup@server.timer
 systemctl list-timers 'minebackup-backup@*'
 journalctl -u minebackup-backup@server.service
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
 Trace scheduler → CLI → Job → Config → World → archive. If the manual `job run` fails, fix the CLI first; do not hide a Job error by changing the timer frequency.
@@ -231,4 +261,4 @@ If the symptom is not covered here, preserve the raw JSON, exit code, stderr, Pr
 
 ## Cleanup failed for a source
 
-Inspect `retention status --config <ConfigId>`. Look at the protection reason, available space, and recovery path for the affected source in `data.sources`. Waiting for a new Full can be normal. A requested cleanup failure returns exit code 6, a partial failure across sources returns 10, and cancellation returns 9. [Preview cleanup](./backup-restore.md#retention)
+Inspect `retention status --config "$CONFIG"`. Look at the protection reason, available space, and recovery path for the affected source in `data.sources`. Waiting for a new Full can be normal. A requested cleanup failure returns exit code 6, a partial failure across sources returns 10, and cancellation returns 9. [Preview cleanup](./backup-restore.md#retention)

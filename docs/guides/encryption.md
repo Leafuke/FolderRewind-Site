@@ -2,10 +2,14 @@
 sidebar_position: 4
 title: "加密备份与密码保管"
 description: "为备份项目设置加密密码，了解 Windows 本机密码材料的使用范围，迁移前准备密码与完整归档，并验证加密还原。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 加密备份与密码保管
+
+:::warning[项目密码保护哪些文件？]
+项目密码用于加密备份归档。希望异地保留加密归档时，在历史中[上传备份版本](/docs/guides/cloud-archive)。**上传当前文件夹**会发送原始文件，即使要求输入项目密码，有云目录读取权限的人也能直接打开它们。[文件夹副本](/docs/guides/backup-modes#folder-copy)同样保存普通文件。上传前请[核对覆盖范围](/docs/guides/cloud-archive#current-folder)。
+:::
 
 <span id="加密备份与恢复材料" />
 

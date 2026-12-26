@@ -2,11 +2,12 @@
 sidebar_position: 1
 title: "MineBackup, the first-generation Archive Time Machine"
 description: "Choose a desktop or server workflow for Minecraft world backups, then learn how to restore a save, manage archives, and connect the game."
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # MineBackup, the first-generation Archive Time Machine
 
-MineBackup backs up Minecraft Java and Bedrock worlds and ordinary folders. Before updating a modpack, add a note such as “before upgrade” to a backup so you can find that save in history.
+These guides cover the [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) desktop app and CLI. Back up Java and Bedrock worlds or ordinary folders. Before upgrading a modpack, add a note such as “Before upgrade” so you can find the backup in history.
 
 <span id="how-do-you-want-to-use-minebackup" />
 
@@ -40,8 +41,10 @@ A backup configuration (Config) identifies the source worlds, backup location, a
 - [Set up cloud archiving](./cloud-archive.md) or [connect a running world](./knotlink-integration.md).
 - If a backup fails, start with the [diagnostic log](./logging-and-diagnostics.md) and [troubleshooting guide](./troubleshooting.md).
 
+- [Schedule backups](./automation.md), [exclude files](./filters.md) or check the [MineBackup FAQ](./faq.md).
+
 <span id="relationship-to-folderrewind" />
 
 ## FolderRewind and MineBackup {/* #related */}
 
-FolderRewind is the second-generation application with its own installer and plugins. See the [FolderRewind guide](/docs/intro) for that product. Both the first-generation desktop app and CLI are available from [MineBackup releases](https://github.com/Leafuke/MineBackup/releases).
+[FolderRewind](../../intro.md) uses a separate installer and projects. The two generations share some history and metadata formats. Keep the original profile separate from FolderRewind’s settings. Before moving data, retain all originals, check the [import method and required files](../data-migration.md) and test on a copy.

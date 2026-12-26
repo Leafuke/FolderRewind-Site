@@ -2,14 +2,14 @@
 sidebar_position: 5
 title: "Static settings schema and typed values"
 description: "Define static plugin settings schemas, read typed snapshots and retain the known-good runtime state when updates fail."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Static settings schema and typed values
 
 Define static plugin settings schemas, read typed snapshots and retain the known-good runtime state when updates fail.
 
-API 3.17 settings are static package data referenced by manifest settingsSchema. Installation validates them without executing code. The Host renders controls, validates candidates and transactionally reactivates; invalid settings must not replace known-good values.
+In API 3.17 and 3.28 the manifest’s `settingsSchema` points to a static file. The Host validates it without running the plugin. Saving settings triggers validation and reactivation.
 
 <span id="design-principles" />
 <span id="example" />
@@ -20,7 +20,7 @@ API 3.17 settings are static package data referenced by manifest settingsSchema.
 {"schemaVersion":1,"settings":[{"key":"EnabledFeature","type":"boolean","default":true,"required":false,"displayName":"Enable example feature","localizedDisplayName":{"zh-CN":"启用示例功能"}}]}
 ```
 
-schemaVersion supports1. Keys are valid/unique; defaults match types; required is a JSON boolean. An empty settings list is still an array.
+Set `schemaVersion` to `1`. Each `key` must be unique under case-sensitive comparison and contain 1–128 ASCII letters, digits, periods, underscores or hyphens. Match each `default` to its type, use a JSON boolean for `required` and supply `[]` for empty `settings`.
 
 | type | JSON value | Purpose |
 |---|---|---|
@@ -50,4 +50,4 @@ Read JsonElement values according to their declared types. Unknown keys remain w
 
 ## Acceptance
 
-An invalid type must preserve previous values. Failed settings activation preserves/recovers known-good state; inspect diagnostics and runtime state. Respect cancellation and RequiresRestart when transitions time out.
+In [GameRewind](/docs/plugins/developing/tutorial), save `DiscoverSaves` as `false` and check that discovery stops. In an isolated test submit the string `"true"`. Validation should fail and the saved value should still be `false`. Submit the boolean `true` and retest. If activation fails, check the diagnostics and previous value. Restart when `RequiresRestart` appears.

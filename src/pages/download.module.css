@@ -73,7 +73,7 @@
   .downloadCard a:last-child { margin-top: .5rem; font-size: .875rem; }
   .note { display: block; padding: 1rem 0; font-size: .95rem; }
   .note strong { display: block; }
-  .note a { display: inline-block; }
+  .note a { display: block; width: fit-content; margin: .3rem 0 0; }
 }
 .sysReqGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid var(--hp-line); border-radius: 8px; background: var(--hp-surface); }
 .sysReqCard { padding: 28px 24px; min-width: 0; }

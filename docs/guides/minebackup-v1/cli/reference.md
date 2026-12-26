@@ -2,6 +2,7 @@
 sidebar_position: 10
 title: 命令、JSON 与退出码
 description: MineBackup CLI 的全局选项、命令语法、JSON envelope、退出码和常用示例查表
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 命令、JSON 与退出码
@@ -79,7 +80,21 @@ restore --config <ConfigId> --world <relative-path> \
   (--dry-run | --confirm)
 ```
 
-`restore` 必须明确使用 `--dry-run` 或 `--confirm` 之一。第一次部署只使用 `--dry-run`；真实恢复前必须确认冷还原条件。
+`restore` 必须二选一。首次只使用 `--dry-run`。先正常停服，确认目标的 `coldRestoreReady=true`。从 `history list` 选择 `backupFile` 后，用同一文件名作为 `verify` 和 `restore` 的 `--backup` 参数。每次 `--latest` 都会重新选择。
+
+下面是两条命令成功时可核对的计划字段节选。示例把完整归档的文件名简写为 `A.7z`。若是 Smart 版本，`archiveChain` 还会列出还原所需的基线与增量。核对目标目录、归档、依赖和模式后，按[还原指南](./backup-restore.md)决定是否继续。
+
+```json
+{
+  "data": {
+    "selectedBackup": "/example/backups/world/A.7z",
+    "targetWorld": "/example/saves/world",
+    "archiveChain": ["/example/backups/world/A.7z"],
+    "mode": "clean",
+    "checkedArchiveCount": 1
+  }
+}
+```
 
 ## JSON envelope
 
@@ -100,7 +115,7 @@ restore --config <ConfigId> --world <relative-path> \
 
 ## 退出码
 
-下表以当前 CLI 实现和主仓库 `docs/headless-cli.md` 为准：
+以下是 MineBackup 1.17.0 的结果。排错时同时查看 `code` 和 `diagnostics`。
 
 | 退出码 | `code` | 含义 |
 | ---: | --- | --- |
@@ -121,7 +136,7 @@ restore --config <ConfigId> --world <relative-path> \
 
 用户教程解释“为什么”和“下一步”；以下主仓库文档解释完整协议与实现边界：
 
-- [`docs/headless-cli.md`](https://github.com/Leafuke/MineBackup/blob/develop/docs/headless-cli.md)：CLI 命令、Manifest、Job、Restore、调度、JSON 和退出码；
-- [`docs/profile-runtime-ipc.md`](https://github.com/Leafuke/MineBackup/blob/develop/docs/profile-runtime-ipc.md)：Serve 的 Profile Runtime IPC v2、取消、消息限制和本机权限边界。
+- [`docs/headless-cli.md`](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/headless-cli.md)：CLI 命令、Manifest、Job、Restore、调度、JSON 和退出码；
+- [`docs/profile-runtime-ipc.md`](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/profile-runtime-ipc.md)：Serve 的 Profile Runtime IPC v2、取消、消息限制和本机权限边界。
 
 当网站教程与 CLI 原始输出不一致时，以当前 CLI 输出、退出码和主仓库实现为准。

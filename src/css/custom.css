@@ -221,6 +221,16 @@ html[data-theme='light'] .theme-code-block .token.string { color: #aa1352 !impor
   font-size: .9rem;
 }
 .fr-version a { text-decoration: underline; text-underline-offset: 3px; }
+.markdown .fr-recovery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.15rem;
+  align-items: baseline;
+}
+@media (max-width: 640px) {
+  .fr-recovery-links strong { flex-basis: 100%; }
+  .markdown .fr-recovery-links { gap: .3rem .85rem; }
+}
 .markdown .fr-steps {
   counter-reset: step;
   margin: 1rem 0;

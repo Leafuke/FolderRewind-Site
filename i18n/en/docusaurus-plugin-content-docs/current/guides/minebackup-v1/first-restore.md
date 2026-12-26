@@ -2,18 +2,21 @@
 sidebar_position: 6
 title: Your First Restore
 description: Safely rehearse history archives, restore methods, and fallback strategy in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Your First Restore
 
 Perform the first restore in a test world or copy of the target directory. Restore changes the destination, and a running world may continue writing files. Do not use the only production save for the first drill.
 
+Use the `Practice` world from [your first backup](./first-backup.md). Note the backup comment, place a distinctive block in the game, save and exit. Restoring the earlier version should remove that block.
+
 ## Standard flow
 
 1. Confirm that the target world is closed, or explicitly use the hot-restore workflow.
 2. Open history and select an archive known to exist.
 3. Review its type, comment, timestamp, and local/cloud status.
-4. Choose a restore method and decide whether to create a pre-restore backup.
+4. Confirm the destination is the test world. Choose a mode below, check [preservation rules](./filters.md) and enable backup before restore, then confirm.
 5. Wait for the task to finish and inspect the log and history.
 6. Open the test world and verify important files and game state.
 

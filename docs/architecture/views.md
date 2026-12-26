@@ -2,7 +2,7 @@
 sidebar_position: 7
 title: "视图、引导与导航"
 description: "了解管理、历史、合并、空间工作区、云连接与恢复页面的职责，维护设置按需加载、通知跳转以及主题和键盘体验。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 视图、引导与导航
@@ -46,3 +46,8 @@ ViewModel 保存呈现状态与异步命令，页面代码桥接事件。业务�
 设置分区按需加载，切换页面时释放相应资源。外观支持基础字号、浅色、深色与系统主题；窗口材质和强调色等按许可与当前设置呈现。
 
 验收时检查中英文、窄窗口、高 DPI、键盘焦点、弹层、任务取消和深层通知跳转。合并与地图页面同时检查加载、空结果、诊断和继续会话状态。
+
+## 验证入口和返回路径
+
+- 从设置打开[插件中心](/docs/plugins/using-plugins)（`PluginStorePage`），搜索并启用 TextRewind。从工具页 `PluginToolsPage` 进入 `TextToolsPage`，用[两段文本](/docs/plugins/textrewind#compare-files)检查比较结果。返回工具页，确认焦点可继续操作。
+- 从通知中心打开一条有任务链接的通知。核对目标任务与通知一致，再返回原页。检查筛选条件、选中项和滚动位置，按 Tab 确认焦点没有留在关闭的弹层。参见[通知指南](/docs/guides/notifications)。

@@ -2,7 +2,7 @@
 sidebar_position: 6
 title: "Configuration and immutable history models"
 description: "Understand configuration, source identities, checkpoints and branches, shared history, local workspaces and representations for reliable persistence and recovery."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Configuration and immutable history models
@@ -52,3 +52,15 @@ Workspace durably tracks active branches, continuation anchors and content basel
 Safety Snapshots protect source checkpoints and dependencies independently of active branches. Move configuration, history and archives through their respective [migration workflows](/docs/guides/data-migration).
 
 Public plugin snapshots use Abstractions records. The app and Core manage internal Host models.
+
+## Two sources across three runs
+
+One project tracks notes and photos. Only notes change before the second run. Neither changes before the third. With unchanged boundaries and a reliable local baseline, the version references can look like this.
+
+```text
+Run 1    Notes → N1             Photos → P1
+Run 2    Notes → N2             Photos → P1 (reused)
+Run 3    Notes → N2 (reused)    Photos → P1 (reused)
+```
+
+`NoChanges` can reuse a content version, so a run need not create a new archive. Before migrating, check whether the export contains configuration alone. Keep external archives when history references them. Even with embedded archives, retain passwords and decoder plugins. Check local credentials and workspace state separately. See [migration](/docs/guides/data-migration).

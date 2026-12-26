@@ -2,6 +2,7 @@
 sidebar_position: 4
 title: 创建第一套配置
 description: 基于 MineBackup 配置模型设置路径、世界、压缩和备份策略，从零搭建第一套备份方案
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 创建第一套配置
@@ -14,12 +15,14 @@ MineBackup 把每个备份任务组织成一套独立的普通配置。配置包
 
 存档根目录是包含目标世界文件夹的父目录，而不是某一个世界本身。
 
+以下示例图使用中文界面。启动器和实例位置可能不同，请以本机实际打开的存档目录为准。
+
 ![存档路径演示](/img/docs/guides/minebackup-v1/where-folder-saves.gif)
 
 常见示例：
 
-- Java 版常见路径：`%APPDATA%\\.minecraft\\saves`
-- Windows 基岩版通常位于包目录下的 `games\\com.mojang\\minecraftWorlds`，实际文件夹名可能不直观。
+- Java 版常见路径：`%APPDATA%\.minecraft\saves`
+- Windows 基岩版通常位于包目录下的 `games\com.mojang\minecraftWorlds`，实际文件夹名可能不直观。
 - 第三方启动器可以从启动器的“打开存档文件夹”功能复制路径。
 
 ![基岩版存档名称演示](/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg)
@@ -29,6 +32,8 @@ MineBackup 把每个备份任务组织成一套独立的普通配置。配置包
 ![PCL2寻存档](/img/docs/guides/minebackup-v1/pcl-to-find.gif)
 
 完成选择后执行扫描，确认至少有一个目标世界，并检查世界名称和描述是否正确。
+
+例如世界目录是 `saves/Practice`，请选 `saves`。若列表为空、出现 `region` 或找不到 `Practice`，检查是否误选了世界本身或另一个实例。
 
 勾选需要备份的实例。确认后，每个实例都会生成独立的备份配置与备份子目录。
 
@@ -80,7 +85,7 @@ MineBackup 会按世界建立归档子目录，并在备份根目录的 `_metada
 - 保留数量：按磁盘空间设置，例如 30
 - 压缩方法和等级：先使用默认值
 - 还原前备份：生产世界建议开启
-- 过滤器：先不加复杂规则
+- [过滤规则](./filters.md)：先不加复杂规则，确认归档包含世界数据后再尝试排除。
 
 这套参数的目标是先建立可验证的基线。Smart、自动化、云归档和热备份都应在基线成功后逐项启用。
 

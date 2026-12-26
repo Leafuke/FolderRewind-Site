@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Cloud storage: connect, upload and sync"
 description: "Connect WebDAV, OneDrive, S3 or OpenList storage, verify directory access, upload backup versions and synchronize history for recovery elsewhere."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Cloud storage: connect, upload and sync
@@ -21,8 +21,8 @@ Keep a cloud copy alongside your local backups. Complete a local backup, connect
 | --- | --- | --- |
 | Recover last night's backup on another computer | In **History**, select that version and upload a cloud copy. | The recipient can retrieve the version and the archives needed to restore it. |
 | See which backups exist on both computers | Publish the version catalog or sync history from the **Cloud history** menu. | You can browse the records. Restoring one requires the files for that version. |
-| Upload the files currently in a project folder | Choose **Upload current folder…** from the source card in Manage. | The cloud folder contains directly readable files. A download shows the proposed changes before writing them. |
-| Send someone a one-off folder | Open **Tools → Folder delivery**. | The recipient can download the delivery into a new directory using a read-only account. |
+| Upload the files currently in a project folder | Choose **Upload current folder…** from the source card in Manage. | **Uploads original files without archive encryption.** Replaces matching cloud files and keeps cloud-only files. [Check the scope](#current-folder). |
+| Send someone a one-off folder | Open [Tools → Folder delivery](/docs/guides/cloud-recovery#delivery). | The recipient can download the delivery into a new directory using a read-only account. |
 
 <span id="3-rclone-initial-setup-onedrive-example" />
 <span id="4-global-settings-prerequisites" />
@@ -72,7 +72,9 @@ Open **History** and choose **Upload cloud copy** from the version’s menu. Rev
 
 **Get history from cloud** reads remote records. **Sync history both ways** exchanges records between the computers. To retrieve files, choose the download action on the version you want. Open the individual entry in **Backup tasks** to see its destination, results and retry options.
 
-## Upload or download the current folder
+<span id="upload-or-download-the-current-folder" />
+
+## Upload or download the current folder {/* #current-folder */}
 
 In **Manage**, choose **Upload current folder…** from the source card menu. Check the cloud location and target subfolder. This sends the original files. An encrypted project asks for its backup password, but anyone with read access to that cloud folder can open the uploaded files directly. Check the destination before confirming. Matching cloud files will be overwritten, and cloud-only files will be kept.
 

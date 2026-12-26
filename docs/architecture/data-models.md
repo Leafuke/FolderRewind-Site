@@ -2,7 +2,7 @@
 sidebar_position: 6
 title: "配置与不可变历史模型"
 description: "理解项目配置、来源身份、来源检查点与分支，区分共享历史事实、本机工作区和备份表示，维护正确的持久化与恢复关系。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 配置与不可变历史模型
@@ -55,3 +55,15 @@ Workspace 持久记录活动分支、延续锚点和内容基线，Local Replica
 Safety Snapshot 独立保护来源检查点及依赖，保持活动分支状态。配置、历史和归档通过各自的[迁移流程](/docs/guides/data-migration)搬迁。
 
 公开插件快照使用 Abstractions record，Host 内部模型由应用与 Core 管理。
+
+## 两个来源，三次备份
+
+项目同时管理笔记和照片。第二次只改了笔记，第三次两个来源都没有变化。假设捕获范围不变且本机基线可靠，版本引用如下。
+
+```text
+Run 1    Notes → N1             Photos → P1
+Run 2    Notes → N2             Photos → P1 (reused)
+Run 3    Notes → N2 (reused)    Photos → P1 (reused)
+```
+
+`NoChanges` 可以复用已有内容版本。一次运行与一个新归档并不一一对应。迁移时先确认是否只导出了配置。历史包若引用外部归档，要另外保留实际文件。若包含归档，仍需备好密码和解码插件。本机连接凭据与工作区状态需另行核对。见[迁移指南](/docs/guides/data-migration)。

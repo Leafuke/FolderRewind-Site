@@ -2,7 +2,7 @@
 sidebar_position: 6
 title: "Plugin System v3 architecture"
 description: "Trace plugins from static validation through activation, committed capabilities, invocation, draining and recovery, including maps, merging and artifacts."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Plugin System v3 architecture
@@ -39,4 +39,15 @@ Versioned installations keep known-good payloads and transaction journals for in
 
 Plugins run with current-user process permissions. AssemblyLoadContext isolates dependencies. The Catalog binds official artifacts and declarations, while manifest requests and Host gates control formal services.
 
-See all 19 capabilities in the [API reference](/docs/plugins/developing/plugin-api) and package details in [packaging](/docs/plugins/developing/packaging).
+See all 23 capabilities in the [API reference](/docs/plugins/developing/plugin-api) and package details in [packaging](/docs/plugins/developing/packaging).
+
+## Check the lifecycle in Plugin center
+
+| Visible stage | Owner and checkpoint |
+| --- | --- |
+| Installed, disabled | `PluginStorePageViewModel` calls the installation service. Runtime checks manifest, settings and entry metadata statically. No capabilities are callable yet. |
+| Enable switch on | `PluginV3PackageService.SetEnabledAsync` requests activation. Runtime checks registrations, declarations and state changes. Calls require `Active`. |
+| Failed to load | Check API, architecture, package identity and logs under **Technical details**. The switch records intent only. |
+| Disable or restart prompt | Runtime drains calls and the Host refreshes the UI. Restart if prompted and recheck state. Leave loaded DLLs in place. |
+
+Use [TextRewind tools](/docs/plugins/textrewind) to verify enable and disable behavior in [Plugin center](/docs/plugins/using-plugins).

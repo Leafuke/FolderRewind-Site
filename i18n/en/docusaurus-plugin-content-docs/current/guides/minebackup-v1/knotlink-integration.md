@@ -2,6 +2,7 @@
 sidebar_position: 13
 title: "Connect Minecraft to MineBackup"
 description: "Connect the local service and game mod to the correct world, check the binding on desktop or CLI, and verify a coordinated backup and restore."
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Connect Minecraft to MineBackup
@@ -14,8 +15,10 @@ MineBackup writes and restores archives. The game saves the world, releases its 
 
 ## Install and select the world {/* #install */}
 
+[MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) requires a game component with v3 support. Its [interop notes](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/headless-cli.md) use Fabric 26.1. The [MineBackup-Mod 4.0.2 guide](https://github.com/Leafuke/MineBackup-Mod/blob/v4.0.2/README.md) lists MineBackup 1.17.0+ and its [downloads](https://github.com/Leafuke/MineBackup-Mod/releases/tag/v4.0.2) include `minebackup-fabric-26.1-4.0.2.jar`. This example uses that combination with the matching Fabric API. Test other loaders on a practice world. FolderRewind’s minimum versions apply separately.
+
 1. Install MineBackup and [KnotLinkService](https://github.com/KnotLink-Protocol/KnotLinkService/releases) on the machine that stores the world. Add the actual world to a backup configuration and enable game integration.
-2. Install a [MineBackup-Mod build](/docs/guides/minecraft/minebackup-mod) for your game and loader, or the [server plugin](/docs/guides/minecraft/minebackup-plugin) for Spigot/Paper. Choose a build that implements v3. Components that only use the old shared v2 endpoint cannot bind a world.
+2. Put the matching [MineBackup-Mod](../minecraft/minebackup-mod.md) and dependencies in the host or server’s `mods` folder. Components using only the shared v2 endpoint cannot bind worlds. For Spigot/Paper, check the [historical plugin and preview limits](../minecraft/minebackup-plugin.md) first.
 3. Run the desktop app or start a network-enabled [`serve` process](./cli/serve.md) under the account hosting the world. Starting it with `--no-network` disables game integration.
 
 <span id="check-capabilities-first" />

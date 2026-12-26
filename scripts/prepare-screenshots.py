@@ -1,6 +1,6 @@
 """Prepare document WebP pairs from real release captures.
 
-Usage: python scripts/prepare-screenshots.py --input artifacts/refresh-110/captures
+Usage: python scripts/prepare-screenshots.py --input artifacts/content-refresh-1115/captures
 Original PNGs remain in the input directory. Homepage assets are managed separately.
 """
 import argparse
@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-SCENES = ['merge', 'map-compare', 'cloud-recovery', 'notifications', 'filters']
+SCENES = ['creation', 'restore', 'migration', 'plugins', 'region']
 
 
 def digest(path):
@@ -38,7 +38,7 @@ def build(input_dir):
                     width = 1604
                     height = round(frame.height * width / frame.width)
                     frame = frame.resize((width, height), Image.Resampling.LANCZOS)
-                name = f'{scene}-110-{locale}-{theme}'
+                name = f'{scene}-1115-{locale}-{theme}'
                 full = destination / f'{name}-{width}.webp'
                 small = destination / f'{name}-800.webp'
                 frame.save(full, format='WEBP', lossless=True, method=6)
@@ -57,17 +57,16 @@ def build(input_dir):
                     'bytes': full.stat().st_size, 'fullEncoding': 'lossless WebP after resize',
                 })
     manifest = {
-        'capturedOn': '2026-10-31', 'applicationVersion': version,
+        'capturedOn': '2026-12-26', 'applicationVersion': version,
         'hostRef': baseline['hostRef'], 'bundledPluginVersion': baseline['bundledPlugin'],
         'bundledPluginSha256': baseline['bundledPluginSha256'],
         'captureTool': 'winapp ui, local target',
         'notes': [
-            'Official Setup and bundled plugin verified against their release hashes.',
-            'Cloud recovery captures show connection-method selection.',
-            'Merge captures show a real three-way text conflict and a saved choice before apply.',
-            'Map comparison uses two historical versions of a real Java world.',
-            'Notification records come from real completed or unchanged backups.',
-            'Only window cropping, resizing and WebP encoding were applied.',
+            'WinApp CLI captured an isolated x64 build of the tagged Host with NativeArtifactAcceptance enabled.',
+            'Documents is a synthetic project. The restore and migration captures show confirmation before writing.',
+            'The plugin center displays the public catalog. Windows supplies some system toggle labels.',
+            'Riverside is a synthetic Java world. MineRewind previews the actual bounds of the example coordinates.',
+            'No user data was used. The original frames were resized and encoded as WebP.',
         ],
         'screenshots': records,
     }

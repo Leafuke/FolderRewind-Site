@@ -1,7 +1,7 @@
 ---
 title: Just Enough Accidents（险兆备份）
 description: 检测 Minecraft 险兆并通过 MineBackup 创建事故现场快照，在 Fabric 26.2 和 Fabric 26.4 管理世界级安全锚点
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Just Enough Accidents（险兆备份）
@@ -12,7 +12,17 @@ JEA 保存检测触发时的事故现场。低生命值或图腾触发的快照�
 
 ## 支持范围与前置
 
-本文对应 `0.4.0`。Fabric 26.4 需要对应目标的 **MineBackup-Mod 4.0.1** 或更新版本、Fabric Loader 0.20.1 或更新版本和 Fabric API 0.169.3+26.4 或更新的 26.4 构建。其他目标需要配套的 **MineBackup-Mod 4.0.0** 或更新版本，Fabric 目标还需要 Fabric API。在 MineBackup 中绑定世界，或通过 FolderRewind 中的 MineRewind 配置世界。五个维护目标均支持单人世界和 LAN 房主。Fabric 26.2 和 Fabric 26.4 还支持专用服务器和安全锚点。[下载与前置要求](https://github.com/Leafuke/JustEnoughAccidents/releases)
+[JEA 0.4.0](https://github.com/Leafuke/JustEnoughAccidents/releases/tag/v0.4.0) 的五种构建都支持单机和 LAN 房主。请先为世界建立版本备份，再按加载器安装 JEA 和[匹配的主模组](./minebackup-mod.md)。
+
+| 游戏与加载器 | 运行环境 | 专服与安全锚点 |
+| --- | --- | --- |
+| Fabric 26.1–26.1.2 | Java 25、Loader 0.18.4+、Fabric API | 不支持 |
+| Fabric 26.2 | Java 25、Loader 0.19.3+、Fabric API | 支持 |
+| Fabric 26.4 | Java 25、Loader 0.20.1+、Fabric API 0.169.3+26.4 或更新的 26.4 构建 | 支持 |
+| NeoForge 1.21–1.21.8 | Java 21、NeoForge 21.0.167+ | 不支持 |
+| Forge 1.20–1.20.4 | Java 17、Forge 46+ | 不支持 |
+
+FolderRewind 1.11.5 需要 MineBackup-Mod 4.0.2 或更新版。Forge 1.20.2–1.20.4 仅使用上文主模组指南中的历史版组合。
 
 ## 首发检测器
 

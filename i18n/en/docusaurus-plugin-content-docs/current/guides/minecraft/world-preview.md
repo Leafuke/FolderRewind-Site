@@ -2,7 +2,7 @@
 sidebar_position: 15
 title: "World maps, history previews and comparisons"
 description: "Browse current and historical Minecraft Java worlds, compare versions on the map and use cave views, height slices, player navigation and region selection."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # World maps, history previews and comparisons
@@ -21,9 +21,9 @@ Open **Tools → MineRewind → Browse a world map** and pick a local save or lo
 
 ## Open a current world or historical backup
 
-Enable MineRewind and add a valid Java world source. Open map preview from the source menu in the manager. Select a locally preparable version in history to open a historical map or version comparison.
+Enable MineRewind in the Plugin center and add a Java world folder. Open the map from the source menu in **Manage**. For an earlier build, choose a version in **History** and open its map preview.
 
-Historical preview first prepares the backup and dependencies in a temporary folder, then reads the world. Encrypted versions require a password; plugin representations require their materializer. Map browsing is read-only.
+[Download the required archives and dependencies](../cloud-recovery.md) and enable the plugin that can read this backup format. Encrypted backups require a password. Preview prepares files in a temporary folder and leaves the original world unchanged.
 
 ## Browse and navigate
 

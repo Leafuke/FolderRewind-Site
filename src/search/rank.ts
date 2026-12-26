@@ -17,6 +17,14 @@ const tasks = [
   [/^(smart|full|rolling|增量备份|备份模式|backupmodes?)$/, 'docs/guides/backup-modes/', '备份模式与保留数量', 'Backup modes and retention'],
   [/^(云端?恢复|云端?还原|cloudrecovery|cloudrestore)$/, 'docs/guides/cloud-recovery/', '从云端恢复到新目录', 'Cloud recovery to a new folder'],
   [/^(还原失败|恢复失败|需要恢复|restorefailed|restoreerrors?|recoveryrequired)$/, 'docs/faq/#restore-help', '排查还原问题', 'Troubleshoot a restore'],
+  [/^(恢复单个文件|还原单个文件|只找回一个文件|找回一个文件|restore(a)?(single|one)file|recover(a)?(single|one)file)$/, 'docs/guides/history-timeline/#one-file', '只找回一个文件', 'Recover a single file'],
+  [/^(迁移|换电脑|迁移包|frhistory|\.frhistory|migration|movetoanewpc)$/, 'docs/guides/data-migration/#package', '选择迁移包类型', 'Choose a migration package'],
+  [/^(备份盘|本机旧数据或备份盘|backupdrive)$/, 'docs/guides/data-migration/#backup-drive', '只剩备份盘怎么办？', 'Recover from a backup drive'],
+  [/^(启动失败|无法启动|打不开|恢复中心|recoverycent(er|re)|startupfailure)$/, 'docs/guides/troubleshooting/#startup', '启动与配置排查', 'Troubleshoot startup'],
+  [/^(自动备份停止|自动备份停了|自动备份不执行|automaticbackups?stopped)$/, 'docs/guides/automation/#stopped', '检查自动停止与触发条件', 'Check why automatic backups stopped'],
+  [/^(textrewind|文本比较|比较文件夹|comparefiles|comparefolders)$/, 'docs/plugins/textrewind/', 'TextRewind 比较与合并', 'Compare and merge with TextRewind'],
+  [/^(模板|备份模板|templates?|presets?)$/, 'docs/guides/templates/', '模板与备份预设', 'Templates and backup presets'],
+  [/^(备份方案|backuprecipes?|frrecipe)$/, 'docs/preview/recipes/', '开发版预览 · 备份方案', 'Development preview · Backup recipes'],
   [/^(一代|一代时光机|minebackup)$/, 'docs/guides/minebackup-v1/overview/', '一代时光机入门', 'Getting started'],
   [/^(cli|minebackupcli)$/, 'docs/guides/minebackup-v1/cli/overview/', '命令行与服务器', 'Command line and servers'],
 ] as const;
@@ -32,6 +40,7 @@ export function rankResults(query: string, hits: SearchResult[], base: string, e
   function weight({url}: SearchResult) {
     if (release && url.includes('/blog/v' + release + '-release/')) return -2;
     if (url.includes('/minebackup-v1/')) return legacy ? -1 : 1;
+    if (url.includes('/preview/') && !/预览|方案|recipes?|preview/i.test(text)) return 1;
     if (url.includes('/blog/')) return 2;
     return 0;
   }

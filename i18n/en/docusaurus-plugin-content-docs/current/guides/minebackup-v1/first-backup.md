@@ -2,6 +2,7 @@
 sidebar_position: 5
 title: Your First Backup
 description: Validate the configuration, compression engine, history, and backup chain in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Your First Backup
@@ -10,7 +11,7 @@ The first backup should validate a complete path: the source is readable, the ba
 
 ## Recommended procedure
 
-1. Select the target world in the main window.
+1. Save and exit the game. In the main window select a test world such as `Practice`. Confirm its configuration and full path.
 2. Leave the backup mode set to `Full`.
 3. Add an optional comment such as `baseline_20260806`.
 4. Start the backup and wait for the task to finish.
@@ -50,11 +51,11 @@ With `skipIfUnchanged` enabled, a second backup of an unchanged world may create
 4. Test an ordinary backup after closing the game.
 5. Once that works, test hot backup, Smart mode, or cloud tasks separately.
 
-For an existing legacy profile, complete the [upgrade](./data-and-migration.md#upgrade) before continuing its backup history.
+If the problem persists, [export diagnostics](./logging-and-diagnostics.md) and review the redactions. [Upgrade a legacy profile](./data-and-migration.md#upgrade) before continuing.
 
 ## Two actions after the backup
 
 - Add a readable comment in history and mark important milestones as important.
-- Restore once in a test directory to verify that “backup succeeded” means more than a file was written: the recovery chain must also be usable.
+- Rehearse a restore of the same `Practice` world. Success checks only this archive and world. Repeat the test separately for other worlds or instances with the same name.
 
 After this validation, read [Backup modes, chain integrity, and safe deletion](/en/docs/guides/minebackup-v1/backup-modes) and [Your first restore](/en/docs/guides/minebackup-v1/first-restore).

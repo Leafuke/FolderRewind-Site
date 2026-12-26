@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Your first restore"
 description: "Select a historical version, check its destination, restore mode and protection options, and verify added, modified and deleted test files."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Your first restore
@@ -15,12 +15,15 @@ Practise on your test folder. Check the destination and back up any current work
 Both modes replace matching files by default. **Clean restore also removes extra files in scope.**
 :::
 
-Suppose you added **draft.txt** after the backup, in scope with no keep rules.
+Start with the [two files from your first backup](/docs/getting-started/first-backup). After saving “Initial version”, edit the report, delete the appendix and add a draft. With the entire folder in scope and no keep rules, expect the following results.
 
-- **Clean restore** removes draft.txt.
-- **Overwrite restore** keeps draft.txt.
+| Test file | Clean restore | Overwrite restore |
+| --- | --- | --- |
+| Edited `Report.txt` | “January” again | “January” again |
+| Deleted `Appendix.txt` | Returns | Returns |
+| New `Draft.txt` | Removed | Kept |
 
-[Partial backups and keep rules](#3-choose-a-restore-mode)
+To compare both modes, repeat the three changes before each run and select the same initial version. **Only need one file?** [Export a copy first](/docs/guides/history-timeline#one-file) and take the file you need. [Partial backups and keep rules](#3-choose-a-restore-mode) work differently.
 
 <span id="step-1-enter-the-history-page" />
 <span id="step-2-understand-the-history-timeline" />
@@ -38,11 +41,9 @@ Open history, select the project and source and find Initial version. Check its 
 
 Confirm the path and let programs using the folder finish writing. Encrypted archives require the original password. Minecraft hot restore also coordinates the game state.
 
-This 1.9.6 screenshot uses older wording. In 1.10 the options are **Clean restore** and **Overwrite restore**.
+![The 1.11.5 confirmation shows the destination, restore scope and what each mode changes.](/img/docs/v1-11-5/restore-1115-en-light-1604.webp)
 
-![Check the restore mode and backup-before-restore option in the confirmation.](/img/docs/v1-9-6/restore-detail-en-light-710.webp)
-
-To keep current work, check Backup before restore or create a manual backup first. See [safety snapshots](/docs/guides/safety-snapshots) for protection during branch switches and merges.
+Read the line about backing up before restore. If it is off and you need the current files, cancel and make a backup first. If enabled, a failed pre-restore backup stops the restore. See [safety snapshots](/docs/guides/safety-snapshots) for branch operations.
 
 ## 3. Choose a restore mode
 
@@ -52,7 +53,7 @@ To keep current work, check Backup before restore or create a manual backup firs
 | Overwrite restore | Write the backed-up files and keep other current content |
 | Partial or restricted legacy backup | Use Overwrite restore, keeping data outside backup coverage |
 
-A restore whitelist preserves current paths during cleanup, while backup files win at matching paths. For current content to take priority, use [one-time preservation](/docs/guides/filters#restore-preserve-paths).
+A restore whitelist preserves current paths during cleanup, while backup files win at matching paths. For an ordinary folder, external tools using KnotLink or the SDK can request [one-time preservation](/docs/guides/filters#restore-preserve-paths).
 
 <span id="step-4-run-the-restore" />
 <span id="step-5-verify-the-restore-result" />
@@ -63,13 +64,13 @@ A restore whitelist preserves current paths during cleanup, while backup files w
 
 Confirm and wait for the task to complete. Open the files and inspect the added, modified and deleted examples. You can load a recovered game world in a copied test instance.
 
-Use the [notification center](/docs/guides/notifications) to review warnings and logs. When recovery is requested, follow the diagnostics before continuing work on the project.
+Use the [notification center](/docs/guides/notifications) to review warnings and logs. If recovery is required, [check what was written](/docs/guides/troubleshooting#restore) before retrying.
 
 <span id="next-step" />
 <span id="quick-restore-and-branch-operations" />
 
 ## Quick Restore and branches
 
-Quick Restore uses the unique tip of the active branch. A source with no active branch can select the most recent recoverable legacy backup. To return to an earlier time, select a specific version in history.
+Quick Restore targets the end of your active branch. If the branch has diverged, review both versions first. A source with no active branch can select the most recent recoverable legacy backup. To return to an earlier time, select a specific version in history.
 
 To try alternative approaches, [create, switch or merge branches](/docs/guides/history-branches). Player preservation, restore whitelists and one-time preservation belong to the ordinary Restore workflow.

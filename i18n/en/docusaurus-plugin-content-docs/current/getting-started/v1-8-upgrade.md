@@ -1,7 +1,7 @@
 ---
 title: "Upgrade and data migration"
 description: "For an early-version upgrade, use the consolidated migration guide to prepare original settings and archives and complete legacy backup adoption."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 unlisted: true
 ---
 
@@ -13,6 +13,8 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 <Redirect to={useBaseUrl('/docs/guides/data-migration') + '#legacy-upgrade'} />
 
 Continue with the consolidated [data migration guide](/docs/guides/data-migration#legacy-upgrade).
+
+[If the app will not start](/docs/guides/troubleshooting#startup)
 
 <span id="before-upgrading" />
 <span id="supported-upgrade-path" />

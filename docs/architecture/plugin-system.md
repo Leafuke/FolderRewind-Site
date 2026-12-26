@@ -2,7 +2,7 @@
 sidebar_position: 6
 title: "Plugin System v3 架构"
 description: "追踪插件从静态校验、激活和能力提交到调用、排空与恢复的生命周期，理解地图、合并、制品服务及 Host 的职责。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Plugin System v3 架构
@@ -39,4 +39,15 @@ Artifact 转换提交新图节点；物化器写隔离工作区。SpatialPreview
 
 插件在当前用户进程权限内运行，AssemblyLoadContext 提供依赖隔离。官方来源由 Catalog 绑定精确制品和声明，正式服务由 manifest 请求与 Host 门控。
 
-全部 19 种能力见[API 参考](/docs/plugins/developing/plugin-api)，包格式与发布见[打包说明](/docs/plugins/developing/packaging)。
+全部 23 种能力见[API 参考](/docs/plugins/developing/plugin-api)，包格式与发布见[打包说明](/docs/plugins/developing/packaging)。
+
+## 从插件中心核对生命周期
+
+| 用户看到的阶段 | 负责模块与检查点 |
+| --- | --- |
+| 安装后尚未启用 | `PluginStorePageViewModel` 调用安装服务，Runtime 静态验证清单、设置和入口。此时没有可调用的能力。 |
+| 打开启用开关 | `PluginV3PackageService.SetEnabledAsync` 发起激活。Runtime 验证声明、注册和状态变更。只有 `Active` 才接受调用。 |
+| 加载失败 | 回到详情的「技术信息」核对 API、架构、包身份和日志。启用选择不能证明已激活。 |
+| 停用或提示重启 | Runtime 排空调用，Host 更新界面。按提示重启后复查状态，勿手动替换正在使用的 DLL。 |
+
+可用 [TextRewind 的工具入口](/docs/plugins/textrewind)验证启用和停用，完整流程见[插件中心](/docs/plugins/using-plugins)。

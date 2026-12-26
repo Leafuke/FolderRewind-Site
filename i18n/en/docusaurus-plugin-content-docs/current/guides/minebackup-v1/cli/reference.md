@@ -2,6 +2,7 @@
 sidebar_position: 10
 title: Commands, JSON, and Exit Codes
 description: A lookup table for MineBackup CLI options, commands, JSON envelopes, and exit codes
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Commands, JSON, and Exit Codes
@@ -79,7 +80,21 @@ restore --config <ConfigId> --world <relative-path> \
   (--dry-run | --confirm)
 ```
 
-`restore` requires exactly one of `--dry-run` or `--confirm`. Initial setup uses only `--dry-run`; confirm the cold-restore gate before any real restore.
+Choose exactly one restore action. On the first run, use only `--dry-run`. Shut the server down normally and check `coldRestoreReady=true` for the world. Select a `backupFile` from `history list` and pass the same name to `verify` and `restore` with `--backup`. Each use of `--latest` makes a new selection.
+
+Both commands return plan fields like the excerpt below. The Full filename is shortened to `A.7z` here. For a Smart version, `archiveChain` also lists required baseline and incremental archives. Check the target, archive, dependencies and mode before following the [restore guide](./backup-restore.md).
+
+```json
+{
+  "data": {
+    "selectedBackup": "/example/backups/world/A.7z",
+    "targetWorld": "/example/saves/world",
+    "archiveChain": ["/example/backups/world/A.7z"],
+    "mode": "clean",
+    "checkedArchiveCount": 1
+  }
+}
+```
 
 ## JSON envelope
 
@@ -100,7 +115,7 @@ For diagnosis, preserve the JSON, stderr, exit code, and Profile logs. Do not ke
 
 ## Exit codes
 
-The table below follows the current CLI implementation and the main repository’s `docs/headless-cli.md`:
+MineBackup 1.17.0 returns these results. Check both `code` and `diagnostics` when investigating a failure.
 
 | Exit code | `code` | Meaning |
 | ---: | --- | --- |
@@ -121,7 +136,7 @@ The exit code is the machine-readable automation contract, but diagnosis still r
 
 The user tutorial explains why and what to do next. These main-repository documents define the detailed protocol and implementation boundaries:
 
-- [`docs/headless-cli.md`](https://github.com/Leafuke/MineBackup/blob/develop/docs/headless-cli.md): CLI commands, Manifest, Jobs, Restore, scheduling, JSON, and exit codes;
-- [`docs/profile-runtime-ipc.md`](https://github.com/Leafuke/MineBackup/blob/develop/docs/profile-runtime-ipc.md): Profile Runtime IPC v2, cancellation, message limits, and local permission boundaries.
+- [`docs/headless-cli.md`](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/headless-cli.md): CLI commands, Manifest, Jobs, Restore, scheduling, JSON, and exit codes;
+- [`docs/profile-runtime-ipc.md`](https://github.com/Leafuke/MineBackup/blob/v1.17.0/docs/profile-runtime-ipc.md): Profile Runtime IPC v2, cancellation, message limits, and local permission boundaries.
 
 When this site’s tutorial differs from raw CLI output, follow the current CLI output, exit code, and main-repository implementation.

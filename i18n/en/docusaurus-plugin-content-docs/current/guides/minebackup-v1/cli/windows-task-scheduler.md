@@ -2,6 +2,7 @@
 sidebar_position: 9
 title: Windows Task Scheduler
 description: Deploy the MineBackup Serve and Job tasks with the official XML templates
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Windows Task Scheduler
@@ -37,13 +38,13 @@ The Serve Task and Job Task must run under the same server account. That account
 
 ## 1. Prepare the CLI, Profile, and Manifest
 
-Download `MineBackup-CLI-<version>-windows-x64.zip` from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) and extract it to a stable directory, for example:
+Download `MineBackup-CLI-1.17.0-windows-x64.zip` from [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0), verify the checksum, extract it and locate the executable. Check any [legacy Windows service](../service-mode.md) before enabling new tasks so the two schedules cannot overlap.
 
 ```text
 C:\Program Files\MineBackup CLI\minebackup-cli.exe
 ```
 
-After preparing the Profile and Manifest, run the checks as the same server account:
+Substitute your own paths and use the account that will run the scheduled tasks. Run one command at a time. Review the diff and preview before applying.
 
 ```powershell
 $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
@@ -57,13 +58,21 @@ $MANIFEST = 'D:\MineBackup\server.json'
 & $CLI --data-dir $profileRoot --json --no-network doctor
 ```
 
-Use `config list` and `world list` to find the real IDs/paths, then complete one Backup, History, Verify, and Restore dry-run.
+Follow the [PowerShell exercise](./quick-start.md#powershell) to back up a closed test world, verify the file by name and preview a restore.
 
 ## 2. Run the Job manually first
 
 ```powershell
 & $CLI --data-dir $profileRoot --json job list
-& $CLI --data-dir $profileRoot --json job run --job <JobId>
+$jobId = Read-Host 'jobId'
+& $CLI --data-dir $profileRoot --json job show --job $jobId
+```
+
+Enter the `jobId` from `data.jobs` for the intended job. Review each step before running it.
+
+```powershell
+& $CLI --data-dir $profileRoot --json job run --job $jobId
+$LASTEXITCODE
 ```
 
 Check the process exit code, JSON envelope, History, and Verify. If the manual run fails, fix what the CLI reports before letting a scheduled task repeat it.
@@ -111,7 +120,7 @@ Import `MineBackup-Job.xml` only after Serve works:
 
 1. Import the XML under the same server account.
 2. Check **Actions** and confirm `--data-dir "..." --json job run --job <JobId>`.
-3. Review the Calendar trigger, start time, and enabled state; adjust the schedule for your maintenance window.
+3. Before saving the imported task, open **Triggers** and clear **Enabled** on the calendar trigger. The template can have a daily trigger enabled by default. Leave the task itself available to run manually and adjust the time for your maintenance window.
 4. Do not rely on the schedule yet. Choose **Run** in Task Scheduler to trigger it manually.
 5. Check **Last Run Result**, Task History, the CLI JSON envelope, History, and Verify.
 6. Enable the schedule only after the manual run succeeds.

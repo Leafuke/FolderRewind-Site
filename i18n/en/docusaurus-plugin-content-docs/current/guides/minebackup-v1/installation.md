@@ -2,11 +2,12 @@
 sidebar_position: 3
 title: Installation and Setup
 description: MineBackup desktop GUI and headless CLI installation, platform dependencies, and first checks
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Installation and Setup
 
-The goal of this page is not merely to open the program. It is to make the first backup run with the correct paths, tools, and permissions. Establish an ordinary backup-and-restore loop before enabling hot backup, cloud archive, or automation.
+For MineBackup 1.17.0, test a local backup and restore on a practice world before enabling hot backup, cloud storage or automation. If you have an older profile, [check the upgrade sequence](./data-and-migration.md#upgrade) first.
 
 ## Choose your installation path
 
@@ -14,25 +15,19 @@ The goal of this page is not merely to open the program. It is to make the first
 
 ### A. Desktop GUI
 
-Desktop users can download the GUI asset for their platform from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases), then follow the compression-tool, profile, and first-run checks on this page.
+Choose the desktop package in the [platform table](./platform-support.md). You can back up and restore from the app without installing the CLI.
 
 ### B. Headless CLI / Server
 
-Choose the CLI assets for a server, VPS, NAS, or an environment without DISPLAY/Wayland:
-
-```text
-MineBackup-CLI-<version>-windows-x64.zip
-MineBackup-CLI-<version>-linux-x64.tar.gz
-minebackup-cli_<version>_amd64.deb
-```
-
-Replace `<version>` with the release number shown on the downloads page.
-
-The CLI does not require the GUI. Start with [CLI and server overview](/en/docs/guides/minebackup-v1/cli/overview), then complete the [five-minute quick start](/en/docs/guides/minebackup-v1/cli/quick-start).
+For a VPS, NAS or server without a graphical desktop, select the CLI from the same [platform table](./platform-support.md). Install or extract it, run `minebackup-cli --version` and confirm 1.17.0. Then follow the [first server backup](./cli/quick-start.md) through verification and restore preview.
 
 ## Choose a desktop package
 
-Choose the package and `SHA256SUMS` from the same [MineBackup release](https://github.com/Leafuke/MineBackup/releases). On Windows x64 use `MineBackup-windows-x64.exe`. On Ubuntu/Debian x86_64 choose `minebackup_<version>_amd64.deb` or `MineBackup-<version>-x86_64.AppImage`. On Apple Silicon choose `MineBackup-<version>-macos-arm64.dmg`. Verify the SHA-256 digest before installation. [Minimum OS requirements](./platform-support.md)
+Get the matching file and `SHA256SUMS` from the [1.17.0 release](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0). Compare the hash with the entry for that filename. On Windows, run the following in the download folder. Do not open a file whose hash differs.
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MineBackup-windows-x64.exe
+```
 
 ## Compression tool
 
@@ -80,4 +75,4 @@ Before creating a configuration, confirm:
 4. Complete one manual Full backup.
 5. Restore once in a test directory or test world.
 
-For unattended Windows backups, use the [Task Scheduler guide](./cli/windows-task-scheduler.md).
+Continue with [your first configuration](./first-config.md), [first backup](./first-backup.md) and [first restore](./first-restore.md). For unattended backups, see [Windows Task Scheduler](./cli/windows-task-scheduler.md).

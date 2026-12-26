@@ -64,7 +64,7 @@ function BlogListPageContent(props: Props): ReactNode {
           return <Link className={styles.entry} to={post.permalink} key={post.permalink}>
             <div className={styles.meta}>
               <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
-              {post.permalink.endsWith('/' + tag + '-release/') && (
+              {post.permalink.replace(/\/$/, '').endsWith('/' + tag + '-release') && (
                 <strong className={styles.current}><Translate id="changelog.current">当前版本</Translate></strong>
               )}
             </div>

@@ -2,6 +2,7 @@
 sidebar_position: 18
 title: Troubleshooting
 description: Diagnose MineBackup by profile, backup chain, restore, automation, integration, and cloud layer
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Troubleshooting
@@ -48,12 +49,12 @@ Locate the archive in history and check for the Full baseline, required incremen
 
 Confirm the selected archive, world, and restore method:
 
-- **Clean** clears the target before restoring and is appropriate when the target must match the archive.
-- **Overwrite** replaces files supplied by the archive; extra target files can remain.
+- **Clean** prepares the selected version in an empty folder and applies preservation rules. Current-only files outside those rules are removed.
+- **Overwrite** starts with a copy of the current world and applies the archive chain. Matching files may still be replaced. Extra files can remain.
 - **Reverse** undoes the changes represented by a selected archive and depends on its chain links and files.
 - **Custom** applies selected files and cannot guarantee whole-world consistency by itself.
 
-Enable `backupBefore` as a fallback point, but do not treat it as a substitute for a test world. When the world is running, exit and wait for file release first. Before restoring an external or partial archive, record the target directory and the restore-before-backup point.
+Both Clean and Overwrite prepare and verify files alongside the world folder before replacing the idle world. Exit normally, enable `backupBefore` and record the destination and the backup taken before the restore. For external or partial archives, check [preservation rules](./filters.md) and [restore modes](./first-restore.md) on a test world first.
 
 <span id="6-an-automation-task-or-special-config-does-not-run" />
 

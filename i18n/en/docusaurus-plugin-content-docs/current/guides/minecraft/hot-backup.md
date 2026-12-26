@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Minecraft hot backup"
 description: "Prepare KnotLink and game components to coordinate saving and capture of a running Java world, choose consistency requirements and review backup results."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft hot backup
@@ -55,14 +55,14 @@ The game component saves the world and reports status. The app then enumerates a
 
 ## Request and review a backup
 
-In game chat, run `/mb backup Before rebuilding the village`. Wait for the success message and use `/mb list backups` to find the entry by comment.
+For a version history project, run `/mb backup Before rebuilding the village`. Wait for success and find the comment with `/mb list backups`. For a folder copy, use **Open copy** as described above.
 
-An external management panel using FolderRewind's parameterized KnotLink interface (v2) can query `GET_CAPABILITIES` for the `BACKUP` parameters and then send this request.
+Open the task in the [notification center](../notifications.md) to check the save result and method used. External panels can [query versions over v2](./knotlink-mod.md). Current-world backups require Minecraft interop v3.
 
-```text
-cmd=BACKUP;current_save=true;backup_mode=smart;from=panel;request_id=hot-001
-```
-
-Use `request_id` to look up the result from the panel. You can also expand the backup details in FolderRewind's [notification center](/en/docs/guides/notifications) to see the capture method and any warnings.
+| Result | Next step |
+| --- | --- |
+| Completed with a warning | Check the time, world and warning, then [check the binding](./troubleshooting.md#game-link). |
+| Fallback capture | Saving or reading was only partly coordinated. Keep the archive and [repeat offline and verify](./troubleshooting.md#capture-check). |
+| Blocked or failed | Confirm the previous task ended. [Resolve the cause](./troubleshooting.md#capture-check) before retrying. |
 
 For a new modpack, try an online backup, cancellation and historical restore, then inspect builds, entities and players in a world copy.

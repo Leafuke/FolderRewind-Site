@@ -2,6 +2,7 @@
 sidebar_position: 7
 title: The Long-Running Serve Runtime
 description: Configure the optional MineBackup Profile runtime, IPC forwarding, and cancellation behavior
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # The Long-Running Serve Runtime
@@ -22,9 +23,15 @@ Typical cases include:
 
 If you only need one `job run` per day, use the one-shot CLI with the operating-system scheduler first. “Server mode” does not mean that `serve` must run.
 
-## What is transparent forwarding?
+## Which process runs my command? {/* #what-is-transparent-forwarding */}
 
-After `serve` starts, a normal CLI client submits requests to the runtime over local IPC:
+Run `config list` under the same account and with the same profile. The result depends on what is already running.
+
+| Current owner | What you see |
+| --- | --- |
+| None | The CLI reads the configuration, prints the list and exits. |
+| `serve` under your account | `serve status` reports the running service. It executes the command and sends the list to this terminal. |
+| Desktop app or another one-time command | `profile_busy` with exit code 3. Let the task finish or close the desktop app normally. |
 
 ```text
 CLI client
@@ -42,13 +49,23 @@ The stdout JSON envelope and exit code remain the same as direct CLI execution. 
 
 ## Start, inspect, and stop
 
+Run the foreground process in the first terminal with `PROFILE` from the [quick start](./quick-start.md).
+
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json serve
-minebackup-cli --data-dir "$PROFILE" --json serve status
-minebackup-cli --data-dir "$PROFILE" --json serve stop
 ```
 
-In production, let systemd or a Task Scheduler/service account own the runtime. Do not start a GUI, a normal CLI, and a second `serve` against one Profile.
+Open a second terminal under the same account, set `PROFILE` to the same value and inspect the status.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json serve status
+```
+
+Run this command only when ready to cancel active work and stop the service.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json serve stop
+```
 
 `serve status` reports runtime uptime, IPC operations, cancellation state, KnotLink activity, and network/listener state. `serve stop` stops accepting new requests, cancels active IPC/KnotLink work, waits for cleanup, exits, and releases the Profile lock.
 

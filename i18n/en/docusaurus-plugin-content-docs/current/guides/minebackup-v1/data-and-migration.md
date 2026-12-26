@@ -2,11 +2,12 @@
 sidebar_position: 15
 title: "Profiles, upgrades, and moving computers"
 description: "Locate MineBackup profiles and archive metadata, convert old local and cloud data, and reconnect and verify backups on a new machine."
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Profiles, upgrades, and moving computers
 
-Archives live in the backup directory chosen for each configuration. The profile holds configurations, jobs, history, and logs. Before moving anything, locate both directories and the actual world.
+This guide covers upgrading the MineBackup 1.15 profile format to 1.17.0 via 1.16.4 and moving to another machine. Record the profile location for settings, jobs, history and logs, the backup directory for each configuration and the actual world directory.
 
 <span id="selecting-a-profile" />
 
@@ -46,7 +47,7 @@ In an explicit profile, `config/config.ini` holds configurations, `config/jobs.j
 
 1. If you still have a 1.15-format profile, keep copies of the original profile, archives, and cloud repositories.
 2. Open the original profile in [MineBackup 1.16.4](https://github.com/Leafuke/MineBackup/releases/tag/v1.16.4). Convert the configurations, history, world metadata, and any cloud repositories you still use. Resolve outstanding items in that release’s migration report and keep the report and recovery snapshots.
-3. Open the converted profile in the new app. Each configuration needs a stable `ConfigId`, and history and metadata must use FolderRewind v3 format. If the app reports legacy data, check the conversion report before continuing.
+3. Open the converted profile in [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0). Each configuration needs a stable `ConfigId`, and history and metadata must use FolderRewind v3 format. If an old format is still reported, check the conversion report. Leave version fields intact.
 
 <span id="migrate-an-existing-gui-configuration-to-the-headless-cli" />
 

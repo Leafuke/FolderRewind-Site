@@ -2,6 +2,7 @@
 sidebar_position: 16
 title: 日志与诊断
 description: MineBackup 的结构化日志、会话记录与隐私安全诊断导出，定位问题时优先查看的数据来源
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 日志与诊断
@@ -45,7 +46,7 @@ Headless CLI 支持全局 `--log-level off|info|debug`；启用 `--json` 时，s
 | macOS | `~/Library/Logs/MineBackup` |
 | 显式或便携配置档 | `<profile>/logs` |
 
-如果配置档目录不可写，Log 面板和特殊模式控制台仍应可用，状态区会报告文件后端错误。不要只凭“文件夹里没有日志”判断 MineBackup 没有运行；先查看 Log 面板中的后端状态和启动错误。
+若找不到日志文件，先在 Log 面板检查当前配置档和写入错误，确认运行账户可以写入日志目录。
 
 ## 诊断导出与脱敏
 
@@ -58,6 +59,19 @@ minebackup-diagnostics-YYYYMMDD-HHMMSS.txt
 导出包只包含版本、平台、配置档模式、会话/后端状态和当前保留的日志记录，不会读取或打包完整配置、历史、rclone 凭据文件或其他用户文件。已知的配置档根目录、用户目录、世界/备份/快照目录、压缩工具和 rclone 路径、任务工作目录、rclone 远端路径，以及 URL 用户信息和查询参数会被替换。
 
 外部进程 stdout/stderr 中的任意秘密无法可靠识别，因此分享前必须用文本编辑器打开诊断导出人工检查。诊断导出经过脱敏；本地轮转日志仍可能保留真实路径，只应发给可信的排障人员。
+
+### 可公开的诊断样本 {/* #sample */}
+
+例如，服务器无法预演还原时，可只提供以下摘录。原始 JSON、完整路径和日志留在本机。换成你自己的版本和状态，所有位置对同一世界使用同一个代号。
+
+```text
+MineBackup 1.17.0 CLI · Ubuntu 24.04
+测试世界 A · 运行 doctor 后准备预演还原
+exists=true, occupied=true, coldRestoreReady=false
+已停止预演，正在核对是否仍有进程占用世界。
+```
+
+交给配置助手的内容也遵守同一范围。[脱敏配置与报错](./cli/ai-assisted-config.md)
 
 ## 旧日志文件不再是当前机制
 

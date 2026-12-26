@@ -2,6 +2,7 @@
 sidebar_position: 7
 title: Serve 常驻运行时
 description: MineBackup 命令行可选配置档常驻运行时的启动、IPC 转发、KnotLink 和取消行为说明
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Serve 常驻运行时
@@ -22,9 +23,15 @@ description: MineBackup 命令行可选配置档常驻运行时的启动、IPC �
 
 如果你只需要每天运行一次 `job run`，可以先使用一次性 CLI 和系统调度器，不必因为“服务器模式”四个字就启动 `serve`。
 
-## transparent forwarding 是什么？
+## 命令会由谁执行？ {/* #transparent-forwarding-是什么 */}
 
-启动 `serve` 后，普通 CLI 客户端会通过本机 IPC 把请求提交给常驻 runtime：
+以同一账户、同一配置档运行 `config list`，结果取决于当前正在运行的程序。
+
+| 当前情况 | 观察结果 |
+| --- | --- |
+| 没有程序占用 | CLI 读取配置，输出列表后退出 |
+| 同一账户已启动 `serve` | `serve status` 可查询状态，命令交给常驻进程执行，当前终端收到列表 |
+| 桌面端或另一个一次性命令占用 | 返回 `profile_busy`，退出码 3。等待任务结束或正常退出桌面端后再试 |
 
 ```text
 CLI client
@@ -42,13 +49,23 @@ CLI client
 
 ## 启动、查看和停止
 
+用[快速开始](./quick-start.md)的 `PROFILE` 在第一个终端运行前台进程。
+
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json serve
-minebackup-cli --data-dir "$PROFILE" --json serve status
-minebackup-cli --data-dir "$PROFILE" --json serve stop
 ```
 
-生产环境应由 systemd 或 Task Scheduler/服务账户持有它；不要在同一 Profile 上同时启动 GUI、普通 CLI 和第二个 `serve`。
+另开终端，以同一账户设置相同的 `PROFILE` 后查看状态。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json serve status
+```
+
+仅当准备取消活动任务并关闭进程时才运行下一条命令。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json serve stop
+```
 
 `serve status` 会报告 runtime 运行时间、IPC operation、取消状态、KnotLink 活动和网络/listener 状态。`serve stop` 会停止接收新请求，取消活动 IPC/KnotLink 操作，等待收尾后退出并释放 Profile 锁。
 

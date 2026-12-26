@@ -45,7 +45,7 @@ foreach (var name in new[] { "MinimalPlugin", "GameRewind" })
         {
             var echo = await lease.Capability.ExecuteAsync("EXAMPLE_ECHO",
                 new Dictionary<string, string> { ["text"] = "a;b=测试" }, lease.Context);
-            if (echo.Values["data"].GetString() != "a;b=测试") throw new Exception("Echo lost structured values");
+            if (echo.Values["message"].GetString() != "a;b=测试") throw new Exception("Echo lost structured values");
         }
         using (var lease = manager.TryAcquire<IPluginCommandCapability>(manifest.PluginId)
             ?? throw new Exception("Command missing"))
@@ -54,6 +54,23 @@ foreach (var name in new[] { "MinimalPlugin", "GameRewind" })
                 new Dictionary<string, JsonElement> { ["configId"] = JsonSerializer.SerializeToElement("fixture") }), lease.Context);
             if (response.Outcome != OperationOutcome.Success || host.BackupCalls != 1)
                 throw new Exception("Command must request Host backup exactly once");
+
+            var hotkey = lease.Capability.Commands.Single(c => c.DefaultHotkey is not null);
+            var request = new PluginCommandRequest(hotkey.Id, new Dictionary<string, JsonElement>());
+            foreach (var count in new[] { 0, 2, 1 })
+            {
+                host.ProjectCount = count;
+                var resultForKey = await lease.Capability.ExecuteAsync(request, lease.Context);
+                if (count == 1)
+                {
+                    if (resultForKey.Outcome != OperationOutcome.Success || host.BackupCalls != 2
+                        || host.LastProject != "game-0") throw new Exception("Wrong hotkey backup target");
+                }
+                else if (resultForKey.Outcome != OperationOutcome.Blocked || host.BackupCalls != 1
+                    || resultForKey.Diagnostics.Single().Code != (count == 0 ? "example.no_project" : "example.multiple_projects"))
+                    throw new Exception("Ambiguous or missing target must block without backing up");
+            }
+            passed.Add("GameRewind: empty hotkey arguments with zero, multiple and one project");
         }
         passed.Add("GameRewind: discovery/ECHO/Host request");
     }
@@ -102,12 +119,25 @@ sealed class Store : IPluginActivationStore
     public ValueTask CommitAsync(PluginActivationCommit commit, CancellationToken cancellationToken) => ValueTask.CompletedTask;
 }
 
-sealed class Host : IPluginHostServices, IBackupRequestService, IPluginLogger
+sealed class Host : IPluginHostServices, IBackupRequestService, IPluginLogger, IReadOnlyConfigQueryService
 {
     public int BackupCalls { get; private set; }
     public IBackupRequestService Backups => this;
     public IPluginLogger Logger => this;
-    public IReadOnlyConfigQueryService Configs => null!;
+    public IReadOnlyConfigQueryService Configs => this;
+    public int ProjectCount { get; set; }
+    public string? LastProject { get; private set; }
+    public ValueTask<ConfigSnapshot?> FindAsync(string configId, CancellationToken token)
+        => ValueTask.FromResult<ConfigSnapshot?>(null);
+    public ValueTask<IReadOnlyList<ConfigSnapshot>> QueryAsync(ConfigKindRef? kind, CancellationToken token)
+    {
+        token.ThrowIfCancellationRequested();
+        if (kind != new ConfigKindRef(new OwnerId("com.example.gamerewind"), "game-saves"))
+            throw new Exception("Query must target GameRewind projects only");
+        return ValueTask.FromResult<IReadOnlyList<ConfigSnapshot>>(Enumerable.Range(0, ProjectCount)
+            .Select(i => new ConfigSnapshot($"game-{i}", new("1"), kind.Value, "Test", [],
+                new Dictionary<StateOwnerId, ProviderStateSnapshot>())).ToArray());
+    }
     public IRestoreRequestService Restores => null!;
     public IHistoryQueryService History => null!;
     public IPluginNotificationService Notifications => null!;
@@ -115,6 +145,6 @@ sealed class Host : IPluginHostServices, IBackupRequestService, IPluginLogger
     public IPluginDataStore DataStore => null!;
     public IPluginTemporaryStorage TemporaryStorage => null!;
     public ValueTask<OperationOutcome> RequestAsync(string id, Guid? folder, CancellationToken token)
-    { token.ThrowIfCancellationRequested(); BackupCalls++; return ValueTask.FromResult(OperationOutcome.Success); }
+    { token.ThrowIfCancellationRequested(); BackupCalls++; LastProject = id; return ValueTask.FromResult(OperationOutcome.Success); }
     public void Log(DiagnosticSeverity severity, string message, Exception? error = null) { }
 }

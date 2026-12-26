@@ -1,16 +1,22 @@
 ---
 sidebar_position: 1
-title: "Plugins and MineRewind"
-description: "Explore domain capabilities provided by plugins, protect Minecraft worlds with bundled MineRewind and install extensions from the catalog or local packages."
-reviewed_baseline: "1.10-api3.17"
+title: "Choose a plugin — MineRewind or TextRewind"
+description: "Choose bundled MineRewind for Minecraft saves or install TextRewind separately to compare files and folders. Check API compatibility and find each tool."
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
-# Plugins and MineRewind
+# Choose a plugin — MineRewind or TextRewind
 
 <span id="what-plugins-can-do" />
 <span id="plugin-system-overview" />
 
-Plugins help FolderRewind understand more kinds of data and game saves. The app manages projects, tasks, history, cloud copies and file operations; plugins supply discovery, scope, coordination, previews and domain merging.
+FolderRewind 1.11.5 supports Plugin API 3.28. Choose a plugin that requires API major 3 and a minor version no higher than 28.
+
+| Task | Plugin and requirement | After enabling |
+| --- | --- | --- |
+| Discover saves and explore world maps | Bundled MineRewind 1.11.5, API 3.25 | [Create a Minecraft project](/docs/guides/minecraft/quick-start) |
+| Compare configurations, convert text or compare folders | Install TextRewind 0.3.0 separately, API 3.28 | [Tools → Compare text or Compare folders](/docs/plugins/textrewind). No project required |
+| Compare and merge text in history | The same TextRewind plugin | Open [History](/docs/guides/history-timeline) for an ordinary folder project |
 
 [Install and manage plugins](/docs/plugins/using-plugins) · [Build your first plugin](/docs/plugins/developing/quick-start)
 
@@ -35,9 +41,9 @@ FolderRewind includes MineRewind for discovering Minecraft saves and creating pr
 
 ## Install and maintain plugins
 
-Open the official catalog in plugin management or install a `.frplugin` from a trusted author. Review its source, version, requested services and description, then enable it and check its runtime state.
+In **Settings → Plugin center**, check **Installed**. Open **Browse** for official versions or install a trusted local `.frplugin`. Check the source, version and requested services before enabling.
 
-Plugins offer different capability combinations. Use the plugin's documentation and runtime state to check feature dependencies. See [plugin management](/docs/plugins/using-plugins) for updating, rolling back and uninstalling, and [Downloads](/download) for bundled and independent release versions.
+If you use [experimental semantic backups](/docs/guides/semantic-backup), check how you will read existing versions before disabling a plugin. See [updates and removal](/docs/plugins/using-plugins) and [Downloads](/download).
 
 <span id="become-a-plugin-developer" />
 <span id="related-links" />

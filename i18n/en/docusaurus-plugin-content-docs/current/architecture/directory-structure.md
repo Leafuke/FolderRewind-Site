@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "Repository directories and build boundaries"
 description: "Find the UI, history core, plugin contracts and validation tools, and understand their build boundaries."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Repository directories and build boundaries
@@ -32,4 +32,6 @@ The application retains MVVM: Views, ViewModels, Models and Services group files
 
 Core owns History domain, storage, indexing, capture, restore, merge, retention, migration and replica algorithms plus related headless policies. Startup, windows, notifications, resources and Host composition remain in the application. Core remains Windows-oriented without WinUI; Runtime never references Core and plugins reference only Abstractions.
 
-MineRewind, Catalog, templates and the website remain separate repositories. Host docs retains terminology, effective ADRs and protocol/safety specifications; plans, progress and run reports are not permanent documentation.
+MineRewind, Catalog, templates and the website remain separate repositories. The Host repository keeps terminology, effective ADRs and protocol/safety specifications; plans, progress and run reports are not permanent documentation.
+
+Start in [WinUI views](https://github.com/Leafuke/FolderRewind/tree/v1.11.5/src/FolderRewind/Views), then follow calls into [Host services](https://github.com/Leafuke/FolderRewind/tree/v1.11.5/src/FolderRewind/Services) and [Core history](https://github.com/Leafuke/FolderRewind/tree/v1.11.5/src/FolderRewind.Core/History). Check [namespaces and assemblies](/docs/architecture/namespaces) before editing and [build and test](/docs/architecture/development) the affected project.

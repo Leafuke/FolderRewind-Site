@@ -333,7 +333,7 @@
     "message": "Download"
   },
   "download.description": {
-    "message": "Download FolderRewind for Windows from Microsoft Store or x64/ARM64 Setup EXE. Review installation channels, system requirements and bundled MineRewind."
+    "message": "Get FolderRewind for Windows from Microsoft Store or GitHub. Check system requirements, bundled MineRewind and optional TextRewind."
   },
   "download.heading": {
     "message": "Download FolderRewind"
@@ -342,7 +342,7 @@
     "message": "Upgrading or switching channels?"
   },
   "download.notice.desc": {
-    "message": "Exit the app, keep your settings, history and archives, then verify the source paths after switching."
+    "message": "Save your configuration, history and archives before closing the old app. After upgrading to 1.11, check your backup mode and reselect any Minecraft regions."
   },
   "download.notice.upgradeLink": {
     "message": "Migration guide"
@@ -357,7 +357,7 @@
     "message": "Open Microsoft Store"
   },
   "download.archHint": {
-    "message": "Choose x64 for Intel or AMD, ARM64 for Windows on Arm."
+    "message": "Choose x64 for Intel or AMD PCs and ARM64 for Windows on ARM. Download the matching .sha256 file too."
   },
   "download.sysreq.heading": {
     "message": "System Requirements"
@@ -411,13 +411,13 @@
     "message": "The in-game integration mod coordinates saves, exits, hot backup, hot restore, and automatic rejoin."
   },
   "minecraft.ecosystem.minebackupMod.audience": {
-    "message": "Fabric / Forge / NeoForge modded servers"
+    "message": "Singleplayer, LAN hosts and modded servers"
   },
   "minecraft.ecosystem.minebackupPlugin.title": {
     "message": "MineBackupPlugin"
   },
   "minecraft.ecosystem.minebackupPlugin.description": {
-    "message": "A Spigot/Paper server plugin that safely hands world restore over to a Sidecar process."
+    "message": "Back up Spigot or Paper offline and check the development plugin for v3 integration."
   },
   "minecraft.ecosystem.minebackupPlugin.audience": {
     "message": "Spigot / Paper dedicated servers"
@@ -426,19 +426,19 @@
     "message": "Death Rewind"
   },
   "minecraft.ecosystem.deathRewind.description": {
-    "message": "Creates periodic checkpoints and restores the latest archive from the singleplayer death screen."
+    "message": "Create periodic checkpoints and let the host request the latest backup from the death screen."
   },
   "minecraft.ecosystem.deathRewind.audience": {
-    "message": "Fabric singleplayer worlds / LAN hosts"
+    "message": "Singleplayer and LAN hosts, with a build for your loader"
   },
   "minecraft.ecosystem.jea.title": {
     "message": "Just Enough Accidents"
   },
   "minecraft.ecosystem.jea.description": {
-    "message": "Detects high-risk states and creates a world snapshot that can be used to recover from an accident."
+    "message": "Request a snapshot when a hazard is detected. It may include damage already taken."
   },
   "minecraft.ecosystem.jea.audience": {
-    "message": "Fabric / NeoForge / Forge singleplayer or LAN worlds"
+    "message": "Singleplayer, LAN hosts and selected Fabric servers"
   },
   "minecraft.ecosystem.readMore": {
     "message": "Read component guide →"
@@ -522,7 +522,7 @@
     "message": "IN THE APP"
   },
   "homepage.v2.previewTitle": {
-    "message": "See where your files have been."
+    "message": "Find a file in a saved version."
   },
   "homepage.v2.previewCopy": {
     "message": "Organize projects, browse their history and review a restore in a familiar Windows interface."
@@ -543,7 +543,7 @@
     "message": "Review versions, notes and restore status to find the point you want to return to."
   },
   "homepage.v2.restoreCaption": {
-    "message": "Check the version, destination and backup-before-restore option. In 1.10, Clean restore removes extra files within the managed scope."
+    "message": "Check the destination and backup-before-restore setting. Clean removes extra files in scope. Overwrite keeps them."
   },
   "homepage.v2.homeAlt": {
     "message": "FolderRewind home with documents, design, personal files and game backup projects"
@@ -552,7 +552,7 @@
     "message": "FolderRewind advanced history with versions, notes, branches and restore status"
   },
   "homepage.v2.restoreAlt": {
-    "message": "FolderRewind restore confirmation showing destination, scope and the backup-before-restore warning"
+    "message": "FolderRewind confirmation showing the destination, scope and enabled pre-restore backup"
   },
   "homepage.v2.viewOriginal": {
     "message": "View full-size image"
@@ -759,13 +759,13 @@
     "message": "Store and GitHub updates may arrive at different times. Check your installed version in About."
   },
   "docs.preview": {
-    "message": "Includes steps for the {dev} development build. Some options may differ in your installed version."
+    "message": "Development preview. Check that your build includes Backup recipes."
   },
   "docs.stable": {
     "message": "Stable release {version}"
   },
   "docs.legacy": {
-    "message": "Original MineBackup guide"
+    "message": "MineBackup 1.17.0 guide (first generation)"
   },
   "docs.scrollTable": {
     "message": "Scroll horizontally for the full table"
@@ -805,5 +805,17 @@
   },
   "homepage.v2.windowsDownload": {
     "message": "Windows download options"
+  },
+  "download.plugin.text": {
+    "message": "TextRewind {version} is optional and requires Plugin API {api}. Install and enable it in Plugin Center to compare files and folders or run a three-way text merge in Tools."
+  },
+  "download.plugin.textRelease": {
+    "message": "Download TextRewind"
+  },
+  "download.plugin.textGuide": {
+    "message": "Compare and merge files"
+  },
+  "homepage.v2.restoreImageVersion": {
+    "message": "Screenshot: 1.11.5"
   }
 }

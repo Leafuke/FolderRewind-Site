@@ -1,20 +1,24 @@
 {
-  "date": "2026-10-31",
-  "hostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-  "siteRef": "38b5733f39774f60ab7960477394d8ce458e10a2",
-  "hostProjectVersion": "1.10.0.0",
-  "api": "3.17",
-  "sdk": "3.17.0",
+  "date": "2026-12-26",
+  "hostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+  "siteRef": "53e2f1c9b2e754d6fee68f751ad423411e03c852",
+  "hostProjectVersion": "1.11.5.0",
+  "api": "3.28",
+  "sdk": "3.28.0",
   "assemblyVersion": "3.0.0.0",
-  "plugin": "1.10.0",
-  "pluginSha256": "57795c25ea71a460f686419983d91a2f5f45eb7a48e31eab40261a8198d6df0d",
+  "plugin": "1.11.5",
+  "pluginSha256": "349e563dde71704a7082c342a5108605cc494346e5fa6be7db2f0ee32635805b",
   "nugetListed": [
     "3.0.0",
     "3.6.0",
-    "3.17.0"
+    "3.17.0",
+    "3.18.0",
+    "3.25.0",
+    "3.27.0",
+    "3.28.0"
   ],
-  "latestHostRelease": "v1.10.0",
-  "latestPluginRelease": "1.10.0",
+  "latestHostRelease": "v1.11.5",
+  "latestPluginRelease": "v1.11.5",
   "anchors": {
     "zh/architecture/data-models": [
       "appconfig-层级结构",
@@ -25,7 +29,14 @@
       "managedfolder",
       "增量备份元数据",
       "历史与任务",
-      "序列化"
+      "序列化",
+      "配置与不可变历史数据模型",
+      "用户配置",
+      "历史事实",
+      "来源拥有分支",
+      "共享历史事实",
+      "本机与缓存",
+      "本机状态与缓存"
     ],
     "en/architecture/data-models": [
       "appconfig-hierarchy",
@@ -36,7 +47,12 @@
       "managedfolder",
       "incremental-backup-metadata",
       "history-and-tasks",
-      "serialization"
+      "serialization",
+      "user-configuration",
+      "history-facts",
+      "source-owned-branches",
+      "shared-history-facts",
+      "local-state-and-caches"
     ],
     "zh/architecture/directory-structure": [
       "仓库根目录",
@@ -82,7 +98,13 @@
       "备份与还原扩展",
       "knotlink-子系统",
       "目录与隔离",
-      "相关链接"
+      "相关链接",
+      "静态包与运行会话",
+      "安装与激活",
+      "调度与所有权",
+      "路由与所有权",
+      "信任与取消",
+      "生命周期与恢复"
     ],
     "en/architecture/plugin-system": [
       "interface-map",
@@ -90,7 +112,13 @@
       "backup-and-restore-extensions",
       "knotlink-subsystem",
       "layout-and-isolation",
-      "related-links"
+      "related-links",
+      "static-packages-and-sessions",
+      "installation-and-activation",
+      "ownership",
+      "routing-and-ownership",
+      "trust-and-cancellation",
+      "lifecycle-and-recovery"
     ],
     "zh/architecture/services": [
       "核心备份",
@@ -108,21 +136,38 @@
       "ui-helpers",
       "system-integration",
       "security",
-      "other"
+      "other",
+      "service-orchestration-and-core-responsibilities"
     ],
     "zh/architecture/views": [
       "页面列表",
       "对话框",
       "设置页子控件",
       "导航流程",
-      "特殊窗口"
+      "特殊窗口",
+      "合并与地图页面",
+      "页面职责",
+      "对话框与次级窗口",
+      "次级窗口与通知",
+      "设置与主题",
+      "验收",
+      "设置与显示"
     ],
     "en/architecture/views": [
       "page-listing",
       "dialogs",
       "settings-page-sub-controls",
       "navigation-flow",
-      "special-windows"
+      "special-windows",
+      "views-onboarding-and-navigation",
+      "pages",
+      "merge-and-map-pages",
+      "page-responsibilities",
+      "dialogs-and-windows",
+      "secondary-windows-and-notifications",
+      "settings-and-theme",
+      "acceptance",
+      "settings-and-display"
     ],
     "zh/faq": [
       "安装相关",
@@ -153,7 +198,34 @@
       "如何开发自己的插件",
       "反馈与社区",
       "如何报告-bug-或提交功能建议",
-      "有中文社区吗"
+      "有中文社区吗",
+      "应该下载哪个安装包",
+      "当前文档适用哪个版本",
+      "如何查看当前版本和更新内容",
+      "自动备份完成后为什么没有弹出提醒",
+      "重启后去哪里找之前的任务结果",
+      "fullsmart-和-rolling-怎么选",
+      "为什么没有覆写备份",
+      "full-和-smart-怎么选升级后-rolling-项目会怎样",
+      "保留数量设为-n为什么还有更多版本",
+      "快速还原为什么没回到上一条",
+      "快速还原会选哪个版本",
+      "删除旧版本会影响后续-smart-备份吗",
+      "怎样删除旧备份并保留后续版本",
+      "云端有历史记录为什么不能还原",
+      "云端有历史恢复还需要准备什么",
+      "怎样过滤整个缓存文件夹",
+      "为什么找不到地图预览",
+      "区域备份和玩家保留有什么限制",
+      "minecraft-地图可以查看旧备份吗",
+      "如何合并两个-minecraft-分支",
+      "导出历史为什么没有归档",
+      "换电脑时要复制哪些资料",
+      "插件已启用为什么功能不可用",
+      "插件已启用如何检查功能状态",
+      "restore-help",
+      "提示必须恢复时怎么办",
+      "遇到需要恢复提示怎么办"
     ],
     "en/faq": [
       "installation",
@@ -184,7 +256,36 @@
       "how-can-i-develop-my-own-plugin",
       "feedback-and-community",
       "how-do-i-report-bugs-or-request-features",
-      "is-there-a-chinese-speaking-community"
+      "is-there-a-chinese-speaking-community",
+      "which-installer-should-i-download",
+      "which-installer-should-i-choose",
+      "which-version-do-these-guides-cover",
+      "where-can-i-find-the-current-version-and-changes",
+      "why-was-there-no-alert-after-an-automatic-backup",
+      "where-are-earlier-results-after-restarting",
+      "how-should-i-choose-full-smart-or-rolling",
+      "where-is-overwrite-backup",
+      "should-i-choose-full-or-smart-what-happens-to-my-rolling-backups",
+      "why-are-there-more-than-n-retained-versions",
+      "why-are-there-more-versions-than-my-retention-count",
+      "why-did-quick-restore-not-select-the-previous-row",
+      "which-version-does-quick-restore-choose",
+      "can-deleting-a-version-break-later-smart-backups",
+      "how-do-i-remove-old-backups-while-keeping-later-versions",
+      "why-can-i-see-cloud-history-but-not-restore-it",
+      "what-else-is-needed-when-cloud-history-is-available",
+      "how-do-i-exclude-a-whole-cache-folder",
+      "why-is-map-preview-missing",
+      "what-are-the-limits-of-region-and-player-preservation",
+      "can-the-minecraft-map-show-older-backups",
+      "how-can-i-merge-two-minecraft-branches",
+      "why-does-a-history-export-contain-no-archives",
+      "what-should-i-bring-to-another-pc",
+      "why-is-an-enabled-plugin-unavailable",
+      "how-can-i-check-an-enabled-plugins-features",
+      "restore-help",
+      "what-should-i-do-when-recovery-is-required",
+      "what-should-i-do-when-recovery-is-requested"
     ],
     "zh/getting-started/first-backup": [
       "开始前",
@@ -197,7 +298,14 @@
       "方案-a查看历史记录",
       "方案-b运行核心功能自动校验",
       "模板相关的下一步",
-      "下一步"
+      "下一步",
+      "1-准备文件夹和备份位置",
+      "1-准备文件夹与备份位置",
+      "2-创建备份项目",
+      "2-创建项目",
+      "3-保存第一个版本",
+      "4-检查结果",
+      "4-找到历史并练习还原"
     ],
     "en/getting-started/first-backup": [
       "before-you-start",
@@ -210,7 +318,14 @@
       "option-a-view-history-records",
       "option-b-run-automatic-core-validation",
       "template-related-next-steps",
-      "next-step"
+      "next-step",
+      "1-prepare-a-folder-and-backup-location",
+      "1-prepare-a-folder-and-backup-storage",
+      "2-create-a-backup-project",
+      "2-create-a-project",
+      "3-save-the-first-version",
+      "4-check-the-result",
+      "4-find-the-version-and-try-restoring"
     ],
     "zh/getting-started/first-restore": [
       "开始前",
@@ -221,7 +336,16 @@
       "步骤-5验证还原结果",
       "建议的保险设置",
       "失败排查",
-      "下一步"
+      "下一步",
+      "1-选择要找回的版本",
+      "1-选择历史版本",
+      "2-核对目标与保护选项",
+      "2-检查目录与保护选项",
+      "3-选择还原方式",
+      "4-执行并验证",
+      "4-执行与检查",
+      "快速还原与分支操作",
+      "快速还原与分支"
     ],
     "en/getting-started/first-restore": [
       "before-you-start",
@@ -232,7 +356,16 @@
       "step-5-verify-the-restore-result",
       "recommended-safety-settings",
       "troubleshooting",
-      "next-step"
+      "next-step",
+      "1-choose-a-version",
+      "1-select-a-historical-version",
+      "2-review-the-destination-and-protection",
+      "2-check-the-destination-and-protection",
+      "3-choose-a-restore-mode",
+      "4-run-and-verify",
+      "4-run-and-inspect",
+      "quick-restore-and-branch-operations",
+      "quick-restore-and-branches"
     ],
     "zh/getting-started/installation": [
       "先选安装渠道",
@@ -243,7 +376,14 @@
       "从旧版本升级",
       "安装后立即验证",
       "系统要求",
-      "下一步"
+      "下一步",
+      "microsoft-store",
+      "github-setup-安装包",
+      "setup-exe",
+      "verify-setup",
+      "系统要求与数据目录",
+      "旧版包",
+      "数据目录与安装渠道"
     ],
     "en/getting-started/installation": [
       "choose-a-channel",
@@ -254,7 +394,15 @@
       "upgrading-from-an-older-release",
       "validate-immediately-after-installation",
       "system-requirements",
-      "next-steps"
+      "next-steps",
+      "installation-guide",
+      "microsoft-store",
+      "github-setup-package",
+      "setup-exe",
+      "historical-packages",
+      "verify-setup",
+      "requirements-and-data-paths",
+      "data-directories-and-channels"
     ],
     "zh/getting-started/v1-8-upgrade": [
       "升级前检查",
@@ -265,7 +413,8 @@
       "knotlink",
       "部分备份",
       "升级后验收",
-      "相关链接"
+      "相关链接",
+      "旧版说明已归档"
     ],
     "en/getting-started/v1-8-upgrade": [
       "before-upgrading",
@@ -276,7 +425,8 @@
       "knotlink",
       "partial-backups",
       "validate-after-upgrading",
-      "related-pages"
+      "related-pages",
+      "legacy-instructions-retired"
     ],
     "zh/guides/automation": [
       "开始前确认",
@@ -294,7 +444,14 @@
       "minecraft-存档",
       "配套保留策略很重要",
       "排查要点",
-      "相关链接"
+      "相关链接",
+      "选择触发方式",
+      "保存设置并观察一次运行",
+      "保存并观察一次运行",
+      "云上传与取消",
+      "配合保留数量与云上传",
+      "排查未触发或被阻止",
+      "暂停取消与排查"
     ],
     "en/guides/automation": [
       "before-you-begin",
@@ -312,7 +469,14 @@
       "minecraft-saves",
       "retention-policy-important",
       "troubleshooting",
-      "related-links"
+      "related-links",
+      "choose-a-trigger",
+      "save-and-observe-one-run",
+      "save-and-observe-a-run",
+      "cloud-upload-and-cancellation",
+      "add-retention-and-cloud-uploads",
+      "if-a-task-does-not-run",
+      "pause-cancel-and-troubleshoot"
     ],
     "zh/guides/backup-file-spec": [
       "命名格式规范",
@@ -326,7 +490,15 @@
       "重要标记与自动清理",
       "自动清理与安全删除",
       "远程命令knotlink补充",
-      "相关链接"
+      "相关链接",
+      "备份载荷与原生历史存储规范",
+      "本机仓库",
+      "历史模型",
+      "从一次备份到一个版本",
+      "维护与迁移",
+      "移动与维护",
+      "保留保护",
+      "保留依赖"
     ],
     "en/guides/backup-file-spec": [
       "filename-format",
@@ -340,7 +512,15 @@
       "important-flag-and-auto-pruning",
       "auto-cleanup-and-safe-delete",
       "remote-command-knotlink",
-      "related-links"
+      "related-links",
+      "backup-payloads-and-native-history-storage",
+      "local-repository",
+      "model",
+      "from-a-run-to-a-version",
+      "maintenance-and-transfer",
+      "move-and-maintain-data",
+      "protection",
+      "retain-dependencies"
     ],
     "zh/guides/backup-modes": [
       "先看结论",
@@ -353,7 +533,13 @@
       "高级-7-zip-参数",
       "部分备份的还原规则",
       "首次选型建议可直接照抄",
-      "相关链接"
+      "相关链接",
+      "文件夹副本",
+      "选择模式",
+      "设置与验证",
+      "保留最近-n-个版本",
+      "手动清理与报告",
+      "压缩与部分备份"
     ],
     "en/guides/backup-modes": [
       "quick-recommendation",
@@ -366,7 +552,13 @@
       "additional-7-zip-arguments",
       "restore-rules-for-partial-backups",
       "starter-presets",
-      "related-links"
+      "related-links",
+      "folder-copies",
+      "choose-a-mode",
+      "configure-and-verify",
+      "keep-the-latest-n-versions",
+      "manual-cleanup-and-reports",
+      "compression-and-partial-captures"
     ],
     "zh/guides/cloud-archive": [
       "一下载-rclone-并添加到-folderrewind-的环境中",
@@ -396,7 +588,22 @@
       "情况-1历史页云按钮是灰色",
       "情况-2配置同步里可导入数量为-0",
       "情况-3提示-metadata-部分同步",
-      "相关链接"
+      "相关链接",
+      "云存档连接与副本恢复",
+      "历史与文件的区别",
+      "这次要传什么",
+      "1-准备依赖工具",
+      "2-配置连接",
+      "1-准备-rclone-与连接",
+      "2-选择目录并验证",
+      "3-上传与恢复",
+      "3-上传一个版本",
+      "上传或下载当前文件夹",
+      "选择要保存的项目设置1110",
+      "使用-openlist",
+      "自动化与故障处理",
+      "自动上传与恢复",
+      "云端目录结构"
     ],
     "en/guides/cloud-archive": [
       "1-core-model",
@@ -428,7 +635,22 @@
       "history-cloud-buttons-disabled",
       "analysis-importable-count-is-zero",
       "metadata-partial-warning",
-      "related-links"
+      "related-links",
+      "cloud-archives-connections-and-recovery",
+      "history-and-archive-files",
+      "choose-what-to-transfer",
+      "1-prepare-the-tools",
+      "1-prepare-rclone-and-a-connection",
+      "2-configure-a-connection",
+      "2-select-and-verify-a-directory",
+      "3-upload-and-recover",
+      "3-upload-one-version",
+      "upload-or-download-the-current-folder",
+      "choose-which-project-settings-to-save-1110",
+      "use-openlist",
+      "automation-and-troubleshooting",
+      "automatic-uploads-and-recovery",
+      "cloud-directory-layout"
     ],
     "zh/guides/data-migration": [
       "入口",
@@ -440,7 +662,21 @@
       "导入历史",
       "建议迁移顺序新电脑",
       "注意事项",
-      "相关链接"
+      "相关链接",
+      "配置历史与归档迁移",
+      "旧电脑已经把历史存到了云端",
+      "先准备三类资料",
+      "先准备好资料",
+      "导出与导入配置",
+      "导入配置并重启应用",
+      "导出与导入历史",
+      "完成本机设置",
+      "搬迁归档并验证",
+      "准备归档并测试还原",
+      "193-旧历史接管报告",
+      "legacy-upgrade",
+      "从-18-升级或回退",
+      "回退与恢复"
     ],
     "en/guides/data-migration": [
       "entry",
@@ -452,7 +688,21 @@
       "import-history",
       "recommended-order-on-a-new-pc",
       "notes",
-      "related-links"
+      "related-links",
+      "move-configuration-history-and-archives",
+      "when-the-old-computer-already-published-its-history",
+      "prepare-three-kinds-of-data",
+      "prepare-your-files",
+      "export-and-import-configuration",
+      "import-configuration-and-restart",
+      "export-and-import-history",
+      "complete-local-setup",
+      "move-archives-and-verify",
+      "prepare-archives-and-test-recovery",
+      "193-legacy-history-adoption-report",
+      "legacy-upgrade",
+      "upgrading-from-18-or-rolling-back",
+      "roll-back-or-finish-recovery"
     ],
     "zh/guides/encryption": [
       "适用场景",
@@ -463,7 +713,14 @@
       "常见问题",
       "忘记密码怎么办",
       "导入配置后为什么还原失败",
-      "相关链接"
+      "相关链接",
+      "加密备份与恢复材料",
+      "创建加密项目",
+      "本机密码与跨设备恢复",
+      "本机使用与迁移",
+      "执行还原",
+      "遇到问题时",
+      "还原与检查"
     ],
     "en/guides/encryption": [
       "best-for",
@@ -474,7 +731,14 @@
       "faq",
       "what-if-i-forget-the-password",
       "why-does-restore-fail-after-importing-config",
-      "related-links"
+      "related-links",
+      "encryption-and-recovery-material",
+      "create-an-encrypted-project",
+      "local-passwords-and-another-device",
+      "local-use-and-migration",
+      "restore-an-encrypted-version",
+      "troubleshooting",
+      "restore-and-check"
     ],
     "zh/guides/filters": [
       "配置入口",
@@ -490,7 +754,17 @@
       "常见问题",
       "开启正则后没有生效",
       "还原后仍有旧文件残留",
-      "相关链接"
+      "相关链接",
+      "来源范围过滤与还原白名单",
+      "顺序与保护边界",
+      "先确定来源范围",
+      "备份黑白名单",
+      "选择规则作用对象",
+      "clean-与还原白名单",
+      "还原白名单",
+      "验证",
+      "单次文件与目录强保留",
+      "restore-preserve-paths"
     ],
     "en/guides/filters": [
       "where-to-configure",
@@ -506,7 +780,17 @@
       "faq",
       "regex-rule-is-not-working",
       "old-files-remain-after-restore",
-      "related-links"
+      "related-links",
+      "source-scopes-filters-and-restore-whitelists",
+      "ordering-and-boundaries",
+      "set-the-source-scope-first",
+      "backup-filters",
+      "choose-the-rule-target",
+      "clean-and-restore-whitelist",
+      "restore-whitelists",
+      "verify",
+      "one-shot-file-and-directory-preservation",
+      "restore-preserve-paths"
     ],
     "zh/guides/folder-management": [
       "从哪里重命名",
@@ -514,7 +798,12 @@
       "一次重命名会迁移什么",
       "云端对象不会物理改名",
       "操作后检查",
-      "相关链接"
+      "相关链接",
+      "添加与整理来源",
+      "核对文件夹副本",
+      "重命名",
+      "绑定旧历史来源",
+      "保存后检查"
     ],
     "en/guides/folder-management": [
       "where-to-rename",
@@ -522,7 +811,12 @@
       "what-the-transaction-migrates",
       "cloud-objects-are-not-physically-renamed",
       "post-rename-checklist",
-      "related-links"
+      "related-links",
+      "add-and-organize-sources",
+      "verify-a-folder-copy",
+      "rename-a-folder",
+      "rebind-historical-sources",
+      "check-after-saving"
     ],
     "zh/guides/history-timeline": [
       "进入方式",
@@ -537,7 +831,16 @@
       "常见问题",
       "点查看提示文件不存在",
       "恢复后内容不如预期",
-      "相关链接"
+      "相关链接",
+      "普通与高级视图",
+      "查找版本",
+      "判断能否还原",
+      "准备还原",
+      "快速还原",
+      "缺失文件与旧历史",
+      "保护与清理",
+      "保留当前文件",
+      "分支与当前文件"
     ],
     "en/guides/history-timeline": [
       "how-to-open",
@@ -552,21 +855,37 @@
       "faq",
       "view-says-file-not-found",
       "restore-result-is-not-expected",
-      "related-links"
+      "related-links",
+      "normal-and-advanced-views",
+      "check-whether-a-version-is-restorable",
+      "find-a-version",
+      "protection-and-cleanup",
+      "keep-current-files",
+      "prepare-recovery",
+      "quick-restore",
+      "missing-files-and-legacy-history",
+      "protect-and-clean-up",
+      "branches-and-current-files"
     ],
     "zh/guides/minebackup-v1/automation": [
       "普通配置的自动触发",
       "统一任务系统",
       "触发方式",
       "顺序与并行",
-      "上线前检查"
+      "上线前检查",
+      "desktop",
+      "server",
+      "check"
     ],
     "en/guides/minebackup-v1/automation": [
       "automatic-triggers-in-a-normal-configuration",
       "unified-task-system",
       "triggers",
       "sequential-and-parallel-execution",
-      "before-enabling-long-running-automation"
+      "before-enabling-long-running-automation",
+      "desktop",
+      "server",
+      "check"
     ],
     "zh/guides/minebackup-v1/backup-modes": [
       "模式对比",
@@ -574,7 +893,10 @@
       "什么时候会重新建立-full",
       "关键参数",
       "smart-安全删除",
-      "选择建议"
+      "选择建议",
+      "何时建立新的完整备份",
+      "保留数量如何计算",
+      "预览并整理备份"
     ],
     "en/guides/minebackup-v1/backup-modes": [
       "mode-comparison",
@@ -582,7 +904,10 @@
       "when-minebackup-creates-a-new-full",
       "important-parameters",
       "smart-safe-deletion",
-      "recommendations"
+      "recommendations",
+      "when-a-new-full-backup-is-needed",
+      "how-retention-counts-versions",
+      "preview-and-run-cleanup"
     ],
     "zh/guides/minebackup-v1/cli/ai-assisted-config": [
       "三种使用方案",
@@ -608,7 +933,8 @@
       "clean-和-overwrite",
       "7-真实-restore单独的高风险操作",
       "coldrestoreready-与-serve",
-      "出现错误时保留什么"
+      "出现错误时保留什么",
+      "retention"
     ],
     "en/guides/minebackup-v1/cli/backup-restore": [
       "1-find-the-config",
@@ -620,7 +946,8 @@
       "clean-and-overwrite",
       "7-real-restore-a-separate-high-risk-operation",
       "coldrestoreready-and-serve",
-      "what-to-preserve-when-something-fails"
+      "what-to-preserve-when-something-fails",
+      "retention"
     ],
     "zh/guides/minebackup-v1/cli/jobs": [
       "jobstagestep-的心智模型",
@@ -750,7 +1077,8 @@
       "启动查看和停止",
       "取消行为",
       "serve-与-gui一次性-cli-的关系",
-      "最小上线顺序"
+      "最小上线顺序",
+      "检查游戏联动监听"
     ],
     "en/guides/minebackup-v1/cli/serve": [
       "when-should-you-use-serve",
@@ -758,7 +1086,8 @@
       "start-inspect-and-stop",
       "cancellation",
       "serve-the-gui-and-one-shot-cli",
-      "a-minimal-rollout-sequence"
+      "a-minimal-rollout-sequence",
+      "check-the-game-listener"
     ],
     "zh/guides/minebackup-v1/cli/troubleshooting": [
       "profile_busy",
@@ -774,7 +1103,8 @@
       "7-zip-不可用",
       "serve-无法启动",
       "systemd-timer-没有备份",
-      "restore-被拒绝"
+      "restore-被拒绝",
+      "某个来源整理失败"
     ],
     "en/guides/minebackup-v1/cli/troubleshooting": [
       "profile_busy",
@@ -790,7 +1120,8 @@
       "7-zip-is-unavailable",
       "serve-will-not-start",
       "a-systemd-timer-does-not-create-a-backup",
-      "restore-is-rejected"
+      "restore-is-rejected",
+      "cleanup-failed-for-a-source"
     ],
     "zh/guides/minebackup-v1/cli/windows-task-scheduler": [
       "部署顺序",
@@ -816,7 +1147,9 @@
       "配置远端",
       "历史页的单条操作",
       "云端配置交换",
-      "故障排查"
+      "故障排查",
+      "从游戏上传一次备份",
+      "还原仅云端的版本"
     ],
     "en/guides/minebackup-v1/cloud-archive": [
       "prerequisites",
@@ -824,7 +1157,9 @@
       "configure-the-remote",
       "per-item-history-actions",
       "portable-configuration-exchange",
-      "troubleshooting"
+      "troubleshooting",
+      "upload-a-backup-from-the-game",
+      "restore-a-cloud-only-version"
     ],
     "zh/guides/minebackup-v1/data-and-migration": [
       "选择配置档",
@@ -836,7 +1171,11 @@
       "状态与写门禁",
       "升级前后的安全流程",
       "已有-gui-配置迁移到-headless-cli",
-      "不要用旧版重置方法判断当前版本"
+      "不要用旧版重置方法判断当前版本",
+      "locations",
+      "files",
+      "upgrade",
+      "transfer"
     ],
     "en/guides/minebackup-v1/data-and-migration": [
       "selecting-a-profile",
@@ -848,7 +1187,11 @@
       "statuses-and-write-gates",
       "a-safe-upgrade-workflow",
       "migrate-an-existing-gui-configuration-to-the-headless-cli",
-      "do-not-use-the-old-reset-rule"
+      "do-not-use-the-old-reset-rule",
+      "locations",
+      "files",
+      "upgrade",
+      "transfer"
     ],
     "zh/guides/minebackup-v1/faq": [
       "minebackup-与-folderrewind-是什么关系",
@@ -871,7 +1214,15 @@
       "迁移失败会删除我的旧数据吗",
       "为什么找不到旧的-auto_logtxt-之类文件",
       "什么时候应该新建配置",
-      "英文文档在哪里"
+      "英文文档在哪里",
+      "哪些系统有安装包",
+      "旧服务还能用来定时备份吗",
+      "smart-缺少基线怎么办",
+      "选择哪种还原方式",
+      "如何确认游戏已保存",
+      "需要安装哪个联动组件",
+      "旧配置档打不开怎么办",
+      "在哪里切换文档语言"
     ],
     "en/guides/minebackup-v1/faq": [
       "how-does-minebackup-relate-to-folderrewind",
@@ -894,19 +1245,29 @@
       "will-migration-delete-my-old-data",
       "why-cant-i-find-files-such-as-auto_logtxt",
       "when-should-i-create-a-new-configuration",
-      "where-is-the-english-documentation"
+      "where-is-the-english-documentation",
+      "which-systems-have-packages",
+      "can-the-old-service-run-scheduled-backups",
+      "what-if-a-smart-backup-is-missing-its-baseline",
+      "which-restore-method-should-i-use",
+      "how-can-i-check-a-coordinated-backup",
+      "which-component-links-the-game",
+      "what-if-an-old-profile-fails-to-open",
+      "how-do-i-switch-the-guide-language"
     ],
     "zh/guides/minebackup-v1/filters": [
       "备份黑名单",
       "规则匹配方式",
       "还原白名单",
-      "安全验证流程"
+      "安全验证流程",
+      "还原时保留当前文件"
     ],
     "en/guides/minebackup-v1/filters": [
       "backup-blacklist",
       "rule-matching",
       "restore-whitelist",
-      "safe-validation-workflow"
+      "safe-validation-workflow",
+      "keep-current-files-during-restore"
     ],
     "zh/guides/minebackup-v1/first-backup": [
       "推荐操作",
@@ -945,14 +1306,18 @@
       "四种还原方式",
       "还原前备份",
       "部分归档的安全边界",
-      "成功标准"
+      "成功标准",
+      "选择还原方式",
+      "还原局部归档"
     ],
     "en/guides/minebackup-v1/first-restore": [
       "standard-flow",
       "four-restore-methods",
       "backup-before-restore",
       "partial-archive-safety",
-      "success-criteria"
+      "success-criteria",
+      "choose-a-restore-method",
+      "restore-a-partial-archive"
     ],
     "zh/guides/minebackup-v1/history-and-restore": [
       "历史页能看什么",
@@ -960,7 +1325,8 @@
       "删除模式",
       "还原前的决策",
       "云端历史",
-      "形成可恢复的习惯"
+      "形成可恢复的习惯",
+      "在另一台机器上导入历史"
     ],
     "en/guides/minebackup-v1/history-and-restore": [
       "what-history-shows",
@@ -968,21 +1334,26 @@
       "deletion-modes",
       "decide-before-restoring",
       "cloud-history",
-      "habits-that-preserve-recovery"
+      "habits-that-preserve-recovery",
+      "import-history-on-another-machine"
     ],
     "zh/guides/minebackup-v1/hot-backup": [
       "默认热键",
       "热备份流程",
       "热还原流程",
       "使用前提与限制",
-      "第一次演练"
+      "第一次演练",
+      "shortcuts",
+      "restore"
     ],
     "en/guides/minebackup-v1/hot-backup": [
       "default-hotkeys",
       "hot-backup-flow",
       "hot-restore-flow",
       "preconditions-and-limits",
-      "first-drill"
+      "first-drill",
+      "shortcuts",
+      "restore"
     ],
     "zh/guides/minebackup-v1/installation": [
       "选择你的安装方式",
@@ -993,7 +1364,9 @@
       "首次启动会做什么",
       "安装前的目录规划",
       "首次运行检查清单",
-      "安装后最小自检"
+      "安装后最小自检",
+      "选择桌面安装包",
+      "首次启动"
     ],
     "en/guides/minebackup-v1/installation": [
       "choose-your-installation-path",
@@ -1004,7 +1377,9 @@
       "what-first-launch-does",
       "plan-the-directories",
       "preflight-checklist",
-      "minimum-post-install-test"
+      "minimum-post-install-test",
+      "choose-a-desktop-package",
+      "first-launch"
     ],
     "zh/guides/minebackup-v1/knotlink-integration": [
       "版本和服务前提",
@@ -1013,7 +1388,10 @@
       "当前世界的常用命令",
       "事件关联",
       "不支持的扩展",
-      "最小联调顺序"
+      "最小联调顺序",
+      "install",
+      "bind",
+      "exercise"
     ],
     "en/guides/minebackup-v1/knotlink-integration": [
       "version-and-service-requirements",
@@ -1022,7 +1400,10 @@
       "common-current-world-commands",
       "correlate-events",
       "unsupported-extensions",
-      "minimum-integration-drill"
+      "minimum-integration-drill",
+      "install",
+      "bind",
+      "exercise"
     ],
     "zh/guides/minebackup-v1/logging-and-diagnostics": [
       "三个日志层次",
@@ -1052,7 +1433,11 @@
       "desktop",
       "cli",
       "进阶入口",
-      "最短成功路径"
+      "最短成功路径",
+      "start",
+      "profiles",
+      "guides",
+      "related"
     ],
     "en/guides/minebackup-v1/overview": [
       "how-do-you-want-to-use-minebackup",
@@ -1064,7 +1449,11 @@
       "desktop",
       "cli",
       "advanced-topics",
-      "shortest-path-to-a-verified-workflow"
+      "shortest-path-to-a-verified-workflow",
+      "start",
+      "profiles",
+      "guides",
+      "related"
     ],
     "zh/guides/minebackup-v1/platform-support": [
       "支持矩阵",
@@ -1086,13 +1475,17 @@
       "当前支持什么",
       "为什么删除前必须验证",
       "推荐清理流程",
-      "清理失败时怎么做"
+      "清理失败时怎么做",
+      "identify",
+      "retire"
     ],
     "en/guides/minebackup-v1/service-mode": [
       "what-the-current-release-supports",
       "why-removal-is-guarded",
       "recommended-cleanup-flow",
-      "if-cleanup-is-refused"
+      "if-cleanup-is-refused",
+      "identify",
+      "retire"
     ],
     "zh/guides/minebackup-v1/special-mode": [
       "核心开关",
@@ -1102,7 +1495,9 @@
       "script",
       "执行顺序",
       "推荐配置流程",
-      "常见故障"
+      "常见故障",
+      "steps",
+      "schedule"
     ],
     "en/guides/minebackup-v1/special-mode": [
       "core-switches",
@@ -1112,7 +1507,9 @@
       "script",
       "execution-order",
       "recommended-setup",
-      "common-failures"
+      "common-failures",
+      "steps",
+      "schedule"
     ],
     "zh/guides/minebackup-v1/troubleshooting": [
       "最短排查路径",
@@ -1126,7 +1523,12 @@
       "8-云归档或-rclone-失败",
       "9-115-迁移显示-pendingdegraded-或-failed",
       "10-旧-windows-服务问题",
-      "提交诊断信息前"
+      "提交诊断信息前",
+      "4-smart-链不完整",
+      "6-定时备份没有执行",
+      "7-游戏联动失败",
+      "9-原有配置档或历史无法读取",
+      "10-windows-留有旧服务"
     ],
     "en/guides/minebackup-v1/troubleshooting": [
       "the-shortest-diagnostic-path",
@@ -1140,7 +1542,12 @@
       "8-cloud-archive-or-rclone-fails",
       "9-115-migration-reports-pending-degraded-or-failed",
       "10-legacy-windows-service-problems",
-      "before-sending-diagnostics"
+      "before-sending-diagnostics",
+      "4-a-smart-chain-is-incomplete",
+      "6-a-scheduled-backup-did-not-run",
+      "7-game-integration-fails",
+      "9-an-existing-profile-or-its-history-fails-to-load",
+      "10-windows-has-an-old-service"
     ],
     "zh/guides/minecraft/death-rewind": [
       "支持范围与前置",
@@ -1149,7 +1556,9 @@
       "死亡界面回溯",
       "默认配置",
       "归档保留与实际边界",
-      "相关文档"
+      "相关文档",
+      "检查点指令",
+      "人工验收"
     ],
     "en/guides/minecraft/death-rewind": [
       "support-and-prerequisites",
@@ -1158,7 +1567,9 @@
       "rewinding-from-the-death-screen",
       "default-configuration",
       "archive-retention-and-boundaries",
-      "related-documentation"
+      "related-documentation",
+      "checkpoint-commands",
+      "in-game-checks"
     ],
     "zh/guides/minecraft/hot-backup": [
       "源码映射",
@@ -1172,7 +1583,16 @@
       "典型响应",
       "与普通备份的差异",
       "推荐实践",
-      "相关链接"
+      "相关链接",
+      "minecraft-热备份与一致性租约",
+      "目标与活动检测",
+      "准备游戏联动",
+      "玩游戏时更新文件夹副本",
+      "协调",
+      "prefer-与-require",
+      "选择一致性要求",
+      "请求与验证",
+      "发起备份并检查结果"
     ],
     "en/guides/minecraft/hot-backup": [
       "source-mapping",
@@ -1186,7 +1606,16 @@
       "typical-response",
       "difference-vs-regular-backup",
       "best-practices",
-      "related-links"
+      "related-links",
+      "minecraft-hot-backup-and-consistency-leases",
+      "active-target",
+      "prepare-game-integration",
+      "update-a-folder-copy-while-playing",
+      "coordination",
+      "prefer-and-require",
+      "choose-consistency-requirements",
+      "request-and-acceptance",
+      "request-and-review-a-backup"
     ],
     "zh/guides/minecraft/hot-restore": [
       "源码映射",
@@ -1201,7 +1630,17 @@
       "指令还原到最新备份",
       "指令还原到指定备份",
       "安全建议",
-      "相关链接"
+      "相关链接",
+      "minecraft-热还原与玩家数据保留",
+      "host-管理的还原",
+      "目标和模式",
+      "选择目标与方式",
+      "玩家保留",
+      "保留玩家状态",
+      "单次路径强保留",
+      "保留某个当前文件或目录",
+      "完成与恢复状态",
+      "检查还原与重进"
     ],
     "en/guides/minecraft/hot-restore": [
       "source-mapping",
@@ -1216,7 +1655,16 @@
       "restore-latest",
       "restore-specified-backup",
       "safety-recommendations",
-      "related-links"
+      "related-links",
+      "host-owned-restore",
+      "target-and-apply-mode",
+      "choose-a-target-and-mode",
+      "player-preservation",
+      "preserve-player-state",
+      "one-shot-path-preservation",
+      "preserve-a-current-file-or-directory",
+      "completion-and-recovery",
+      "check-restore-and-re-entry"
     ],
     "zh/guides/minecraft/just-enough-accidents": [
       "支持范围与前置",
@@ -1225,7 +1673,11 @@
       "计分板触发",
       "默认配置",
       "当前不包含",
-      "相关文档"
+      "相关文档",
+      "恢复事故现场后的首次扫描",
+      "安全锚点与专用服务器",
+      "安全锚点指令",
+      "人工验收"
     ],
     "en/guides/minecraft/just-enough-accidents": [
       "support-and-prerequisites",
@@ -1234,7 +1686,11 @@
       "scoreboard-trigger",
       "default-configuration",
       "not-included-in-020",
-      "related-documentation"
+      "related-documentation",
+      "first-scan-after-restoring-an-incident-snapshot",
+      "safe-anchors-and-dedicated-servers",
+      "safe-anchor-commands",
+      "in-game-checks"
     ],
     "zh/guides/minecraft/knotlink-mod": [
       "前置条件",
@@ -1242,7 +1698,11 @@
       "联动回传",
       "minerewind-信号",
       "最小联调顺序",
-      "相关链接"
+      "相关链接",
+      "前置与版本",
+      "最小联调",
+      "在外部管理面板中使用-v2-命令",
+      "游戏回传与终态"
     ],
     "en/guides/minecraft/knotlink-mod": [
       "prerequisites",
@@ -1250,7 +1710,11 @@
       "integration-callbacks",
       "minerewind-signals",
       "minimal-integration-test",
-      "related-links"
+      "related-links",
+      "versions",
+      "minimal-integration",
+      "use-v2-commands-from-an-external-management-panel",
+      "replies-and-terminal-states"
     ],
     "zh/guides/minecraft/minebackup-mod": [
       "它和其他组件如何分工",
@@ -1261,7 +1725,16 @@
       "热还原流程",
       "专用服务端-sidecar-还原",
       "常见边界",
-      "相关文档"
+      "相关文档",
+      "安装到托管世界的实例",
+      "备份当前世界并选定项目",
+      "保护重要备份420-起",
+      "核对任务结果",
+      "restore-world",
+      "设置自动备份或提醒",
+      "通过备份备注找回进度",
+      "浏览分支与使用云备份",
+      "server-restore"
     ],
     "en/guides/minecraft/minebackup-mod": [
       "how-the-components-fit-together",
@@ -1272,7 +1745,16 @@
       "hot-restore-flow",
       "dedicated-server-sidecar-restore",
       "common-boundaries",
-      "related-documentation"
+      "related-documentation",
+      "install-on-the-instance-hosting-the-world",
+      "back-up-the-current-world-and-choose-a-project",
+      "protect-a-backup-420",
+      "check-a-task",
+      "restore-world",
+      "schedule-backups-or-reminders",
+      "find-a-backup-by-its-comment",
+      "browse-branches-and-use-cloud-backups",
+      "server-restore"
     ],
     "zh/guides/minecraft/minebackup-plugin": [
       "适用范围",
@@ -1305,7 +1787,17 @@
       "6-可选的玩家数据保留",
       "使用前置条件",
       "风险与边界",
-      "下一步"
+      "下一步",
+      "内置与独立发布版本",
+      "入门与发现",
+      "热备份与还原",
+      "选择要做的事",
+      "javabedrock-与普通目录",
+      "组件分工",
+      "游戏侧组件",
+      "minecraft-ecosystem-heading",
+      "玩家与区域",
+      "日常使用"
     ],
     "en/guides/minecraft/overview": [
       "typical-combinations",
@@ -1318,21 +1810,51 @@
       "6-optional-player-data-preservation",
       "prerequisites",
       "risks-and-boundaries",
-      "next-steps"
+      "next-steps",
+      "bundled-and-separate-releases",
+      "setup-and-discovery",
+      "live-operations",
+      "choose-your-task",
+      "java-bedrock-and-ordinary-directories",
+      "java-bedrock-and-ordinary-folders",
+      "components",
+      "game-side-components",
+      "minecraft-ecosystem-heading",
+      "players-and-regions",
+      "everyday-use"
     ],
     "zh/guides/minecraft/quick-start": [
       "步骤-1安装插件",
       "步骤-2扫描-minecraft",
       "步骤-3验证一次备份",
       "推荐设置",
-      "下一步"
+      "下一步",
+      "安装并启用",
+      "1-启用-minerewind",
+      "发现实例",
+      "多启动器与基岩版",
+      "2-找到你的世界",
+      "首次验证",
+      "3-保存与还原",
+      "4-加入日常设置",
+      "两台电脑轮流玩同一个-java-世界1110"
     ],
     "en/guides/minecraft/quick-start": [
       "step-1-install-plugin",
       "step-2-scan-minecraft",
       "step-3-verify-one-backup",
       "recommended-settings",
-      "next-steps"
+      "next-steps",
+      "install-and-enable",
+      "1-enable-minerewind",
+      "discover-instances",
+      "launchers-and-bedrock",
+      "2-find-your-worlds",
+      "validate",
+      "3-back-up-and-restore",
+      "next",
+      "4-add-everyday-settings",
+      "take-turns-playing-one-java-world-on-two-computers-1110"
     ],
     "zh/guides/minecraft/selected-region-backup": [
       "配置入口",
@@ -1341,7 +1863,16 @@
       "与过滤器的关系",
       "安全还原规则",
       "备份被拒绝时",
-      "相关链接"
+      "相关链接",
+      "设置与坐标",
+      "选择范围",
+      "限制",
+      "版别边界",
+      "检查输入",
+      "包含内容",
+      "包含哪些文件",
+      "还原",
+      "还原与检查"
     ],
     "en/guides/minecraft/selected-region-backup": [
       "configuration",
@@ -1350,7 +1881,15 @@
       "relationship-with-filters",
       "safe-restore-rules",
       "when-a-backup-is-rejected",
-      "related-links"
+      "related-links",
+      "configure-coordinates",
+      "select-the-area",
+      "limits",
+      "edition-boundary",
+      "check-the-input",
+      "included-files",
+      "restore",
+      "restore-and-inspect"
     ],
     "zh/guides/minecraft/troubleshooting": [
       "先做-60-秒链路体检",
@@ -1362,7 +1901,12 @@
       "现象-5还原后玩家状态异常",
       "命令诊断模板可直接复用",
       "仍未解决",
-      "相关链接"
+      "相关链接",
+      "先检查链路",
+      "诊断与恢复",
+      "未找到存档或版别不符",
+      "检查游戏联动",
+      "处理恢复与反馈"
     ],
     "en/guides/minecraft/troubleshooting": [
       "60-second-chain-health-check",
@@ -1374,7 +1918,12 @@
       "symptom-5-player-state-is-abnormal-after-restore",
       "diagnostic-command-template",
       "still-not-solved",
-      "related-links"
+      "related-links",
+      "check-the-chain",
+      "missing-saves-or-wrong-edition",
+      "check-game-integration",
+      "diagnostics",
+      "recover-and-report"
     ],
     "zh/guides/mini-window": [
       "打开方式",
@@ -1385,7 +1934,10 @@
       "常见问题",
       "按热键没有触发备份",
       "打开-mini-窗口失败",
-      "相关链接"
+      "相关链接",
+      "打开与备份",
+      "使用快捷键",
+      "检查结果"
     ],
     "en/guides/mini-window": [
       "how-to-open",
@@ -1396,7 +1948,10 @@
       "faq",
       "hotkey-does-not-trigger-backup",
       "failed-to-open-mini-window",
-      "related-links"
+      "related-links",
+      "open-and-back-up",
+      "use-a-hotkey",
+      "check-results"
     ],
     "zh/guides/template-sharing": [
       "本地导出模板",
@@ -1406,7 +1961,18 @@
       "直接提交到-github",
       "镜像源与在线模板",
       "分享模板前的建议",
-      "相关链接"
+      "相关链接",
+      "模板分享与官方预设",
+      "本地导出与导入",
+      "本地导入导出",
+      "模板分享导入与官方预设",
+      "把一份文件交给另一台电脑",
+      "官方预设与分享码",
+      "官方索引与分享码",
+      "用分享码查找官方版本",
+      "提交分享",
+      "准备公开分享",
+      "向社区投稿"
     ],
     "en/guides/template-sharing": [
       "export-a-local-template",
@@ -1416,7 +1982,18 @@
       "submit-directly-to-github",
       "mirror-source-and-online-templates",
       "before-sharing-a-template",
-      "related-links"
+      "related-links",
+      "share-templates-and-use-official-presets",
+      "export-and-import-locally",
+      "local-transfer",
+      "sharing-importing-and-official-presets",
+      "transfer-one-file-to-another-pc",
+      "official-presets-and-share-codes",
+      "official-index-and-share-codes",
+      "look-up-a-share-code",
+      "submit",
+      "prepare-a-public-share",
+      "contribute-to-the-community"
     ],
     "zh/guides/templates": [
       "模板适合什么场景",
@@ -1429,7 +2006,18 @@
       "为稳定配置创建模板基线",
       "先模板化再自动化",
       "升级后重新检查模板",
-      "相关链接"
+      "相关链接",
+      "模板与-backup-preset",
+      "minecraft-增强体验预设",
+      "从一个具体目标开始",
+      "保存并使用模板",
+      "保存与创建",
+      "发现定向",
+      "组织数据和策略",
+      "分批创建项目",
+      "管理与检查",
+      "插件依赖与维护",
+      "更新已创建的项目"
     ],
     "en/guides/templates": [
       "when-templates-are-useful",
@@ -1442,7 +2030,18 @@
       "build-templates-from-proven-configs",
       "template-first-automate-later",
       "re-check-templates-after-major-upgrades",
-      "related-links"
+      "related-links",
+      "templates-and-backup-presets",
+      "minecraft-enhanced-experience-preset",
+      "start-with-a-concrete-goal",
+      "save-and-use-a-preset",
+      "save-and-create",
+      "provider-targeting",
+      "organize-data-and-policies",
+      "create-projects-in-stages",
+      "manage-and-check",
+      "dependencies-and-maintenance",
+      "update-existing-projects"
     ],
     "zh/intro": [
       "folderrewind-现在适合做什么",
@@ -1451,7 +2050,10 @@
       "第二步创建配置",
       "第三步执行首轮备份并验证",
       "近期能力",
-      "下一步"
+      "下一步",
+      "从一个文件夹开始",
+      "当前版本",
+      "按需要继续"
     ],
     "en/intro": [
       "what-folderrewind-now-helps-with",
@@ -1460,7 +2062,10 @@
       "step-2-create-a-config",
       "step-3-run-a-first-backup-and-validate",
       "recent-capabilities",
-      "next-steps"
+      "next-steps",
+      "start-with-one-folder",
+      "current-versions",
+      "choose-your-next-step"
     ],
     "zh/plugins/developing/auto-update": [
       "工作原理",
@@ -1470,12 +2075,20 @@
       "3-上传-zip-资产",
       "minhostversion",
       "破坏性变更处理",
-      "相关链接"
+      "相关链接",
+      "更新事实源",
+      "作者发布步骤",
+      "更新事务",
+      "手动分发"
     ],
     "en/plugins/developing/auto-update": [
       "recommended-workflow",
       "notes",
-      "related-links"
+      "related-links",
+      "update-authority",
+      "author-workflow",
+      "update-transaction",
+      "manual-distribution"
     ],
     "zh/plugins/developing/hotkey-api": [
       "接口定义",
@@ -1484,13 +2097,19 @@
       "完整示例",
       "minerewind-示例",
       "设计建议",
-      "相关链接"
+      "相关链接",
+      "描述与执行",
+      "全局与应用内",
+      "minerewind-与验收"
     ],
     "en/plugins/developing/hotkey-api": [
       "interface",
       "key-fields",
       "practical-advice",
-      "related-links"
+      "related-links",
+      "description-and-execution",
+      "global-versus-in-app",
+      "minerewind-and-verification"
     ],
     "zh/plugins/developing/knotlink-api": [
       "参数化命令处理器",
@@ -1500,7 +2119,10 @@
       "声明运行时能力",
       "minerewind-的-v2-扩展方式",
       "设计检查",
-      "相关链接"
+      "相关链接",
+      "自定义命令",
+      "语义选择器",
+      "服务与安全"
     ],
     "en/plugins/developing/knotlink-api": [
       "parameterized-command-handler",
@@ -1510,7 +2132,10 @@
       "declare-runtime-capabilities",
       "how-minerewind-extends-v2",
       "design-checklist",
-      "related-links"
+      "related-links",
+      "custom-commands",
+      "semantic-selectors",
+      "services-and-verification"
     ],
     "zh/plugins/developing/packaging": [
       "zip-结构要求",
@@ -1520,14 +2145,22 @@
       "manifestjson-完整字段",
       "发布前检查清单",
       "版本策略",
-      "相关链接"
+      "相关链接",
+      "包结构",
+      "manifest",
+      "静态验证",
+      "发布"
     ],
     "en/plugins/developing/packaging": [
       "required-artifacts",
       "recommended-zip-layout",
       "pre-release-checklist",
       "versioning-recommendations",
-      "related-links"
+      "related-links",
+      "package-layout",
+      "manifest",
+      "static-validation",
+      "publish"
     ],
     "zh/plugins/developing/plugin-api": [
       "核心接口与生命周期",
@@ -1544,7 +2177,20 @@
       "knotlink-与快捷键",
       "完整接管备份还原",
       "异常线程与兼容性",
-      "相关链接"
+      "相关链接",
+      "plugin-api-39-参考",
+      "停用与设置更新",
+      "生命周期与注册",
+      "api-36-起的发现范围",
+      "全部能力",
+      "身份与快照",
+      "host-服务",
+      "身份与-host-服务",
+      "类型化文件规则",
+      "spatial-preview",
+      "semantic-merge",
+      "取消结果与诊断",
+      "取消与结果"
     ],
     "en/plugins/developing/plugin-api": [
       "core-interface-and-lifecycle",
@@ -1561,7 +2207,20 @@
       "knotlink-and-hotkeys",
       "full-backuprestore-takeover",
       "exceptions-threads-and-compatibility",
-      "related-links"
+      "related-links",
+      "plugin-api-39-reference",
+      "disable-and-settings-transitions",
+      "lifecycle-and-registration",
+      "discovery-scope-in-api-39",
+      "all-capabilities",
+      "identities-and-snapshots",
+      "host-services",
+      "identity-and-host-services",
+      "typed-file-rules",
+      "spatial-preview",
+      "semantic-merge",
+      "cancellation-outcomes-and-diagnostics",
+      "cancellation-and-results"
     ],
     "zh/plugins/developing/quick-start": [
       "插件架构概览",
@@ -1573,7 +2232,16 @@
       "第五步安装与测试",
       "验证加载成功",
       "常见错误排查",
-      "下一步"
+      "下一步",
+      "创建独立类库",
+      "准备环境与项目",
+      "实现生命周期",
+      "静态清单与设置",
+      "清单与设置",
+      "准备环境",
+      "构建打包与安装",
+      "验证与排错",
+      "构建与安装"
     ],
     "en/plugins/developing/quick-start": [
       "choose-interfaces",
@@ -1582,7 +2250,16 @@
       "implement-the-core-lifecycle",
       "package-and-test",
       "knotlink-and-region-examples",
-      "next-steps"
+      "next-steps",
+      "prerequisites",
+      "create-an-independent-library",
+      "prepare-the-environment-and-project",
+      "implement-the-lifecycle",
+      "static-manifest-and-settings",
+      "manifest-and-settings",
+      "build-package-and-install",
+      "verify-and-troubleshoot",
+      "build-and-install"
     ],
     "zh/plugins/developing/settings-schema": [
       "pluginsettingdefinition-字段",
@@ -1596,13 +2273,19 @@
       "设置值读取",
       "设计原则",
       "minerewind-示例",
-      "相关链接"
+      "相关链接",
+      "模式格式",
+      "读取",
+      "更新验收"
     ],
     "en/plugins/developing/settings-schema": [
       "design-principles",
       "practical-recommendations",
       "example",
-      "related-links"
+      "related-links",
+      "schema-format",
+      "reading",
+      "acceptance"
     ],
     "zh/plugins/developing/tutorial": [
       "0-项目初始化",
@@ -1623,7 +2306,16 @@
       "6-knotlink-参数化命令",
       "7-打包与发布",
       "完整源码",
-      "下一步"
+      "下一步",
+      "实战教程gamerewind-v3-插件",
+      "发现与配置所有权",
+      "已知位置与手选范围",
+      "从目录得到配置草稿",
+      "文件策略与命令",
+      "热备份与还原扩展的边界",
+      "加入游戏协调",
+      "构建和测试",
+      "构建和练习"
     ],
     "en/plugins/developing/tutorial": [
       "0-project-initialization",
@@ -1644,7 +2336,17 @@
       "6-parameterized-knotlink-commands",
       "7-packaging--publishing",
       "complete-source-code",
-      "next-steps"
+      "next-steps",
+      "tutorial-gamerewind-v3-plugin",
+      "complete-source",
+      "discovery-and-ownership",
+      "known-locations-and-selected-roots",
+      "turn-directories-into-drafts",
+      "file-policy-and-commands",
+      "hot-backup-and-restore-boundaries",
+      "add-game-coordination",
+      "build-and-test",
+      "build-and-practice"
     ],
     "zh/plugins/knotlink-commands": [
       "公共格式",
@@ -1659,7 +2361,12 @@
       "信号",
       "命令生命周期",
       "备份与还原",
-      "相关链接"
+      "相关链接",
+      "查询与公共目标",
+      "备份参数",
+      "mark_important-与当前世界",
+      "响应与信号",
+      "创建受保护备份与查询标记"
     ],
     "en/plugins/knotlink-commands": [
       "common-format",
@@ -1674,7 +2381,12 @@
       "signals",
       "command-lifecycle",
       "backup-and-restore",
-      "related-links"
+      "related-links",
+      "queries-and-shared-targets",
+      "backup-options",
+      "importance-and-current-world-selectors",
+      "responses-and-signals",
+      "create-protected-backups-and-query-importance"
     ],
     "zh/plugins/knotlink": [
       "两个版本号不要混淆",
@@ -1683,7 +2395,11 @@
       "生命周期信号",
       "插件接入",
       "安全建议",
-      "相关链接"
+      "相关链接",
+      "格式与编码",
+      "先发现再操作",
+      "生命周期与语义",
+      "插件联动"
     ],
     "en/plugins/knotlink": [
       "do-not-confuse-the-two-version-numbers",
@@ -1692,7 +2408,11 @@
       "lifecycle-signals",
       "plugin-integration",
       "security-guidance",
-      "related-links"
+      "related-links",
+      "format-and-encoding",
+      "discover-before-invoking",
+      "lifecycle-and-semantics",
+      "plugins"
     ],
     "zh/plugins/overview": [
       "插件能做什么",
@@ -1701,7 +2421,14 @@
       "插件隔离",
       "安装插件",
       "成为开发者",
-      "相关链接"
+      "相关链接",
+      "插件系统概述",
+      "安装与信任",
+      "内置-minerewind",
+      "能力与分工",
+      "内置与独立发布版本",
+      "安装与维护",
+      "开发扩展"
     ],
     "en/plugins/overview": [
       "what-plugins-can-do",
@@ -1709,7 +2436,14 @@
       "minerewind",
       "install-plugins",
       "become-a-plugin-developer",
-      "related-links"
+      "related-links",
+      "plugin-system-overview",
+      "responsibilities",
+      "bundled-minerewind",
+      "install-and-trust",
+      "bundled-and-separate-releases",
+      "install-and-maintain-plugins",
+      "develop-an-extension"
     ],
     "zh/plugins/using-plugins": [
       "安装方式",
@@ -1724,7 +2458,16 @@
       "安装后看不到功能",
       "插件冲突",
       "版本不兼容",
-      "相关链接"
+      "相关链接",
+      "官方目录安装",
+      "从官方目录安装",
+      "本地安装",
+      "安装本地文件",
+      "设置启停与故障",
+      "排查顺序",
+      "设置与运行状态",
+      "更新与回滚",
+      "卸载"
     ],
     "en/plugins/using-plugins": [
       "installation-methods",
@@ -1735,7 +2478,294 @@
       "faq",
       "installation-failed",
       "plugin-installed-but-feature-is-missing",
-      "related-links"
+      "related-links",
+      "installing-and-managing-plugins",
+      "official-catalog",
+      "install-from-the-official-catalog",
+      "local-install",
+      "install-a-local-package",
+      "settings-and-transitions",
+      "troubleshooting",
+      "settings-and-runtime-state",
+      "updates-and-rollback",
+      "update-and-roll-back",
+      "uninstall"
+    ],
+    "zh/guides/game-discovery": [
+      "自动发现游戏存档-beta",
+      "发现什么",
+      "准备与扫描",
+      "选择发现来源",
+      "minecraft-与自定义位置",
+      "试做一条自定义规则",
+      "审阅并创建项目",
+      "审阅与创建",
+      "来源范围",
+      "验收",
+      "193-的分阶段确认",
+      "核对结果并创建项目",
+      "再次发现",
+      "再发现",
+      "新数据出现时怎么处理"
+    ],
+    "en/guides/game-discovery": [
+      "game-save-discovery-beta",
+      "automatic-game-save-discovery-beta",
+      "what-discovery-means",
+      "prepare-and-scan",
+      "select-discovery-sources",
+      "minecraft-and-custom-locations",
+      "try-a-custom-rule",
+      "review-and-create",
+      "source-scope",
+      "acceptance",
+      "staged-confirmation-in-193",
+      "check-the-results-and-create-a-project",
+      "discover-again",
+      "rediscovery",
+      "decide-what-happens-to-new-data"
+    ],
+    "zh/guides/notifications": [
+      "查看一次操作的结果",
+      "整理通知",
+      "选择提醒方式",
+      "处理警告或失败"
+    ],
+    "en/guides/notifications": [
+      "review-an-operation",
+      "organize-records",
+      "choose-how-you-are-alerted",
+      "follow-up-on-a-warning-or-failure"
+    ],
+    "zh/guides/cloud-recovery": [
+      "1-准备连接",
+      "2-查找项目与版本",
+      "3-选择新的本地目录",
+      "继续使用恢复的数据",
+      "没有迁移包时沿原项目继续1110",
+      "把版本分享给别人1110",
+      "在这台设备保留可离线恢复的版本1110",
+      "传递独立文件夹1110",
+      "处理连接与数据问题"
+    ],
+    "en/guides/cloud-recovery": [
+      "1-prepare-a-connection",
+      "2-find-a-project-and-version",
+      "3-choose-a-new-local-folder",
+      "use-the-recovered-files",
+      "continue-the-original-project-without-a-migration-bundle-1110",
+      "share-a-version-with-someone-else-1110",
+      "keep-a-version-available-offline-on-this-device-1110",
+      "transfer-a-folder-1110",
+      "resolve-connection-and-data-issues"
+    ],
+    "zh/guides/history-branches": [
+      "分支切换与文件级合并",
+      "准备分支",
+      "切换分支",
+      "创建与切换分支",
+      "两台电脑分别改了同一份文件",
+      "打开合并工作页",
+      "在合并工作页处理差异",
+      "比较文本并选择结果",
+      "审阅与应用",
+      "检查结果与处理失败",
+      "继续处理异常"
+    ],
+    "en/guides/history-branches": [
+      "branch-checkout-and-file-based-merging",
+      "prepare-branches",
+      "check-out-a-branch",
+      "create-and-switch-branches",
+      "when-two-computers-edit-the-same-file",
+      "open-the-merge-workspace",
+      "resolve-differences-in-the-merge-workspace",
+      "compare-text-and-choose-results",
+      "review-and-apply",
+      "verify-results-and-handle-failures",
+      "continue-after-an-issue"
+    ],
+    "zh/guides/safety-snapshots": [
+      "使用",
+      "操作前保护",
+      "受限旧历史",
+      "恢复与释放",
+      "故障",
+      "遇到问题"
+    ],
+    "en/guides/safety-snapshots": [
+      "use",
+      "protect-before-applying",
+      "restricted-legacy-history",
+      "restore-and-release",
+      "failures",
+      "handle-issues"
+    ],
+    "zh/guides/minecraft/world-preview": [
+      "只读世界地图预览",
+      "打开地图",
+      "直接打开电脑上的存档",
+      "打开当前世界或历史备份",
+      "浏览与定位",
+      "比较两个版本",
+      "与备份和区域选择的关系",
+      "从地图选择备份区域",
+      "无法显示时",
+      "无法加载时"
+    ],
+    "en/guides/minecraft/world-preview": [
+      "read-only-world-map-preview",
+      "open-the-map",
+      "open-saves-directly-from-disk",
+      "open-a-current-world-or-historical-backup",
+      "browse-and-navigate",
+      "compare-two-versions",
+      "backups-and-region-selection",
+      "select-a-backup-region-on-the-map",
+      "if-the-map-does-not-load",
+      "if-loading-needs-attention"
+    ],
+    "zh/guides/minecraft/world-merge": [
+      "合并两个独立存档的地形实验性",
+      "准备两侧版本",
+      "选择合并策略",
+      "在地图中处理冲突",
+      "应用后检查",
+      "将分歧结果交还给另一台电脑1110"
+    ],
+    "en/guides/minecraft/world-merge": [
+      "merge-terrain-from-two-independent-saves-experimental",
+      "prepare-both-sides",
+      "choose-a-policy",
+      "resolve-conflicts-on-the-map",
+      "check-the-applied-result",
+      "hand-a-divergent-result-back-to-another-computer-1110"
+    ],
+    "zh/plugins/developing/capabilities": [
+      "能力配置与备份还原契约",
+      "discovery-与-reconciliation",
+      "发现与配置对账",
+      "filepolicyscope-与-consistency",
+      "文件策略范围与一致性",
+      "restorecheckout-与-merge",
+      "还原与分支操作",
+      "普通还原暂存",
+      "单次强保留服务选项",
+      "普通还原的保留",
+      "地图与领域合并"
+    ],
+    "en/plugins/developing/capabilities": [
+      "capabilities-configuration-and-operation-contracts",
+      "discovery-and-reconciliation",
+      "file-policy-scope-and-consistency",
+      "restore-checkout-and-merge",
+      "restore-and-branch-operations",
+      "ordinary-restore-staging",
+      "one-shot-preservation-service-options",
+      "preservation-during-ordinary-restore",
+      "maps-and-domain-merging"
+    ],
+    "zh/plugins/developing/artifacts": [
+      "制品转换物化与版本元数据",
+      "转换事务",
+      "声明与转换",
+      "增量输入",
+      "还原物化",
+      "还原物化与文件视图",
+      "完成观察",
+      "两种元数据",
+      "完成观察与元数据",
+      "验证建议",
+      "验证"
+    ],
+    "en/plugins/developing/artifacts": [
+      "artifact-transformation-materialization-and-version-metadata",
+      "transform-transactions",
+      "declarations-and-transformation",
+      "incremental-input",
+      "restore-materialization",
+      "materialization-and-file-views",
+      "completion-observation",
+      "two-metadata-contracts",
+      "completion-observation-and-metadata",
+      "verification",
+      "validation"
+    ],
+    "zh/plugins/developing/migration-v2-v3": [
+      "职责迁移表",
+      "用户升级",
+      "故障处理"
+    ],
+    "en/plugins/developing/migration-v2-v3": [
+      "responsibility-mapping",
+      "user-upgrades",
+      "recovery"
+    ],
+    "zh/architecture/development": [
+      "构建与测试",
+      "packaging",
+      "安装载荷",
+      "performance",
+      "性能比较",
+      "文档与贡献"
+    ],
+    "en/architecture/development": [
+      "build-and-test",
+      "packaging",
+      "installer-payloads",
+      "performance",
+      "performance-comparison",
+      "documentation-and-contributions"
+    ],
+    "zh/architecture/releasing": [
+      "发布顺序与版本",
+      "1-准备各仓库并提交源码",
+      "2-验证并发布-nuget",
+      "默认分支自动发布",
+      "已授权的人工发布",
+      "3-冻结公开-sdk",
+      "4-构建测试和打包插件",
+      "5-发布插件并冻结-host-内置副本",
+      "6-验证并发布-folderrewind",
+      "7-catalog网站和发布后检查",
+      "catalog-日常维护",
+      "网站与公开资产"
+    ],
+    "en/architecture/releasing": [
+      "release-order-and-versions",
+      "1-prepare-repositories-and-commit-sources",
+      "2-verify-and-publish-nuget",
+      "automated-default-branch-publication",
+      "authorized-manual-publication",
+      "3-freeze-the-public-sdk",
+      "4-build-test-and-package-the-plugin",
+      "5-publish-the-plugin-and-freeze-the-host-copy",
+      "6-verify-and-publish-folderrewind",
+      "7-catalog-website-and-post-release-checks",
+      "routine-catalog-maintenance",
+      "website-and-public-assets"
+    ],
+    "zh/support": [
+      "公开赞助者"
+    ],
+    "en/support": [
+      "public-sponsors"
+    ],
+    "zh/getting-started/v1-9-upgrade": [
+      "19-升级迁移与恢复",
+      "升级前准备",
+      "检查配置与插件",
+      "193-旧历史接管报告",
+      "验证后恢复日常任务",
+      "需要回退时"
+    ],
+    "en/getting-started/v1-9-upgrade": [
+      "upgrading-to-19-migration-and-recovery",
+      "before-upgrading",
+      "check-configuration-and-plugins",
+      "193-legacy-takeover-report",
+      "resume-regular-tasks-after-verification",
+      "rolling-back"
     ]
   },
   "previousPreparationBaseline": {
@@ -1772,7 +2802,23 @@
     "latestPluginRelease": "v1.9.5"
   },
   "exampleApi": "3.17",
-  "publicPluginApi": "3.17",
-  "bundledPlugin": "1.10.0",
-  "bundledPluginSha256": "acf63fba0e58b6cf03a91e9c637e488de879fa414dde6b7aa2f531a5cf0d701f"
+  "publicPluginApi": "3.25",
+  "bundledPlugin": "1.11.5",
+  "bundledPluginSha256": "349e563dde71704a7082c342a5108605cc494346e5fa6be7db2f0ee32635805b",
+  "previous110": {
+    "hostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
+    "hostProjectVersion": "1.10.0.0",
+    "plugin": "1.10.0",
+    "pluginSha256": "57795c25ea71a460f686419983d91a2f5f45eb7a48e31eab40261a8198d6df0d",
+    "bundledPluginSha256": "acf63fba0e58b6cf03a91e9c637e488de879fa414dde6b7aa2f531a5cf0d701f",
+    "api": "3.17",
+    "sdk": "3.17.0"
+  },
+  "exampleSdk": "3.17.0",
+  "textPlugin": {
+    "version": "0.3.0",
+    "tag": "v0.3.0",
+    "api": "3.28",
+    "sha256": "7c6d646c39bf5a443d8d84c1c86aef8618d5f787e9fde95db0b9ce0ea7e3d5ce"
+  }
 }

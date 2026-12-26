@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "服务编排与核心职责"
 description: "按子系统查找配置、捕获、历史、合并、云恢复、通知与插件服务，理解输入准备、事务提交和界面结果的协作。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 服务编排与核心职责
@@ -35,3 +35,7 @@ reviewed_baseline: "1.10-api3.17"
 云连接、历史同步和载荷传输分别管理结果。取消与诊断沿操作上下文传至 ViewModel，最终结果进入任务、日志与通知中心。
 
 查找具体实现时，按项目与功能目录查看 partial 文件。整体依赖见[架构总览](/docs/architecture/)。
+
+## 从云端恢复到新位置
+
+[`CloudSetupViewModel`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind/ViewModels/Cloud/CloudSetupViewModel.cs#L830) 先请求预览，用户确认后将版本、所选副本表示和新目录传给 `CloudReadOnlyRecoveryService.RestoreToNewLocationAsync`。Host 准备连接、缓存和禁止写入的目录列表，由 Core 的 `HistorySharedVersionExportService.ExportAsync` 导出。服务区分身份验证、权限和历史校验错误，ViewModel 对错误信息脱敏后显示任务状态。参见[云恢复操作与排错](/docs/guides/cloud-recovery)。

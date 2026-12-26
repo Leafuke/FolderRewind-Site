@@ -2,7 +2,7 @@
 sidebar_position: 2
 title: "Minecraft 快速开始"
 description: "启用内置 MineRewind，自动发现或手选 Java 与 Bedrock 世界，检查来源与备份位置，完成第一次备份、还原和地图浏览。"
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft 快速开始
@@ -12,13 +12,11 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 1. 启用 MineRewind
 
-想在 Java 版 Minecraft 里输入指令备份世界，可以直接使用 FolderRewind 的入门预设。
+用一份测试存档练习。**离线 Java 或基岩版**先关闭游戏，在[插件中心](../../plugins/using-plugins.md)启用内置 MineRewind，再从第 2 步开始。**想在 Java 版聊天中备份**，先完成下面的预设。
 
 1. 在托管世界的 Windows 电脑上打开「设置 → 预设」，展开「入门预设」，点击「Minecraft 入门预设」中的「一键安装」。
 2. 预设会启用内置的 MineRewind，并连接电脑上已有的 KnotLink 服务。如果预设找不到兼容的服务，就会提示你下载并打开 KnotLink 安装器。按安装器的提示完成安装后，预设会连接服务。
 3. 查看预设列出的各步结果。准备就绪后，继续在首页创建备份项目。游戏里的指令由 MineBackup-Mod 提供，创建项目后再安装对应的模组 JAR。[模组安装与首次备份](./minebackup-mod.md)
-
-只打算在退出游戏后备份存档时，可以直接在「设置」的插件管理中启用内置 MineRewind。[插件管理与独立更新](../../plugins/using-plugins.md)
 
 <span id="步骤-2扫描-minecraft" />
 <span id="发现实例" />
@@ -39,9 +37,13 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 3. 保存与还原
 
-装好模组后，打开 Java 世界并执行 `/mb status`，查看刚才创建的项目。输入 `/mb backup 第一次备份`，等聊天显示成功后，用 `/mb list backups` 按备注找到这条记录。要从桌面试一次还原，可以退出游戏，创建一份 Full 备份，再从历史中将该版本恢复到测试目录。
+| 选择的方式 | 这样检查第一份备份 |
+| --- | --- |
+| Java 联动 · 版本备份 | 装好模组，打开测试世界，用 `/mb status` 核对项目。输入 `/mb backup 第一次备份`，等待成功，再用 `/mb list backups` 按备注找记录。按[方块练习](./minebackup-mod.md#restore-world)验证还原。 |
+| 文件夹副本 | 从桌面手动备份，完成后选「打开副本」，检查世界目录和 `level.dat`。副本更新同一目录，没有按日期排列的版本列表。在线更新见[热备份](./hot-backup.md)。 |
+| 离线 Java 或基岩版 · 版本备份 | 保持游戏关闭，在桌面创建一份 Full 备份。在历史中按时间找到它，用「分享此版本」导出到独立目录。将导出的世界副本放入兼容的测试实例，检查建筑与玩家位置。 |
 
-Java 世界可以继续打开[地图预览](/docs/guides/minecraft/world-preview)，浏览维度和玩家位置。Bedrock 操作前保持游戏关闭，使用普通文件备份与还原。
+不要覆盖日常使用的存档。Java 世界还可以打开[地图预览](./world-preview.md)。完成练习并配置好云端后，再尝试[双机接力](#两台电脑轮流玩同一个-java-世界1110)。
 
 <span id="下一步" />
 <span id="推荐设置" />

@@ -1,7 +1,7 @@
 ---
 title: "升级与数据迁移"
 description: "旧版升级内容已整合到数据迁移指南，继续查看配置与历史导入、旧备份接管、路径检查和测试还原步骤。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 unlisted: true
 ---
 
@@ -10,9 +10,9 @@ unlisted: true
 import {Redirect} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 
-<Redirect to={useBaseUrl('/docs/guides/data-migration') + '#legacy-upgrade'} />
+<Redirect to={useBaseUrl('/docs/guides/data-migration') + '#upgrade'} />
 
-升级步骤已整合到[数据迁移指南](/docs/guides/data-migration#legacy-upgrade)。
+升级步骤已整合到[数据迁移指南](/docs/guides/data-migration#upgrade)。
 
 <span id="19-升级迁移与恢复" />
 <span id="升级前准备" />

@@ -28,6 +28,7 @@
   ],
   "requestedHostServices": [
     "backupRequest",
+    "configQuery",
     "logging"
   ],
   "capabilities": [

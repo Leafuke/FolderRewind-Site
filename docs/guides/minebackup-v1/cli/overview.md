@@ -2,6 +2,7 @@
 sidebar_position: 1
 title: CLI 与服务器模式概览
 description: MineBackup 无界面 CLI 的定位、与 GUI 的关系、服务器适用场景和学习路线
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # CLI 与服务器模式概览
@@ -10,13 +11,20 @@ description: MineBackup 无界面 CLI 的定位、与 GUI 的关系、服务器�
 
 ## CLI 是什么？
 
-`minebackup-cli` 是一个可独立部署的命令行程序。它可以从空 Profile 生成 Manifest，执行配置校验、环境诊断、一次性 Backup、History 查询、Verify，以及 Restore dry-run。它不弹窗、不要求图形桌面，也不会把 SSH 或服务器账户交给 GUI。
-
-一次性命令不要求先启动常驻服务，例如：
+MineBackup 1.17.0 的 CLI 可在没有图形桌面的机器上运行。首次部署请先按[快速开始](./quick-start.md)建立配置档。已有配置时，可以直接在 Bash 中输入配置档绝对路径，按返回结果依次输入 `configId` 和世界相对路径 `path`。
 
 ```bash
-minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world world
+read -r -p 'Profile path: ' PROFILE
+minebackup-cli --data-dir "$PROFILE" --json config list
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
+```
+
+核对来源和备份目录，确认世界已经关闭，执行一次备份。无需启动常驻进程。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json backup --config "$CONFIG" --world "$WORLD"
 ```
 
 ## CLI 与 GUI 是什么关系？

@@ -1,17 +1,19 @@
 ---
 sidebar_position: 3
 title: "Plugin API reference"
-description: "Reference the public 3.17.0 SDK lifecycle, nineteen capabilities, typed filters, spatial preview and comparison, semantic merging and Host services."
-reviewed_baseline: "1.10-api3.17"
+description: "Compare SDK 3.17.0 and 3.28.0, look up 23 plugin capabilities and manifest service names and implement lifecycle, standalone tools and merge contracts."
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Plugin API reference
 
 <span id="plugin-api-39-reference" />
 
-FolderRewind 1.10.0 supports **Plugin API 3.17**. The public NuGet package is **FolderRewind.Plugin.Abstractions 3.17.0**, targeting `net10.0`. API 3.x retains assembly identity `3.0.0.0`.
+FolderRewind 1.11.5 supports **Plugin API 3.28**. Use [FolderRewind.Plugin.Abstractions 3.28.0](https://www.nuget.org/packages/FolderRewind.Plugin.Abstractions/3.28.0) and `net10.0`. API 3.x shares assembly identity `3.0.0.0`.
 
 A plugin is compatible when its API major matches and its requested minor is no newer than the Host's. Application, plugin product and SDK package versions each serve their own release and compatibility purpose.
+
+Both examples pin [SDK 3.17.0](https://www.nuget.org/packages/FolderRewind.Plugin.Abstractions/3.17.0) for comparison on 1.10.0 and 1.11.5. MineRewind 1.11.5 requires API 3.25. TextRewind 0.3.0 requires API 3.28. To adopt a new contract, update your package reference, `pluginApi`, `capabilities` and service declarations. Test on your minimum and current Host versions.
 
 <span id="core-interface-and-lifecycle" />
 <span id="knotlink-and-hotkeys" />
@@ -38,6 +40,8 @@ The Host validates registrations and state patches, commits atomically and then 
 
 ## All capabilities
 
+### The 19 capabilities in API 3.17
+
 | Interface | Capability name | Responsibility |
 | --- | --- | --- |
 | `IDiscoveryCapability` | `Discovery` | Candidates and configuration drafts |
@@ -62,6 +66,17 @@ The Host validates registrations and state patches, commits atomically and then 
 
 Manifest capability strings use camelCase, such as `spatialComparison` and `mergeProvider`. `IDiscoveryDefinitionCatalog`, `IKnotLinkTargetResolver` and `IArtifactFileViewProvider` extend their corresponding capability implementations.
 
+### Four additional capabilities available in API 3.28
+
+| Interface | Capability | Manifest value and purpose |
+| --- | --- | --- |
+| [`IBackupRunCoordinationCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/BackupRunCoordination.cs) | `BackupRunCoordination` | `backupRunCoordination` Coordinate multiple sources in one run |
+| [`IStoppedSourceProtectionCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StoppedSourceProtection.cs) | `StoppedSourceProtection` | `stoppedSourceProtection` Keep a stopped source closed during protected work |
+| [`IStandaloneSpatialTransferCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StandaloneSpatialTransfer.cs) | `StandaloneSpatialTransfer` | `standaloneSpatialTransfer` Plan, build and verify terrain transfer between two worlds |
+| [`IFileComparisonCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/FileComparison.cs) | `FileComparison` | `fileComparison` Compare bounded inputs for a selected file |
+
+Declare providers and compatible project kinds in `fileComparisonProviders`. A registered comparison provider can implement [`IStandaloneTextTools`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StandaloneTextTools.cs) for [standalone text tools](/docs/plugins/textrewind) without another capability registration. The Host selects files, traverses folders and exports results.
+
 <span id="identities-and-snapshots" />
 <span id="host-services" />
 
@@ -69,7 +84,20 @@ Manifest capability strings use camelCase, such as `spatialComparison` and `merg
 
 Use `PluginId` for products, `ConfigKindRef` for domain kinds, `DiscoveryProviderId` for discovery providers and `StateOwnerId` for state owners. Names serve display; stable IDs serve routing and persistence.
 
-`IPluginHostServices` exposes Configs, Backups, Restores, History, Notifications, KnotLink, DataStore, TemporaryStorage and Logger. Declare required services in `requestedHostServices`. Operation contexts provide scoped Artifact read and staging services.
+In `requestedHostServices` use the camelCase names from the [manifest contract](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/Manifest.cs). To query projects, start a backup and log a message, request `configQuery`, `backupRequest` and `logging`.
+
+| Access point | Manifest string |
+| --- | --- |
+| `IPluginHostServices.Configs` | `configQuery` |
+| `IPluginHostServices.Backups` | `backupRequest` |
+| `IPluginHostServices.Restores` | `restoreRequest` |
+| `IPluginHostServices.History` | `historyQuery` |
+| `IPluginHostServices.Notifications` | `notification` |
+| `IPluginHostServices.KnotLink` | `knotLink` |
+| `IPluginHostServices.DataStore` | `dataStore` |
+| `IPluginHostServices.TemporaryStorage` | `temporaryStorage` |
+| `IPluginHostServices.Logger` | `logging` |
+| Only in the corresponding artifact operation context | `artifactRead`, `artifactTransformStaging`, `restoreMaterializationWorkspace` |
 
 Plugins execute in-process with the current user's permissions. Choose trusted code; service declarations describe and gate formal Host API access.
 

@@ -31,7 +31,7 @@ const cards: EcosystemCard[] = [
     ),
     audience: (
       <Translate id="minecraft.ecosystem.minebackupMod.audience">
-        Fabric / Forge / NeoForge 模组化服务端
+        单机、LAN 房主与模组专服
       </Translate>
     ),
     link: '/docs/guides/minecraft/minebackup-mod',
@@ -42,7 +42,7 @@ const cards: EcosystemCard[] = [
     title: <Translate id="minecraft.ecosystem.minebackupPlugin.title">MineBackupPlugin</Translate>,
     description: (
       <Translate id="minecraft.ecosystem.minebackupPlugin.description">
-        Spigot/Paper 服务端联动插件，使用 Sidecar 安全交接世界还原。
+        了解 Spigot/Paper 停服备份方法和支持联动 v3 的开发版插件。
       </Translate>
     ),
     audience: (
@@ -58,12 +58,12 @@ const cards: EcosystemCard[] = [
     title: <Translate id="minecraft.ecosystem.deathRewind.title">Death Rewind（死亡回溯）</Translate>,
     description: (
       <Translate id="minecraft.ecosystem.deathRewind.description">
-        定时创建检查点，在单人死亡界面一键回到最新归档。
+        定时创建检查点，房主可从死亡界面请求回到最新备份。
       </Translate>
     ),
     audience: (
       <Translate id="minecraft.ecosystem.deathRewind.audience">
-        Fabric 单人世界 / LAN 房主
+        单机与 LAN 房主，按加载器选包
       </Translate>
     ),
     link: '/docs/guides/minecraft/death-rewind',
@@ -74,12 +74,12 @@ const cards: EcosystemCard[] = [
     title: <Translate id="minecraft.ecosystem.jea.title">Just Enough Accidents（险兆备份）</Translate>,
     description: (
       <Translate id="minecraft.ecosystem.jea.description">
-        检测高风险状态，并为事故现场创建可回溯的世界快照。
+        检测到险兆时请求世界快照，快照可能已经包含伤害。
       </Translate>
     ),
     audience: (
       <Translate id="minecraft.ecosystem.jea.audience">
-        Fabric / NeoForge / Forge 单人或 LAN 世界
+        单机、LAN 房主及部分 Fabric 专服
       </Translate>
     ),
     link: '/docs/guides/minecraft/just-enough-accidents',

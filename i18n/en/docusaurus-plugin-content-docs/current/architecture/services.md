@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "Service orchestration and responsibilities"
 description: "Locate configuration, capture, history, merging, cloud recovery, notifications and plugin services and follow preparation, commits and UI results."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Service orchestration and responsibilities
@@ -36,3 +36,7 @@ Restore assesses, materializes and verifies before the Host transaction changes 
 Connections, history sync and payload transfers track outcomes separately. Operation contexts carry cancellation and diagnostics to ViewModels. Final results appear in Tasks, logs and the notification center.
 
 Locate concrete partial files by project and feature directory. See the [architecture overview](/docs/architecture/) for dependencies.
+
+## Recover from the cloud to a new location
+
+[`CloudSetupViewModel`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind/ViewModels/Cloud/CloudSetupViewModel.cs#L830) requests a preview. After confirmation it passes the version, selected representation and new directory to `CloudReadOnlyRecoveryService.RestoreToNewLocationAsync`. The Host prepares the connection, cache and protected directories. Core exports through `HistorySharedVersionExportService.ExportAsync`. The service distinguishes authentication, permission and history verification failures. The ViewModel redacts details before displaying the task error. See [cloud recovery and troubleshooting](/docs/guides/cloud-recovery).

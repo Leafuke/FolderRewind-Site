@@ -1,7 +1,7 @@
 ---
 title: Just Enough Accidents
 description: Detect Minecraft hazards, create MineBackup incident snapshots, and manage safe anchors on Fabric 26.2 and Fabric 26.4
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Just Enough Accidents
@@ -12,7 +12,17 @@ JEA saves the incident state at detection time. Low-health or totem snapshots ma
 
 ## Support and prerequisites
 
-This guide covers `0.4.0`. Fabric 26.4 requires the matching **MineBackup-Mod 4.0.1** or later, Fabric Loader 0.20.1 or later, and Fabric API 0.169.3+26.4 or a later 26.4 build. The other targets require the matching **MineBackup-Mod 4.0.0** or later, plus Fabric API on Fabric. Bind a world in MineBackup or configure FolderRewind with MineRewind. All five maintained targets support incident snapshots in singleplayer and on the LAN host. Fabric 26.2 and Fabric 26.4 also support dedicated servers and safe anchors. [Downloads and requirements](https://github.com/Leafuke/JustEnoughAccidents/releases)
+All five builds of [JEA 0.4.0](https://github.com/Leafuke/JustEnoughAccidents/releases/tag/v0.4.0) support singleplayer and LAN hosts. Create a versioned backup and install JEA with the [matching base mod](./minebackup-mod.md).
+
+| Game and loader | Requirements | Dedicated servers and safe anchors |
+| --- | --- | --- |
+| Fabric 26.1–26.1.2 | Java 25, Loader 0.18.4+, Fabric API | No |
+| Fabric 26.2 | Java 25, Loader 0.19.3+, Fabric API | Yes |
+| Fabric 26.4 | Java 25, Loader 0.20.1+, Fabric API 0.169.3+26.4 or later for 26.4 | Yes |
+| NeoForge 1.21–1.21.8 | Java 21, NeoForge 21.0.167+ | No |
+| Forge 1.20–1.20.4 | Java 17, Forge 46+ | No |
+
+FolderRewind 1.11.5 needs MineBackup-Mod 4.0.2 or later. For Forge 1.20.2–1.20.4 use the historical combination in the base mod guide.
 
 ## Initial detectors
 

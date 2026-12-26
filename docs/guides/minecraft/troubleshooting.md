@@ -2,7 +2,7 @@
 sidebar_position: 20
 title: "Minecraft 故障排查"
 description: "检查 MineRewind、存档路径、游戏协调与归档依赖，定位地图、区域备份、玩家保留和世界合并的问题，并收集有效日志。"
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft 故障排查
@@ -29,20 +29,23 @@ reviewed_baseline: "development-1.11-api3.25"
 <span id="先检查链路" />
 <span id="诊断与恢复" />
 <span id="未找到存档或版别不符" />
+<span id="检查游戏联动" />
 
-## 检查游戏联动
+## 检查游戏联动 {/* #game-link */}
 
 | 游戏中看到的情况 | 接下来怎么做 |
 | --- | --- |
 | 找不到 `/mb` 指令 | 确认模组装在托管世界的实例上。专用服请管理员从控制台检查，玩家的指令列表会按权限过滤。 |
-| `/mb status` 显示无法连接或协议不匹配 | 在房主或服务器上启动备份软件。FolderRewind 用户可重新打开「Minecraft 入门预设」查看 MineRewind 和 KnotLink 的安装结果。模组 4.0 需要主程序提供 Minecraft 联动 v3。 |
+| `/mb status` 显示无法连接或协议不匹配 | 在房主或服务器上启动备份软件，核对「Minecraft 入门预设」中的连接结果。FolderRewind 1.11.5 请使用[模组 4.0.2 或更新版](./minebackup-mod.md)和联动 v3。 |
 | 已连接，但找不到当前世界 | 对照启动器的游戏目录和项目的来源路径。若同名世界来自两个实例，请选中这次打开的那个世界。 |
 | 每次开服后，第一次备份都要选项目 | 用 `/mb status` 查看候选键，再运行 `/mb status fix <候选键>` 固定该世界的项目。 |
 | 专服还原显示 `UNCERTAIN` | 保持离线，在备份软件里按原任务编号核对磁盘结果，确认世界可以重新打开后再启动。[专服配置与恢复](./minebackup-mod.md#server-restore) |
 
-外部工具可以通过 KnotLink 参数化接口（v2）的 `GET_CAPABILITIES` 查询命令，用 `LIST_BACKUPS` 检查目标。动态文件名须按百分号编码，用 `request_id` 查找原请求的结果。[外部工具联调示例](./knotlink-mod.md)
+外部面板先用参数化接口 v2 的 `GET_CAPABILITIES` 和 `LIST_VERSIONS` 做只读检查。当前世界的写操作要使用 Minecraft 联动 v3。按 `operationId` 查询原任务，避免重复提交。[两种接口的区别](./knotlink-mod.md)
 
-Java、Bedrock 和普通目录使用相应流程。Bedrock 先关闭游戏，再执行完整文件备份；Java 的地图、玩家 NBT 和热协调由 MineRewind 提供。
+### 保存警告、降级或失败 {/* #capture-check */}
+
+检查 `session.lock` 占用提示和保存回执，保留上次可用的备份。若显示未绑定或协议不符，先核对实例路径与模组版本。若读取超时或降级，等任务结束，保存并正常退出世界，再从桌面做一次完整备份。在测试副本中检查刚改过的建筑和玩家位置。不要手动删除锁文件。基岩版始终在关闭游戏后备份。
 
 <span id="仍未解决" />
 <span id="现象-4指定备份还原失败" />
@@ -52,8 +55,8 @@ Java、Bedrock 和普通目录使用相应流程。Bedrock 先关闭游戏，再
 
 ## 处理恢复与反馈
 
-出现需要恢复的结果时，保留原始文件和日志，按应用诊断完成恢复。复现问题时记录应用、插件、游戏组件版本、时间、目标路径、操作步骤和实际结果。
+**留在本机。** 保存原始世界、完整路径、任务编号、游戏和应用日志。还原结果不明时保持离线，在备份软件中核实原任务已还原还是已回滚。
 
-地图问题附上维度、坐标与区块状态；合并问题附上所选策略与冲突项。游戏加载失败时同时保存游戏错误日志，便于定位具体数据。
+**公开反馈。** 提供系统、应用、插件、加载器和模组版本、时间、复现步骤、预期与实际结果。地图问题补充维度和区块状态，合并问题补充策略与冲突类型。只摘出必要报错，隐藏用户名、路径、服务器地址、令牌和玩家信息。
 
 相关指南：[热备份](/docs/guides/minecraft/hot-backup)、[热还原](/docs/guides/minecraft/hot-restore)、[地图](/docs/guides/minecraft/world-preview)、[世界合并](/docs/guides/minecraft/world-merge)。

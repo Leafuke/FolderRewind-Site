@@ -2,12 +2,14 @@
 sidebar_position: 20
 title: "Migrating v2 plugins to v3 and recovering failures"
 description: "Move legacy v2 plugin responsibilities to independent API 3 contracts and redesign activation, discovery, settings, backup and restore."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Migrating v2 plugins to v3 and recovering failures
 
-Move legacy v2 plugin responsibilities to independent API 3 contracts and redesign activation, discovery, settings, backup and restore.
+| Recovering existing data | Maintaining a plugin |
+| --- | --- |
+| Copy configuration, history, archives and private plugin data. Follow the [migration guide](/docs/guides/data-migration), then verify the updated plugin and its source in Plugin center. | Preserve the identity mapping and test fixtures. Start from a [minimal project](/docs/plugins/developing/quick-start), replace each legacy interface using the table below and verify restores on a copy. |
 
 Plugin System v3 is a clean break: old v2 code is not loaded. One-time user-data migration is not runtime compatibility. Back up config, plugin data and archives; authors reimplement against the independent SDK.
 

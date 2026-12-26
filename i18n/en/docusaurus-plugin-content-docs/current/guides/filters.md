@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: "Source scope, filters and restore preservation"
 description: "Filter files, folders or both, check source scope in the effective file preview, and choose a restore whitelist or one-time preservation."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Source scope, filters and restore preservation
@@ -45,7 +45,7 @@ Each rule targets files, folders or both. Matching a folder applies the rule to 
 | `logs/**` | Files | Exclude matching files beneath logs |
 | `cache` | Both | Exclude a matching file, or a matching folder and its descendants |
 
-Name-only rules match names. Rules containing a path are relative to the source root. `*` matches within one path segment, `**` can cross directories and `?` matches one character. For a regular expression, enable the regular-expression option and use the `regex:` prefix and check the effective file preview.
+Name-only rules match names. Rules containing a path are relative to the source root. `*` matches within one path segment, `**` can cross directories and `?` matches one character. For a regular expression, enable the regular-expression option, prefix the pattern with `regex:` and inspect the effective file preview.
 
 Blacklists exclude matches; whitelists include matches. Existing legacy rules keep their original matching behavior. Preview the result again after editing a rule or changing its target.
 
@@ -60,7 +60,17 @@ A restore whitelist preserves matching current paths during Clean's cleanup stag
 <span id="verify" />
 <span id="one-shot-file-and-directory-preservation" />
 
+| Current file in scope | Restore whitelist during Clean | One-time preservation |
+| --- | --- | --- |
+| Edited since the backup | Backup contents replace it | Keep current contents |
+| Added after the backup | Keep it | Keep it |
+| Deleted after the backup | Recreate it from the archive | Leave it deleted |
+
+The table assumes the rule matches that path. In the desktop app, [export the version first](/docs/guides/history-timeline#one-file) to compare files without overwriting the current folder.
+
 ## One-time file and directory preservation {/* #restore-preserve-paths */}
+
+For an ordinary folder, use [KnotLink](/docs/plugins/knotlink-commands) or the [plugin SDK](/docs/plugins/developing/capabilities). The desktop dialog does not have a selector for this option. Minecraft game requests follow [the game integration workflow](/docs/guides/minecraft/hot-restore).
 
 KnotLink's `restore_preserve_paths` and the SDK's `RestoreRequestOptions.RestorePreservePaths` let you select files or folders whose current state takes priority for one ordinary restore.
 

@@ -2,10 +2,14 @@
 sidebar_position: 4
 title: "Encrypted backups and passwords"
 description: "Set an encryption password, understand Windows-local password storage, prepare passwords and complete archives for migration and test recovery."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Encrypted backups and passwords
+
+:::warning[What the password covers]
+The project password protects encrypted backup archives. For off-device storage, [upload a backup version](/docs/guides/cloud-archive). **Upload current folder** sends original files, even if the app asks for the project password. Anyone who can read that cloud directory can open them. A [folder copy](/docs/guides/backup-modes#folder-copy) also stores ordinary files. [Check what an upload will replace](/docs/guides/cloud-archive#current-folder).
+:::
 
 <span id="encryption-and-recovery-material" />
 

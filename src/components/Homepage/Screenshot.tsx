@@ -9,7 +9,7 @@ export default function Screenshot({scene, hero = false}: {scene: ScreenshotScen
   const copy = useHomepageCopy();
   const locale = i18n.currentLocale === 'en' ? 'en' : 'zh';
   const alt = copy[`${scene}Alt`];
-  const version = scene === 'merge' || scene === 'map' ? copy.newImageVersion : copy.imageVersion;
+  const version = scene === 'restore' ? copy.restoreImageVersion : scene === 'merge' || scene === 'map' ? copy.newImageVersion : copy.imageVersion;
   // Native lazy loading skips the display:none variant. CSS already knows the
   // persisted theme before hydration, including overrides of the OS preference.
   return (['light', 'dark'] as const).map(theme => {

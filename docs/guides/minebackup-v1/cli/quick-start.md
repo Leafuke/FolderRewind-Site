@@ -2,16 +2,16 @@
 sidebar_position: 2
 title: 5 分钟快速开始：从零完成第一次服务器备份
 description: 使用 MineBackup CLI 按照 Manifest、备份、历史、校验到还原演练完成服务器首次配置
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 5 分钟快速开始：从零完成第一次服务器备份
 
-本页只追求一个结果：在不启动 GUI 的情况下完成
-**Profile → doctor → Backup → History → Verify → Restore dry-run**。Job、IPC、rclone 和 KnotLink 请等基础闭环成功后再配置。
+用 MineBackup 1.17.0 给一个**已关闭的测试世界**做首次备份。请使用独立配置档、测试存档副本和空备份目录。保持服务器关闭，暂停写入该世界的任务。下面的校验和还原预演都使用同一份归档，练习结束前不会把内容写回世界。
 
 ## Step 1：安装 CLI
 
-从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 获取与你的平台匹配的资产。Windows 使用 `MineBackup-CLI-<version>-windows-x64.zip`；Linux 使用 portable `.tar.gz` 或 `minebackup-cli_<version>_amd64.deb`。macOS 当前只有 CLI-only 构建验证，没有正式 CLI release asset。
+按[平台表](../platform-support.md)下载并校验 Windows 或 Linux 的 CLI 包。下文使用 Bash。Windows 用户可参照 [PowerShell 示例](./windows-task-scheduler.md)设置变量，输入每条命令时请将续行合并为一行。
 
 在 shell 中设置配置档的绝对路径：
 
@@ -26,7 +26,7 @@ $CLI = 'C:\Program Files\MineBackup CLI\minebackup-cli.exe'
 $profileRoot = 'D:\MineBackup\server-profile'
 ```
 
-以下 shell 示例假定 `minebackup-cli` 已加入 PATH。在 PowerShell 中可用 `& $CLI` 调用程序，用 `$profileRoot` 作为 `--data-dir` 的值。
+下文的 Bash 示例假设 `minebackup-cli` 位于 PATH。使用 PowerShell 时，把命令开头换成 `& $CLI`，把 `"$PROFILE"` 换成 `$profileRoot`。不要将 Bash 的 `read` 或行末反斜杠复制到 PowerShell，文末有对应练习。
 
 ## Step 2：选择 Profile
 
@@ -50,10 +50,12 @@ tools/
 minebackup-cli --json profile init --output server.json
 ```
 
-接下来有两种方式：
+先核对压缩工具。1.17.0 的 Windows CLI 压缩包没有附带 7-Zip 可执行文件。如果 CLI 找不到它，请把 `configs[].archive.tool` 填成本机 7-Zip 可执行文件的绝对路径，重新验证并运行 `doctor`。
 
-- **方式 A：手动编辑**，保留模板字段和 UUID，只修改实际路径与策略。
-- **方式 B：让 AI 帮你填写**，复制[使用 AI 生成配置](/docs/guides/minebackup-v1/cli/ai-assisted-config)中的提示词；AI 只是可选助手，不能代替 CLI 验证。
+可按以下方式编辑清单。
+
+- **手动填写**。参考[单世界示例](./profile-manifest.md#one-world)，保留自己的 UUID。修改 `worlds[].path` 后也要修改引用它的作业中的 `worldPath`。
+- **请助手解释字段**。先在本机保留原件，只分享[脱敏片段](./ai-assisted-config.md)。真实路径只在本机填写。
 
 ## Step 4：按顺序验证并应用
 
@@ -92,7 +94,7 @@ minebackup-cli --data-dir "$PROFILE" --json \
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
-`profile apply` 成功不意味着世界、权限或工具一定已经可用；`doctor` 才负责检查存档路径、备份根写入、7-Zip 能力、世界占用和冷还原状态。
+在 `data.paths` 找到正确的配置和世界。确认 `saveRootReady`、`backupRootWritable` 以及该世界的 `exists` 和 `coldRestoreReady` 都是 `true`，7-Zip 检查通过。即使命令成功，占用也可能只显示为警告。看到 `occupied: true` 或 `coldRestoreReady: false` 时，先保存并退出游戏、正常停服，再运行 `doctor`。条件仍不满足时[停止并排查](./troubleshooting.md)。
 
 ## Step 6：查 Config 和 World，再执行第一次 Backup
 
@@ -100,21 +102,17 @@ minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-# 将上一条命令输出中的 configId 填到下面，再查询世界。
-CONFIG='11111111-1111-4111-8111-111111111111'
+read -r -p 'configId: ' CONFIG
 minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
 ```
 
-然后执行一次备份：
+按提示输入 `config list` 返回的 `configId` 和 `world list` 中对应世界的 `path`，例如 `world`。后者相对于 `saveRoot`。确认 `exists` 为 `true` 且世界正确后再备份。
 
 ```bash
-# 填写 world list 返回的相对路径。
-WORLD=world
 minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config "$CONFIG" --world "$WORLD"
+  --config "$CONFIG" --world "$WORLD" --comment "first-test"
 ```
-
-`<relative-world-path>` 是 Manifest 中相对于 `saveRoot` 的路径，例如 `world`，不是世界的显示名称，也不是绝对路径。
 
 ## Step 7：确认 History
 
@@ -123,28 +121,39 @@ minebackup-cli --data-dir "$PROFILE" --json history list \
   --config "$CONFIG" --world "$WORLD"
 ```
 
-确认本地 History 已经写入，并且记录对应的归档文件确实存在。
+在 `data.history` 中按时间和备注 `first-test` 找到本次记录，确认本地文件存在。保存其 `backupFile` 原始文件名，包含扩展名。若只看到旧记录，请先查备份结果。
 
 ## Step 8：Verify
 
+输入选定记录的 `backupFile`，此后保持同一终端和变量。
+
 ```bash
+read -r -p 'backupFile: ' ARCHIVE
 minebackup-cli --data-dir "$PROFILE" --json verify \
-  --config "$CONFIG" --world "$WORLD" --latest
+  --config "$CONFIG" --world "$WORLD" --backup "$ARCHIVE"
 ```
 
-`--latest` 选择的是本地 History 中归档实际存在的最新记录。Verify 成功是第一次配置闭环的重要条件，不要只看到 Backup 返回成功就跳过它。
+每次使用 `--latest` 都会重新选择本地仍有文件的最新记录。新备份或清理都可能改变结果。校验失败时先检查所需归档和元数据，切勿继续还原。
 
 ## Step 9：Restore dry-run
 
-只做恢复规划、metadata 检查和归档测试，不写入世界：
+**预演也要求世界空闲。** 保存并退出游戏、停止服务器和占用世界的程序，重新检查状态。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
+```
+
+只有目标世界的 `coldRestoreReady` 为 `true` 才继续。预演检查还原计划和归档，不替换世界目录。
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json restore \
   --config "$CONFIG" --world "$WORLD" \
-  --latest --mode clean --dry-run
+  --backup "$ARCHIVE" --mode clean --dry-run
 ```
 
-首次教程不要执行真实 restore，也不要使用 `--confirm`。`clean` 会在真实恢复时清理目标中不属于归档链的内容，因此真实操作必须另行阅读[备份、历史、校验与还原](/docs/guides/minebackup-v1/cli/backup-restore)并确认世界已停止。
+核对 `data.selectedBackup` 的文件名、`targetWorld` 的完整路径、`archiveChain` 的依赖文件和 `mode`。本例模式为 `clean`。如果归档被替换、整理改名或清单发生变化，请重新选取并校验。
+
+**首次练习到这里结束。** 不使用 `--confirm`。实际写回前，先读[还原方式与确认步骤](./backup-restore.md)。
 
 ## 完成标志
 
@@ -158,3 +167,30 @@ minebackup-cli --data-dir "$PROFILE" --json restore \
 ```
 
 如果任意命令返回错误，以 CLI 返回的 JSON、退出码和 `doctor` 输出为准；保留原始输出，不要先凭猜测修改路径或删除 Profile。
+
+## Windows 上的 PowerShell 练习 {/* #powershell */}
+
+这是第 6–9 步的替代写法。先按[计划任务中的 PowerShell 示例](./windows-task-scheduler.md)完成配置比较、应用与检查。保持测试世界关闭，确认 `coldRestoreReady=true`。每条命令单独运行，遇到错误就停下。
+
+```powershell
+& $CLI --data-dir $profileRoot --json config list
+$configId = Read-Host 'configId'
+& $CLI --data-dir $profileRoot --json world list --config $configId
+$world = Read-Host 'world path'
+```
+
+核对配置和世界路径，备份后输入对应记录的 `backupFile`。
+
+```powershell
+& $CLI --data-dir $profileRoot --json backup --config $configId --world $world --comment 'first-test'
+& $CLI --data-dir $profileRoot --json history list --config $configId --world $world
+$archive = Read-Host 'backupFile'
+& $CLI --data-dir $profileRoot --json verify --config $configId --world $world --backup $archive
+& $CLI --data-dir $profileRoot --json --no-network doctor
+```
+
+确认校验成功且世界仍然空闲，再预演同一份归档。按第 9 步核对目标、文件、依赖和模式。
+
+```powershell
+& $CLI --data-dir $profileRoot --json restore --config $configId --world $world --backup $archive --mode clean --dry-run
+```

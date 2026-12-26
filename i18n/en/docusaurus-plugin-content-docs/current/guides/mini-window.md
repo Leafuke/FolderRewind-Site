@@ -2,7 +2,7 @@
 sidebar_position: 7
 title: "Mini window"
 description: "Open a source mini window to monitor changes, add comments and run backups without keeping the main window open."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Mini window
@@ -33,4 +33,4 @@ The default `Ctrl+Alt+A` operates on the most recently activated Mini source. Ch
 
 ## Check results
 
-Review the source, comment and final task status. After changing backup modes, restore a test file to check the result. If the hotkey does nothing, check the last active window, key conflicts and source readiness. After moving between monitors, confirm the window remains visible.
+Open the task from [Notifications](/docs/guides/notifications). If it created a version, confirm the source and note in History. After changing backup modes, restore a test file to check the result. If the hotkey does nothing, check the last active window, key conflicts and source readiness. After moving between monitors, confirm the window remains visible.

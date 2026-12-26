@@ -1,16 +1,22 @@
 ---
 sidebar_position: 1
-title: "插件与 MineRewind"
-description: "了解 FolderRewind 插件能提供的领域能力，使用内置 MineRewind 保护 Minecraft 世界，并选择官方目录或本地安装扩展。"
-reviewed_baseline: "1.10-api3.17"
+title: "选择插件：MineRewind 与 TextRewind"
+description: "区分随应用提供的 MineRewind 和单独安装的 TextRewind，找到游戏存档、文本和文件夹比较工具，核对兼容版本并启用插件。"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
-# 插件与 MineRewind
+# 选择插件：MineRewind 与 TextRewind
 
 <span id="插件能做什么" />
 <span id="插件系统概述" />
 
-插件让 FolderRewind 理解更多类型的资料和游戏存档。应用负责备份项目、任务、历史、云副本和实际文件操作，插件补充发现、范围、协调、预览及合并等领域能力。
+FolderRewind 1.11.5 支持 Plugin API 3.28。请选择要求主版本 3 且次版本不超过 28 的插件。
+
+| 任务 | 插件与要求 | 启用后从哪里开始 |
+| --- | --- | --- |
+| 发现游戏存档、浏览世界地图 | 随应用提供的 MineRewind 1.11.5，API 3.25 | [创建 Minecraft 项目](/docs/guides/minecraft/quick-start) |
+| 比较两份配置、整理文本或比较文件夹 | 单独安装 TextRewind 0.3.0，API 3.28 | [工具 → 文本比较或文件夹比较](/docs/plugins/textrewind)，无需项目 |
+| 在历史中比较和合并文本 | 同一个 TextRewind 插件 | 在普通文件夹项目中打开[历史](/docs/guides/history-timeline) |
 
 [安装和管理插件](/docs/plugins/using-plugins)　[开发第一个插件](/docs/plugins/developing/quick-start)
 
@@ -36,9 +42,9 @@ FolderRewind 随附 MineRewind，帮助你发现 Minecraft 存档并创建项目
 
 ## 安装与维护
 
-在插件管理中打开官方目录，或安装来自可信作者的 `.frplugin` 文件。检查来源、版本、请求的服务和说明，启用后查看实际运行状态。
+在「设置 → 插件中心」查看「已安装」。也可以从「浏览插件」安装官方版本，或选择可信作者提供的 `.frplugin` 文件。先核对来源、版本和请求的服务，再启用。
 
-插件可以提供不同的能力组合。需要的功能及其依赖以插件说明和运行状态为准；更新、回滚与卸载步骤见[插件管理](/docs/plugins/using-plugins)。当前内置和独立发布版本见[下载页](/download)。
+如果项目使用了[实验性语义备份](/docs/guides/semantic-backup)，停用前先确认能否读取旧版本。参见[更新与卸载](/docs/plugins/using-plugins)和[下载页](/download)。
 
 <span id="成为开发者" />
 <span id="相关链接" />

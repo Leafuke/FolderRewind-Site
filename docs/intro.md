@@ -2,7 +2,7 @@
 sidebar_position: 0
 title: "快速开始"
 description: "用 FolderRewind 为重要文件夹保存可恢复的版本，从首次备份与还原开始，再探索自动化、云副本、分支合并与 Minecraft 地图。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 快速开始
@@ -26,7 +26,14 @@ import Link from '@docusaurus/Link';
   <li><Link to="/docs/getting-started/first-restore"><strong>练习还原</strong><span>修改文件，找回旧内容并核对。</span></Link></li>
 </ol>
 
-已有备份？ [查看本地历史](/docs/guides/history-timeline)　[从云端恢复到新目录](/docs/guides/cloud-recovery)
+<p className="fr-recovery-links">
+  <strong>已有备份？</strong>
+  <Link to="/docs/guides/history-timeline#one-file">只找回一个文件</Link>
+  <Link to="/docs/guides/data-migration#backup-drive">只剩备份盘</Link>
+  <Link to="/docs/guides/cloud-recovery">从云端恢复</Link>
+</p>
+
+**项目**保存备份规则。你添加的每个文件夹叫作一个**来源**。选择「版本备份」时，各来源分别保留自己的历史。
 
 ![按项目整理文件夹，从常用来源快速执行备份。](/img/docs/v1-9-6/home-zh-light-1604.webp)
 
@@ -46,5 +53,9 @@ import Link from '@docusaurus/Link';
 | 浏览 Minecraft 地形与历史变化 | [世界地图预览](/docs/guides/minecraft/world-preview)、[世界合并](/docs/guides/minecraft/world-merge) |
 | 升级、换电脑或切换安装渠道 | [数据迁移](/docs/guides/data-migration) |
 | 开发自己的扩展 | [插件开发入门](/docs/plugins/developing/quick-start) |
+| 直接比较两份文本或两个目录 | [TextRewind 工具](/docs/plugins/textrewind) |
+| 无法启动，或备份、还原失败 | [故障排查](/docs/guides/troubleshooting) · [常见问题](/docs/faq) |
 
 最新安装版本见[下载页](/download)，每次发布的变化见[更新日志](/blog)。使用一代时光机时，请从 [MineBackup 发布页](https://github.com/Leafuke/MineBackup/releases) 选择桌面版或 CLI，再按 [MineBackup 教程](/docs/guides/minebackup-v1/overview)完成第一次备份。
+
+[插件指南](/docs/plugins/overview) · [可选的赞助功能](/docs/support) · [开发版预览 · 备份方案](/docs/preview/recipes)

@@ -1,7 +1,7 @@
 ---
 title: Death Rewind（死亡回溯）
 description: 在单人世界或 LAN 房主的死亡界面，通过 Death Rewind 请求 MineBackup 恢复当前后端的最新版本
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Death Rewind（死亡回溯）
@@ -10,7 +10,16 @@ Death Rewind 通过游戏内的 **MineBackup-Mod API v2** 请求检查点，并�
 
 ## 支持范围与前置
 
-本文对应 `2.2.0`。定时检查点和死亡界面回溯适用于单人世界与 LAN 房主。维护目标为 Fabric 26.1～26.1.2、Fabric 26.2、Fabric 26.4、NeoForge 1.21～1.21.8 和 Forge 1.20～1.20.4。Fabric 26.4 需要对应目标的 **MineBackup-Mod 4.0.1** 或更新版本、Fabric Loader 0.20.1 或更新版本和 Fabric API 0.169.3+26.4 或更新的 26.4 构建。其他目标需要配套的 **MineBackup-Mod 4.0.0** 或更新版本，Fabric 目标还需要 Fabric API。[Death Rewind 发布页](https://github.com/Leafuke/DeathRewind/releases)
+[Death Rewind 2.2.0](https://github.com/Leafuke/DeathRewind/releases/tag/v2.2.0) 为单机玩家和 LAN 房主提供定时检查点与死亡界面回溯。按下表同时选择附属模组和[主模组](./minebackup-mod.md)。以下搭配以 FolderRewind 1.11.5 为准。
+
+| 游戏与加载器 | MineBackup-Mod |
+| --- | --- |
+| Fabric 26.1–26.1.2、26.2、26.4 | 4.1.0 对应版本及 Fabric API |
+| NeoForge 1.21–1.21.8 | 4.1.0 对应区间 |
+| Forge 1.20–1.20.1 | 4.1.0 |
+| Forge 1.20.2–1.20.4 | [历史版 4.0.2 的 Forge 包](https://github.com/Leafuke/MineBackup-Mod/releases/tag/v4.0.2)，该区间已停止维护 |
+
+Fabric 26.4 还需要 Loader 0.20.1+ 和 Fabric API 0.169.3+26.4 或更新的 26.4 构建。旧版组合请先在存档副本中测试，勿直接降级世界。
 
 ## 安装
 

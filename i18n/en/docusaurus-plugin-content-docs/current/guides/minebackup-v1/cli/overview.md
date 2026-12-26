@@ -2,6 +2,7 @@
 sidebar_position: 1
 title: CLI and Server Overview
 description: MineBackup headless CLI, its relationship with the GUI, use cases, and learning path
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # CLI and Server Overview
@@ -10,13 +11,20 @@ When MineBackup needs to run on a Minecraft Dedicated Server, VPS, NAS, or SSH-o
 
 ## What is the CLI?
 
-`minebackup-cli` is a separately deployable command-line program. It can create a Manifest from an empty Profile, validate configuration, diagnose the environment, run one-shot backups, inspect History, verify an archive, and plan a Restore dry-run. It does not open dialogs or require a desktop session.
-
-A one-shot command does not require the long-running service, for example:
+The MineBackup 1.17.0 CLI runs without a graphical desktop. For a new installation, [set up a profile](./quick-start.md) first. For an existing setup, enter the absolute profile path in Bash, then enter the `configId` and relative world `path` from the results.
 
 ```bash
-minebackup-cli --data-dir "$PROFILE" --json backup \
-  --config <ConfigId> --world world
+read -r -p 'Profile path: ' PROFILE
+minebackup-cli --data-dir "$PROFILE" --json config list
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
+read -r -p 'world path: ' WORLD
+```
+
+Check the source and destination folders and close the world. You can now run a one-time backup without starting a background service.
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json backup --config "$CONFIG" --world "$WORLD"
 ```
 
 ## How do CLI and GUI fit together?

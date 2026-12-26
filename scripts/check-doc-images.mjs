@@ -71,19 +71,22 @@ for (const sourceFile of sourceFiles) {
 
 const errors = [];
 // Gallery and themed MDX paths are constructed at runtime, so check their manifests too.
-const sizes = {...JSON.parse(await readFile(path.join(staticRoot, 'img/docs/v1-9-6/sizes.json'), 'utf8')),
+const sizes = {...JSON.parse(await readFile(path.join(staticRoot, 'img/docs/v1-11-5/sizes.json'), 'utf8')),
+  ...JSON.parse(await readFile(path.join(staticRoot, 'img/docs/v1-9-6/sizes.json'), 'utf8')),
   ...JSON.parse(await readFile(path.join(staticRoot, 'img/docs/v1-10-0/sizes.json'), 'utf8'))};
 const baseline = JSON.parse(await readFile(path.join(root, 'audit/baseline.json'), 'utf8'));
 let captureCount = 0;
-for (const manifestPath of ['img/homepage/manifest.json', 'img/docs/v1-9-6/manifest.json', 'img/docs/v1-10-0/manifest.json']) {
+for (const manifestPath of ['img/homepage/manifest.json', 'img/docs/v1-9-6/manifest.json', 'img/docs/v1-10-0/manifest.json', 'img/docs/v1-11-5/manifest.json']) {
   const manifest = JSON.parse(await readFile(path.join(staticRoot, manifestPath), 'utf8'));
   const records = manifest.screenshots;
   const keys = new Set();
   const homepage = manifestPath.includes('homepage');
-  const current = manifestPath.includes('v1-10-0');
-  const expectedVersion = current ? baseline.hostProjectVersion.split('.').slice(0, 3).join('.') : '1.9.6';
-  if (manifest.applicationVersion !== (homepage ? 'mixed' : expectedVersion) || manifest.bundledPluginVersion !== (current ? baseline.bundledPlugin : '1.9.8')) errors.push(`wrong capture baseline: ${manifestPath}`);
-  if (current && (manifest.hostRef !== baseline.hostRef || manifest.bundledPluginSha256 !== baseline.bundledPluginSha256)) errors.push(`wrong released binary identity: ${manifestPath}`);
+  const current = manifestPath.includes('v1-11-5');
+  const archive = manifestPath.includes('v1-10-0') ? baseline.previous110 : null;
+  const source = current ? baseline : archive;
+  const expectedVersion = source ? source.hostProjectVersion.split('.').slice(0, 3).join('.') : '1.9.6';
+  if (manifest.applicationVersion !== (homepage ? 'mixed' : expectedVersion) || manifest.bundledPluginVersion !== (current ? baseline.bundledPlugin : archive?.plugin ?? '1.9.8')) errors.push(`wrong capture baseline: ${manifestPath}`);
+  if (source && (manifest.hostRef !== source.hostRef || manifest.bundledPluginSha256 !== source.bundledPluginSha256)) errors.push(`wrong released binary identity: ${manifestPath}`);
   for (const record of records) {
     const key = `${record.scene}-${record.locale}-${record.theme}`;
     if (keys.has(key)) errors.push(`duplicate capture: ${key}`);
@@ -104,7 +107,7 @@ for (const manifestPath of ['img/homepage/manifest.json', 'img/docs/v1-9-6/manif
     if (!/^[a-f0-9]{64}$/.test(record.sourceSha256)) errors.push(`missing raw capture provenance: ${key}`);
     captureCount++;
   }
-  const scenes = homepage ? ['home', 'history', 'restore', 'merge', 'map'] : current ? ['merge', 'map-compare', 'cloud-recovery', 'notifications', 'filters'] : [...new Set(records.map(record => record.scene))];
+  const scenes = homepage ? ['home', 'history', 'restore', 'merge', 'map'] : current ? ['creation', 'restore', 'migration', 'plugins', 'region'] : archive ? ['merge', 'map-compare', 'cloud-recovery', 'notifications', 'filters'] : [...new Set(records.map(record => record.scene))];
   for (const scene of scenes) for (const locale of ['zh', 'en']) for (const theme of ['light', 'dark']) {
     if (!keys.has(`${scene}-${locale}-${theme}`)) errors.push(`missing capture variant: ${scene}-${locale}-${theme}`);
   }

@@ -2,6 +2,7 @@
 sidebar_position: 9
 title: Filter Rules
 description: "Use MineBackup exclusions and restore preservation rules to decide which world files to archive and which current files to keep during a restore."
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Filter Rules
@@ -20,14 +21,14 @@ Do not exclude `level.dat`, world data, important configuration, or Smart-chain 
 
 ## Rule matching
 
-The source path-rule implementation normalizes case and slash direction and supports:
+Literal paths are normalized for case and separators. Regular expressions search the original or relative path without regard to case. These are the supported forms.
 
 - File-name matches such as `latest.log`.
 - Relative-path or directory-segment matches such as `cache` or `logs/server`.
 - Absolute-path matches, with an attempt to remap them when the original root changes.
 - ECMAScript regular expressions prefixed with `regex:`, matched case-insensitively.
 
-An invalid regular expression is ignored for compatibility and recorded; saving a rule does not prove that it matches. These rules are not arbitrary 7-Zip command-line arguments, and `*` or `?` should not be assumed to be independent shell-wildcard syntax.
+For example, add `regex:\.log$` to a [test configuration](./first-config.md). It excludes `logs/latest.log` and `SERVER.LOG` but keeps `latest.log.bak`. The unfinished pattern `regex:[` is ignored because it lacks a closing bracket. Inspect the archive after saving a rule. A shell wildcard such as `*.log` is not a regular expression.
 
 <span id="restore-whitelist" />
 

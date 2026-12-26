@@ -1,30 +1,37 @@
 ---
 title: 插件、SDK 与主程序发布流程
 description: 按候选验证、NuGet 发布、插件冻结与分发、Host 内置载荷及 Setup 发布的顺序，完成可重复的跨仓库发布并核对公开产物。
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 插件、SDK 与主程序发布流程
 
-命令以 FolderRewind / MineRewind **1.10.0**、Plugin API / NuGet **3.17 / 3.17.0** 为例。修改版本、生成文件、上传成功和公开可恢复是不同阶段，发布状态以公开记录为准。PowerShell 命令返回非零退出码时，停止后续发布。
+本文对照以下正式版的工作流。数字用于核对已发布事实。准备下一版时请换成新版本和已推送的提交，勿重复发布已有标签。PowerShell 命令返回非零退出码时立即停止。
+
+| 仓库与工作流 | 核对提交 | 版本与分发 |
+| --- | --- | --- |
+| [FolderRewind](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/plugin-v3-hardening.yml) | `7387e6a` | `v1.11.5` · API 3.28 · SDK 3.28.0 |
+| [MineRewind](https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/blob/v1.11.5/.github/workflows/release-plugin-v3.yml) | `288a29e` | `v1.11.5` · API 3.25 · 随应用提供 |
+| [TextRewind](https://github.com/Leafuke/FolderRewind-Plugin-Text/blob/v0.3.0/.github/workflows/release-plugin.yml) | `618b371` | `v0.3.0` · API 3.28 · 单独安装 |
+| [Catalog](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/tree/408d5ba9b08cfc6f29a049ca0432d46d32427d68/.github/workflows) | `408d5ba` | 核对公开附件并更新目录 |
 
 ## 发布顺序与版本
 
 1. 冻结 Host API 源码，测试 SDK 候选与独立插件，再发布 NuGet。
 2. 等待公共源可恢复，冻结公开 SDK 的来源与哈希。
 3. 用公共 SDK 构建、测试、打包插件，发布精确 `.frplugin` 与 SHA-256。
-4. Host 内置同一份插件字节，更新预设与主程序版本，验证后运行 Release Setup。
+4. Host 内置经验证的 MineRewind 原包，更新预设与主程序版本，验证后运行 Release Setup。TextRewind 保持独立安装。
 5. 验证公开下载，再更新独立 Catalog 和网站。保留旧公开版本供回退。
 
 | 身份 | 示例 | 修改位置与规则 |
 | --- | --- | --- |
-| Host 产品 / Windows 包版本 | `1.10.0` / `1.10.0.0` | `src/FolderRewind/FolderRewind.csproj`、`Package.appxmanifest`，两个 Installer `.wixproj` 的默认 `ProductVersion` |
-| 插件产品版本 | `1.10.0` | `MineRewind/MineRewind.csproj` 的 `Version` 与 `manifest.json` 的 `version` 一致 |
-| 插件所需 API | `3.17` | manifest `pluginApi`；同 major，Host minor 不低于插件要求 |
-| NuGet SDK | `3.17.0` | Abstractions 项目的 `Version`、`PackageVersion`、`FileVersion`；插件精确固定 `PluginApiPackageVersion` |
+| Host 产品 / Windows 包版本 | `1.11.5` / `1.11.5.0` | `src/FolderRewind/FolderRewind.csproj`、`Package.appxmanifest`，两个 Installer `.wixproj` 的默认 `ProductVersion` |
+| 插件产品版本 | `1.11.5` | `MineRewind/MineRewind.csproj` 的 `Version` 与 `manifest.json` 的 `version` 一致 |
+| 插件最低 API | MineRewind `3.25`，TextRewind `3.28` | 各自 manifest 的 `pluginApi`。同一主版本下，Host 次版本须满足最低要求 |
+| NuGet SDK | `3.28.0` | Abstractions 的 `Version`、`PackageVersion`、`FileVersion`。插件独立固定 `PluginApiPackageVersion`，MineRewind 此版为 `3.25.0` |
 | API 程序集身份 | `3.0.0.0` | API 3.x 保持不变，不跟随产品版本升级 |
 
-仅升级产品时可以复用已公开且契约未变的 SDK；不要为配齐产品版本而把 API 包改为 `1.10.0`。
+仅升级产品时可以复用已公开且契约未变的 SDK；不要为配齐产品版本而把 API 包改为 `1.11.5`。
 
 ## 1. 准备各仓库并提交源码
 
@@ -34,15 +41,19 @@ reviewed_baseline: "1.10-api3.17"
 $HostRoot = 'D:\Programs\FolderRewind'
 $PluginRoot = Join-Path $HostRoot 'FolderRewind-Plugin-Minecraft'
 $SiteRoot = Join-Path $HostRoot 'FolderRewind-Site'
-$ProductVersion = '1.10.0'
-$WindowsVersion = '1.10.0.0'
-$ApiVersion = '3.17.0'
+$TextRoot = Join-Path $HostRoot 'FolderRewind-Plugin-Text'
+$ProductVersion = '1.11.5'
+$WindowsVersion = '1.11.5.0'
+$ApiVersion = '3.28.0'
+$MineVersion = '1.11.5'
+$MineSdkVersion = '3.25.0'
 git -C $HostRoot status --short
 git -C $PluginRoot status --short
 git -C $SiteRoot status --short
+git -C $TextRoot status --short
 ```
 
-按各仓库约定提交，采用 Conventional Commits，例如 `chore(release): 准备 1.10.0 发布`。发布所需分支和提交必须已推送；记录精确 SHA。API 源码先提交再打包，NuGet repository commit 应指向候选来源。候选、日志、截图和验收结果放在忽略的 `artifacts/`。
+按各仓库约定提交，采用 Conventional Commits，例如 `chore(release): 准备 1.11.5 发布`。发布所需分支和提交必须已推送；记录精确 SHA。API 源码先提交再打包，NuGet repository commit 应指向候选来源。候选、日志、截图和验收结果放在忽略的 `artifacts/`。
 
 ## 2. 验证并发布 NuGet
 
@@ -59,7 +70,7 @@ $ApiCandidate = Join-Path $HostRoot "$ApiOutput/FolderRewind.Plugin.Abstractions
 
 确认候选仅包含 BCL-only API DLL、XML 文档、README 和 NuGet 元数据，没有包依赖或 Host/Core/Runtime/WinUI 实现。发布前用独立候选 feed、空 NuGet 缓存验证 MineRewind，不能仅依赖机器上旧的同名缓存。
 
-本地候选验证可创建只包含候选目录与 NuGet.org 的临时配置，用 `-p:PluginApiPackageVersion=$ApiVersion` 贯穿插件 restore、build 和 test；使用第 4 步的两组测试命令，不运行正式包发布。临时配置与缓存保存在 artifacts；避免修改正式 NuGet.Config 来长期保留本地源。自动工作流已执行这一候选覆盖过程。
+双插件候选验证以[固定工作流](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/plugin-v3-hardening.yml#L115-L184)为准。`New-DevelopmentPluginContract.ps1` 生成临时来源和 NuGet 配置。两个仓库各自执行 `tools/Build-Plugin.ps1`。MineRewind 仅在可丢弃的候选副本中临时调整 SDK 和清单。验证结束后保留测试记录，正式发布仍走各插件固定的公开 SDK。
 
 ### 默认分支自动发布
 
@@ -71,10 +82,11 @@ $PluginCommit = git -C $PluginRoot rev-parse HEAD
 gh workflow run plugin-v3-hardening.yml -R Leafuke/FolderRewind --ref $DefaultBranch -f publish_api=true -f "plugin_ref=$PluginCommit"
 gh run list -R Leafuke/FolderRewind --workflow plugin-v3-hardening.yml --event workflow_dispatch --limit 5
 # 核对本次运行的分支与 SHA，再把实际 ID 赋给 $ApiRunId。
+$ApiRunId = Read-Host 'Verified API run ID'
 gh run watch $ApiRunId -R Leafuke/FolderRewind --exit-status
 ```
 
-`publish_api=true` 在默认分支执行正式发布，省略开关执行验证。以本次分支、SHA、运行结果和 NuGet 索引核对发布。下载本次 `plugin-api-candidate`，后续 `$ApiCandidate` 指向这份已测试候选。
+正式发布仅在默认分支且 `publish_api=true` 时发生。只验证双插件时保留非空的 `plugin_ref`，将 `publish_api` 改为 `false`。两者都省略会跳过双插件候选任务。核对分支、SHA、工作流结果和 NuGet 索引，下载该次运行的 `plugin-api-candidate`，把 `$ApiCandidate` 指向这个包。
 
 ### 已授权的人工发布
 
@@ -89,7 +101,7 @@ dotnet nuget push $ApiCandidate --source https://api.nuget.org/v3/index.json
 
 ## 3. 冻结公开 SDK
 
-等待 NuGet 验证与索引完成，公共版本列表包含目标版本后，在**生成候选的 Host 提交**上运行：
+等 NuGet 索引列出目标版本。**只有当 MineRewind 确实要升级到这个 SDK 时**，才在生成候选的 Host 提交上运行下方导出脚本。复核 MineRewind 1.11.5 时跳过导出，它保留 SDK 3.25.0。TextRewind 按自身工作流验证 3.28.0。
 
 ```powershell
 Set-Location $HostRoot
@@ -115,9 +127,9 @@ git -C $HostRoot push origin "refs/tags/plugin-api/v$ApiVersion"
 
 ```powershell
 Set-Location $PluginRoot
-$PublicCache = "artifacts/public-sdk-$ApiVersion-$([guid]::NewGuid().ToString('N'))"
+$PublicCache = "artifacts/public-sdk-$MineSdkVersion-$([guid]::NewGuid().ToString('N'))"
 ./tools/Build-Plugin.ps1 -PackageCache $PublicCache
-$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
+$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$MineVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
@@ -134,7 +146,7 @@ gh workflow run release-plugin-v3.yml -R Leafuke/FolderRewind-Plugin-Minecraft -
 gh workflow run release-plugin.yml -R Leafuke/FolderRewind-Plugin-Text --ref main -f publish=true
 ```
 
-公开下载并校验包与 SHA-256 后，把**同一份字节**复制到 Host `src/FolderRewind/Assets/Plugins/`，更新 `Assets/PluginPresets/minecraft-enhanced-experience.v1.json` 的 `packagePath`。只移除/移存被替代的仓库内置包，最终恰好一份 MineRewind 及校验文件。发布后不重新打包同版本，不用 `--clobber` 替换附件。
+仅把 MineRewind 公开包及其校验文件原样复制到 Host `src/FolderRewind/Assets/Plugins/`。核对 `Assets/PluginPresets/minecraft-enhanced-experience.v1.json` 的 `packagePath`，确保只有这一版 MineRewind 及校验文件。公开包与内置包分别计算 SHA-256。1.11.5 的两份值均以 `349e563dde71` 开头，验证必须比较完整值。TextRewind 只核对独立包及目录。避免重打同版本或覆盖附件。
 
 ## 6. 验证并发布 FolderRewind
 
@@ -144,26 +156,32 @@ gh workflow run release-plugin.yml -R Leafuke/FolderRewind-Plugin-Text --ref mai
 Set-Location $HostRoot
 ./scripts/release/Get-SetupReleaseMetadata.ps1
 dotnet restore FolderRewind.slnx -p:Platform=x64
-dotnet build FolderRewind.slnx -c Debug -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false --no-restore
+$sevenZip = ./scripts/build/Stage-SevenZip.ps1 -Platform x64 | Select-Object -Last 1
+dotnet build FolderRewind.slnx -c Debug -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false "-p:SevenZipExecutable=$sevenZip" --no-restore
 ./scripts/test/Invoke-SetupCoreTests.ps1
 ```
 
 UI 自动验收默认使用 winapp。安装、旧版本升级、卸载和真实游戏场景分别记录结果；`Test-Legacy182ReleasePayload.ps1` 用于检查构建或解包目录中的插件、manifest 和哈希，安装流程另行执行。
 
-提交并推送最终 Host 分支，记录 `$HostCommit`。只有决定正式公开主程序时执行：
+提交并推送最终 Host 分支。下方命令**只验证**，并强制运行核心测试。核对列表中的来源 SHA 后给 `$SetupRunId` 赋值。
 
 ```powershell
 $HostBranch = git -C $HostRoot branch --show-current
 $HostCommit = git -C $HostRoot rev-parse HEAD
-gh workflow run release-setup.yml -R Leafuke/FolderRewind --ref $HostBranch
+gh workflow run release-setup.yml -R Leafuke/FolderRewind --ref $HostBranch -f verify_only=true -f force_core_tests=true
 gh run list -R Leafuke/FolderRewind --workflow release-setup.yml --event workflow_dispatch --limit 5
+$SetupRunId = Read-Host 'Verified workflow run ID'
 gh run watch $SetupRunId -R Leafuke/FolderRewind --exit-status
+
+```
+
+**正式发布时**，确认版本和 SHA 后，重新运行[Release Setup](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/release-setup.yml)，将 `verify_only` 设为 `false`。默认值为 `false`，通过后会直接发布并设为 Latest。工作流可能复用经核对的核心测试记录，或执行当前测试。检查 x64 和 ARM64 的 Setup EXE 及各自 SHA-256 共四个附件。内部 MSI、测试程序集和故障注入产物不得公开。
+
+```powershell
 gh release view "v$ProductVersion" -R Leafuke/FolderRewind --json url,isDraft,isPrerelease,assets
 ```
 
-**Release Setup 会自动发布并设为 Latest，没有额外人工批准步骤。** 它核对版本、tag、来源 SHA，运行四组核心测试，构建 x64/ARM64 冻结候选，聚合测试、资源、ICE、生产身份、迁移载荷与精确哈希，再发布两份 Setup EXE 和各自 SHA-256，共四个附件。内部 MSI、测试支持程序集和故障注入产物不得作为公开附件。
-
-报告保存在 `setup-release-report` artifact；`installerExperience: not-run` 不能解释成人工安装体验已通过。只需本地候选时，使用 `scripts/build/Build-SetupCandidate.ps1 -Platform x64 -Version $WindowsVersion`，ARM64 另行构建；不要为获取候选启动正式发布工作流。
+报告保存在 `setup-release-report` artifact；`installerExperience: not-run` 不能解释成人工安装体验已通过。只需本地候选时，使用 `scripts/build/Build-SetupCandidate.ps1 -Platform x64 -Version $WindowsVersion`，ARM64 另行构建；远程验证务必使用 `verify_only=true`。
 
 ## 7. Catalog、网站和发布后检查
 
@@ -184,7 +202,7 @@ Catalog 是安装与更新的目录事实源。替换 Host 内置包不会自动
    ```
 
    `public/catalog.v1.json` 由工具生成，不手工维护。提交 PR，检查 CI 后合入 `main`；现有工作流会重新生成并部署 GitHub Pages。最后检查[公开目录](https://leafuke.github.io/FolderRewind-Plugin-Catalog/catalog.v1.json)，并在 Host 中验证发现更新、下载和安装。
-4. 只有声明未变的小版本更新，才适合使用 [`update-plugin.yml`](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/blob/main/.github/workflows/update-plugin.yml)。它接收 `pluginId`、`version`、`artifactUrl`、`sha256` 并创建 PR，只更新版本、stable 频道及制品信息，不更新 API、架构、Host 服务和 Artifact 摘要。例如从 API 3.6 升到 3.17，需先完整更新声明，不能只运行该工作流。
+4. 只有声明未变的小版本更新，才适合使用 [`update-plugin.yml`](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/blob/main/.github/workflows/update-plugin.yml)。它接收 `pluginId`、`version`、`artifactUrl`、`sha256` 并创建 PR，只更新版本、stable 频道及制品信息，不更新 API、架构、Host 服务和 Artifact 摘要。例如从 API 3.6 升到 3.28，需先完整更新声明，不能只运行该工作流。
 5. 同时核对 `presets` 中的安装频道与条目一致；正式上架 stable 时，不应继续要求 candidate。当前格式每个 PluginId 只能有一个条目，旧版保留在 Releases。撤下条目或降低目录版本不会自动降级已安装插件；修复已公开版本时应发布更高版本，不覆盖同版本附件。
 
 ### 网站与公开资产
@@ -193,13 +211,13 @@ Catalog 是安装与更新的目录事实源。替换 Host 内置包不会自动
 
 ```powershell
 Set-Location $SiteRoot
-npm run check:i18n
-npm run typecheck
-npm run check:contracts
-npm run build
-npm run check:built-docs
+npm run check:all
 ```
 
 网站的 `check:release` 与 `prepare:release` 读取已核对的发布基准。更新基准时分别填写正式 Host 和插件标签、公开 SDK、精确制品哈希及 Catalog 绑定；博客日期取正式发布时间的 Asia/Shanghai 日期。网站检查、截图与真实游戏场景分别保存实际结果。
 
-最后确认：NuGet 空缓存恢复成功；插件公开包与内置副本哈希一致；Host tag 指向冻结 SHA；主程序公开附件恰好四个且校验匹配；Catalog 和网站指向同一版本。失败时保留同一候选和运行证据，修复后重新验证，不混用其他提交或运行的文件。
+最后确认：NuGet 空缓存恢复成功；MineRewind 公开包与内置副本哈希一致；Host tag 指向冻结 SHA；主程序公开附件恰好四个且校验匹配；Catalog 和网站指向同一版本。失败时保留同一候选和运行证据，修复后重新验证，不混用其他提交或运行的文件。
+
+## 历史例外：1.10.0
+
+[Host v1.10.0](https://github.com/Leafuke/FolderRewind/blob/v1.10.0/.github/workflows/plugin-v3-hardening.yml) 仅验证 MineRewind，发布 API 时需要 `plugin_ref`。当时的插件标签为 `1.10.0`，没有上文的 `publish` 输入或 `tools/Build-Plugin.ps1`。站点 `audit/baseline.json` 的 `previous110` 分别记录公开包 `57795c25…` 和内置包 `acf63fba…`。复核旧包时按来源比对各自完整哈希，历史差异本身不能证明包受损。

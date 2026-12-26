@@ -1,6 +1,6 @@
 {
-  "officialHostTag": "v1.10.0",
-  "officialHostPublishedAt": "2026-10-30T08:22:21Z",
+  "officialHostTag": "v1.11.5",
+  "officialHostPublishedAt": "2026-12-24T12:29:21Z",
   "catalogVerified": true,
   "finalScreenshotsVerified": true,
   "manualScenarios": [
@@ -37,7 +37,6 @@
       "status": "pending"
     }
   ],
-  "automatedExampleValidation": "passed: public NuGet SDK 3.6.0 restore in fresh cache, independent build/pack, pinned source Runtime validation (8 groups)",
   "publicationBlockers": [],
   "finalPreparationValidation": {
     "date": "2026-10-02",
@@ -175,13 +174,7 @@
     "rawEvidence": "artifacts/refinement-196/map-user-arranged.png; artifacts/refresh-196/captures/map-real-*.png",
     "uncompletedExternalScenarios": "Previously pending cloud/game/install/deletion scenarios unchanged"
   },
-  "finalScreenshotManifest": "static/img/docs/v1-10-0/manifest.json",
-  "documentationBrowserAcceptance": {
-    "status": "blocked",
-    "date": "2026-10-31",
-    "reason": "Edge launch was rejected by execution policy; Computer Use stopped because it could not reliably identify the existing browser URL."
-  },
-  "documentationValidation": {
+  "priorDocumentationValidation": {
     "status": "passed",
     "pages": 93,
     "blogPosts": 17,
@@ -189,5 +182,50 @@
     "reviewedDesktopScreenshots": 20,
     "publicReleaseCheck": "passed",
     "pluginExamples": "passed against pinned v1.10.0 Runtime"
+  },
+  "priorDocumentationBrowserAcceptance": {
+    "status": "blocked",
+    "date": "2026-10-31",
+    "reason": "Edge launch was rejected by execution policy; Computer Use stopped because it could not reliably identify the existing browser URL."
+  },
+  "priorFinalScreenshotManifest": "static/img/docs/v1-10-0/manifest.json",
+  "priorAutomatedExampleValidation": "passed: public NuGet SDK 3.6.0 restore in fresh cache, independent build/pack, pinned source Runtime validation (8 groups)",
+  "finalScreenshotManifest": "static/img/docs/v1-11-5/manifest.json",
+  "automatedExampleValidation": "Restored both examples using public NuGet SDK 3.17.0, built, packed and passed 9 groups on the v1.11.5 Runtime. The public SDK version is 3.28.0.",
+  "documentationDesktopChecks": {
+    "date": "2026-12-26",
+    "source": "v1.11.5 x64 built from the tagged source with isolated NativeArtifactAcceptance data",
+    "screenshots": "20 captures across creation, restore, migration, plugin center and map scope with both locales and themes.",
+    "restore": "Overwrite and Clean restored changed and deleted test files. Only Overwrite kept the added file.",
+    "region": "Synthetic world in MineRewind 1.11.5. The drawn area crossed two regions and preview expanded it to their combined bounds.",
+    "cli": "MineBackup CLI v1.17.0 Windows x64. Tested manifest validation, backup, verification, a pinned dry run after a second backup and retention preview."
+  },
+  "documentationValidation": {
+    "date": "2026-12-26",
+    "status": "passed",
+    "pages": 99,
+    "blogPosts": 24,
+    "builtPages": 252,
+    "originalRoutes": 186,
+    "codeIds": 162,
+    "publicReleaseCheck": "Passed. Downloaded both Setup architectures and verified SHA-256, checked both plugins against the stable catalog, restored SDKs 3.28.0 and 3.17.0 from NuGet.",
+    "contracts": "Compared 23 capabilities and KnotLink commands, parameters and events against tagged source.",
+    "snippetSyntax": {
+      "bash": 132,
+      "powershell": 62,
+      "json": 22
+    },
+    "scope": "Bilingual website checks only. The eight full desktop and game scenarios are tracked separately."
+  },
+  "documentationBrowserAcceptance": {
+    "date": "2026-12-26",
+    "status": "passed",
+    "engine": "Chromium 153.0.8010.12",
+    "tests": "Local production build. Both locales, 390 × 844 dark and 1440 × 900 light.",
+    "pageVisits": 76,
+    "searchChecks": 16,
+    "openedAndZoomed": 20,
+    "errors": 0,
+    "issues": 0
   }
 }

@@ -2,6 +2,7 @@
 sidebar_position: 7
 title: 备份模式、链完整性与安全删除
 description: MineBackup 的 Full、Smart、Overwrite 三种备份模式详解，包含 Smart 增量链工作原理、链维护规则、安全删除策略与基线重建机制
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 备份模式、链完整性与安全删除
@@ -40,6 +41,8 @@ Smart 链需要可用的完整基线。达到备份配置的链长上限时，�
 ## 保留数量如何计算
 
 例如把保留数量设为 3，MineBackup 会按来源寻找最近三个本地校验通过的版本。损坏的版本会在报告中标出，较早的健康版本可以补足名额。重要版本、当前基线与仍被依赖的归档也会保留，所以磁盘上可能有超过三个文件。普通模式的 `keepCount=0` 表示不限；Overwrite 单独保留最近一份可用的覆盖备份。`maxSmartBackupsPerFull` 控制完整备份之间的增量数量。
+
+假设周一做 Full，周二、周三各做一次 Smart，三份都健康。即使保留数量为 2，周二、周三仍需要周一的 Full，所以磁盘上会留下三份归档。不要手动删除周一的文件。
 
 ## Smart 安全删除
 

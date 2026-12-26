@@ -2,7 +2,7 @@
 sidebar_position: 20
 title: "Switch and merge branches"
 description: "Keep alternative approaches for a source, switch branches, compare text and file results, import resolved files and continue saved merge sessions."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Switch and merge branches
@@ -43,7 +43,10 @@ File merging is the default. For a Minecraft Java world, you can choose [semanti
 1. Select a file in the change list and read the text differences in the two-column view.
 2. Keep the current or source version for a conflict, or choose another available outcome such as deletion.
 3. To resolve text yourself, prepare a file in your editor and import it as the result for that item.
-4. Apply a choice to similar conflicts in a batch, then review important files individually.
+
+With [TextRewind](/docs/plugins/textrewind#merge) enabled, review each conflicting section of a supported file. Select the current branch, incoming branch or common base for that section, or edit the text. If you temporarily select an entire file, undo that choice to return to saved decisions for individual conflicts. Finish a saved merge before updating the plugin.
+
+Apply a choice to similar conflicts in a batch, then review important files individually.
 
 Unfinished merge sessions are saved. Return through the merge entry in history to reopen the session and continue.
 
@@ -53,7 +56,7 @@ Open result review and inspect the files that will be written, replaced or delet
 
 Extraction, result building and verification happen in staging. When writing to the source, the app coordinates external programs and commits the result. An operation that only advances history can finish directly.
 
-After completion, check the files and new target-branch history. Restore whitelists, player preservation and one-time preservation belong to Restore; branch operations apply the merge result.
+In the draft example, open the document in the target folder and confirm that both chapter edits are present. Check the new version on the target branch for unexpected deletions. Restore whitelists, player preservation and one-time preservation apply to restores. A branch merge writes the result you reviewed.
 
 <span id="verify-results-and-handle-failures" />
 

@@ -2,6 +2,7 @@
 sidebar_position: 9
 title: 过滤规则
 description: MineBackup 的备份黑名单与 Clean 还原白名单配置方法，控制备份范围与还原时的删除行为
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 过滤规则
@@ -20,14 +21,14 @@ MineBackup 的配置级备份过滤以 **黑名单** 为主；还原阶段另有
 
 ## 规则匹配方式
 
-源码中的路径规则会统一大小写和斜杠，并支持以下形式：
+普通路径规则会统一大小写和斜杠。正则表达式按不区分大小写的方式搜索原路径或相对路径。可用的写法有以下几种。
 
 - 文件名匹配，例如 `latest.log`。
 - 相对路径或目录段匹配，例如 `cache` 或 `logs/server`。
 - 绝对路径匹配；路径迁移时会尝试按原始根目录映射。
 - 以 `regex:` 开头的 ECMAScript 正则表达式，按不区分大小写处理。
 
-无效的正则会被忽略并记录兼容行为，不应把“规则被保存”理解为“规则一定生效”。MineBackup 的规则不是任意 7-Zip 命令参数，也不要把 `*`、`?` 等 shell 通配符默认当成独立匹配语法。
+例如，在[测试配置](./first-config.md)中添加 `regex:\.log$`，会排除 `logs/latest.log` 和 `SERVER.LOG`，保留 `latest.log.bak`。`regex:[` 缺少右括号，程序会忽略这条无效规则。保存后要检查归档内容。不要把 `*.log` 这种 shell 通配写法当作正则表达式。
 
 <span id="还原白名单" />
 

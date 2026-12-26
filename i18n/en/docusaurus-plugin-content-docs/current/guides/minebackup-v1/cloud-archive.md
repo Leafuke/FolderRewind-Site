@@ -2,6 +2,7 @@
 sidebar_position: 14
 title: Cloud Archive
 description: Use rclone to synchronize history, archives, and portable configuration data in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Cloud Archive
@@ -71,5 +72,7 @@ A configuration added from the cloud is **Pending Local Binding**. Bind local pa
 - History imports but archive download fails: check remote mapping, working directory, and permissions.
 - Metadata is partially synchronized: complete the sync and verify the Smart chain before deleting the local baseline.
 - Timeouts or exhausted retries: keep the local archive and inspect the log exit code and remote error.
+
+If local history shows the new file but the remote refuses an upload, verify and retain the local archive. Check rclone permissions under the account running the task, retry the upload and confirm the remote entry. The CLI may return `partial_success` (10). If downloads still fail, locate the failing stage in the [diagnostic log](./logging-and-diagnostics.md). On another computer, also check the [archives and metadata](./data-and-migration.md#transfer).
 
 For the first rollout, rehearse local Full → upload → cloud analysis/download → local restore. Only connect cloud synchronization to automation after this succeeds.

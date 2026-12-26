@@ -2,13 +2,14 @@
 sidebar_position: 19
 title: MineBackup FAQ
 description: Product boundaries, backup, restore, migration, and integration answers for MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # MineBackup FAQ
 
 ## How does MineBackup relate to FolderRewind?
 
-MineBackup is the first-generation archive time machine in the FolderRewind ecosystem. It keeps its own profile, Smart chain, KnotLink integration, and cross-platform boundaries. The general FolderRewind documentation is not a MineBackup capability reference; this section and [First-generation overview](/en/docs/guides/minebackup-v1/overview) follow MineBackup source behavior.
+This FAQ covers [MineBackup 1.17.0](./overview.md), the first-generation app with its own desktop interface, CLI and profiles. For projects and sources in FolderRewind, see the [FolderRewind FAQ](../../faq.md).
 
 <span id="which-platforms-does-1162-support" />
 
@@ -28,7 +29,7 @@ Yes. `minebackup-cli` is the headless entry point and can run profiles, doctor, 
 
 ## Do the CLI and GUI share backup history?
 
-Yes. Both use the same core, profile, and HistoryRepository, so a single profile exposes the same configuration, Jobs, history, and archive associations. A profile still has only one owner at a time: the CLI returns `profile_busy` while the GUI owns it, and vice versa. Use a separate server profile and close the GUI before migration.
+The desktop app and CLI see the same configurations, jobs and history when they open the same profile in turn. A CLI command returns `profile_busy` while the desktop app owns it. Close the app first. A running `serve` can handle requests from the same account and profile.
 
 ## Is `serve` the old Windows Service Mode?
 
@@ -40,7 +41,7 @@ A Job describes what to execute—backup targets, steps, and ordering—while a 
 
 ## Can AI generate a Manifest for me?
 
-Yes, as an optional configuration assistant—not as the validator or source of truth. Never provide passwords, tokens, rclone secrets, private keys, or complete internal paths to a model. After generation, require `profile validate`, `profile diff`, `profile apply --dry-run`, `profile apply`, and `doctor` to confirm the result. See [AI-assisted configuration](/en/docs/guides/minebackup-v1/cli/ai-assisted-config) for the safety warning and reusable prompts.
+Yes. Share only the required redacted fields. Use consistent aliases for paths, accounts and world names. Keep credentials, complete manifests and raw diagnostics private. Restore real values locally, run `profile validate`, `profile diff` and `profile apply --dry-run`, then apply approved changes and run `doctor`. [Three redacted prompts](./cli/ai-assisted-config.md)
 
 ## Which mode should I use for the first backup?
 

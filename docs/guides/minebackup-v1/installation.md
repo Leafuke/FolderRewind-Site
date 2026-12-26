@@ -2,11 +2,12 @@
 sidebar_position: 3
 title: 安装与运行前准备
 description: MineBackup 桌面 GUI 与无界面 CLI 的安装步骤、平台依赖、权限要求和首次检查指南
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 安装与运行前准备
 
-这页的目标不是只把程序打开，而是让第一次备份在正确的路径、工具和权限下完成。先完成普通备份—还原闭环，再启用热备份、云归档或自动化。
+本页适用于 MineBackup 1.17.0。先在独立的测试世界验证一次本地备份和还原，再启用热备份、云归档或自动化。旧配置档请先读[升级顺序](./data-and-migration.md#upgrade)。
 
 ## 选择你的安装方式
 
@@ -14,25 +15,19 @@ description: MineBackup 桌面 GUI 与无界面 CLI 的安装步骤、平台依�
 
 ### A. Desktop GUI
 
-桌面用户从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 下载对应平台的 GUI 资产，然后按本页的压缩工具、配置档和首次运行检查操作。
+按[平台表](./platform-support.md)选择桌面安装包。如果使用图形界面，备份和还原无需另装 CLI。
 
 ### B. Headless CLI / Server
 
-服务器、VPS、NAS 或无 DISPLAY/Wayland 环境请选择 CLI 资产：
-
-```text
-MineBackup-CLI-<version>-windows-x64.zip
-MineBackup-CLI-<version>-linux-x64.tar.gz
-minebackup-cli_<version>_amd64.deb
-```
-
-文件名中的 `<version>` 对应发布页上的版本号。
-
-CLI 不需要启动 GUI。安装后从[CLI 与服务器模式概览](/docs/guides/minebackup-v1/cli/overview)开始，并按[5 分钟快速开始](/docs/guides/minebackup-v1/cli/quick-start)完成一次验证闭环。
+VPS、NAS 或无图形桌面的服务器请从同一份[平台表](./platform-support.md)选择 CLI 包。解压或安装后，在终端运行 `minebackup-cli --version`，确认显示 1.17.0。然后按[服务器首次备份](./cli/quick-start.md)完成一次校验与还原预演。
 
 ## 选择桌面安装包
 
-在 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 选择同一发行版的安装包与 `SHA256SUMS`。Windows x64 使用 `MineBackup-windows-x64.exe`；Ubuntu/Debian x86_64 选择 `minebackup_<version>_amd64.deb` 或 `MineBackup-<version>-x86_64.AppImage`；Apple 芯片 macOS 选择 `MineBackup-<version>-macos-arm64.dmg`。核对 SHA-256 后再安装。[平台最低要求](./platform-support.md)
+从 [1.17.0 发布页](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0)取回对应文件和 `SHA256SUMS`，核对同名条目。Windows 用户可在下载目录运行下列命令。校验值不一致时不要打开文件。
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\MineBackup-windows-x64.exe
+```
 
 ## 压缩工具
 
@@ -80,4 +75,4 @@ MineBackup 把 7-Zip 作为备份引擎使用。当前版本通常会按以下�
 4. 使用 Full 模式完成一次手动备份。
 5. 在测试目录或测试世界中执行一次还原。
 
-Windows 无人值守备份见[任务计划程序](./cli/windows-task-scheduler.md)。
+接下来按[创建配置](./first-config.md)、[首次备份](./first-backup.md)和[首次还原](./first-restore.md)做一次练习。无人值守备份见 [Windows 任务计划](./cli/windows-task-scheduler.md)。

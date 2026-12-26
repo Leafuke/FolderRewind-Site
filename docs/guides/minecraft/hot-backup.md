@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Minecraft 热备份"
 description: "准备 KnotLink 与游戏侧组件，在 Java 世界运行时协调保存与文件读取，选择一致性要求，并检查实际备份结果和警告。"
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft 热备份
@@ -55,14 +55,14 @@ reviewed_baseline: "development-1.11-api3.25"
 
 ## 发起备份并检查结果
 
-在游戏聊天中执行 `/mb backup 村庄改造前`。等聊天报告成功后，用 `/mb list backups` 按备注找到这条记录。
+在版本备份项目中输入 `/mb backup 村庄改造前`。等聊天报告成功后，用 `/mb list backups` 按备注找到记录。文件夹副本请按上文「打开副本」检查。
 
-从外部管理面板调用 FolderRewind 的 KnotLink 参数化接口（v2）时，可先用 `GET_CAPABILITIES` 检查 `BACKUP` 的参数，再发送下面的请求。
+在[通知中心](../notifications.md)展开任务，检查保存结果和实际采用的备份方式。外部面板用 [v2 只读查询](./knotlink-mod.md)查看版本，当前世界备份需通过联动 v3 提交。
 
-```text
-cmd=BACKUP;current_save=true;backup_mode=smart;from=panel;request_id=hot-001
-```
-
-面板按 `request_id` 查找这次请求的结果。也可以在 FolderRewind 的[通知中心](/docs/guides/notifications)展开备份详情，查看实际采用的备份方式和警告。
+| 结果 | 下一步 |
+| --- | --- |
+| 已完成，有警告 | 核对时间、世界和警告内容，再[检查绑定](./troubleshooting.md#game-link) |
+| 降级备份 | 保存或读取未完全协调。保留现有归档，[停服重做并验证](./troubleshooting.md#capture-check) |
+| 未执行或失败 | 先查明上一笔任务已结束，按[阻断原因](./troubleshooting.md#capture-check)修复后再试 |
 
 第一次用于整合包时，试一次在线备份、取消和历史还原，在世界副本中检查建筑、实体和玩家状态。

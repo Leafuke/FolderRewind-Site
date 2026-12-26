@@ -2,13 +2,14 @@
 sidebar_position: 19
 title: 常见问题（MineBackup）
 description: MineBackup 的产品边界、备份、还原、迁移与联动常见问答，快速解决老版本使用中的疑问
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 常见问题（MineBackup）
 
 ## MineBackup 与 FolderRewind 是什么关系？
 
-MineBackup 是 FolderRewind 生态中的第一代存档时光机，保留了独立的配置档、Smart 链、KnotLink 联动和跨平台运行边界。FolderRewind 的通用文档不等于 MineBackup 的能力说明；本文和[一代时光机总览](/docs/guides/minebackup-v1/overview)以 MineBackup 源码为准。
+本页适用于[一代 MineBackup 1.17.0](./overview.md)，它有自己的桌面端、命令行和配置档。使用二代 FolderRewind 的项目和来源时，请查阅[二代常见问题](../../faq.md)。
 
 <span id="1162-支持哪些平台" />
 
@@ -28,7 +29,7 @@ MineBackup 是 FolderRewind 生态中的第一代存档时光机，保留了独�
 
 ## CLI 和 GUI 是否共用备份历史？
 
-共用。两者使用同一核心、配置档和 HistoryRepository，因此同一 Profile 下看到的是同一套配置、Job、历史和归档关联。但一个 Profile 同时只能有一个 owner；GUI 正在运行时，CLI 会返回 `profile_busy`，反过来也一样。服务器部署应使用独立 profile，并在迁移前关闭 GUI。
+两者先后打开同一配置档时，会看到同一组配置、作业和历史。桌面端占用时，CLI 返回 `profile_busy`。关闭桌面端后再操作。服务器上的 `serve` 可接收同一账户、同一配置档的 CLI 请求。
 
 ## `serve` 是不是旧 Windows Service Mode？
 
@@ -40,7 +41,7 @@ MineBackup 是 FolderRewind 生态中的第一代存档时光机，保留了独�
 
 ## 能否让 AI 帮我生成 Manifest？
 
-可以，但 AI 只是可选的配置助手，不是 validator，也不是事实来源。不要把密码、Token、rclone secret、私钥或完整内部路径交给模型；生成后必须由 `profile validate`、`profile diff`、`profile apply --dry-run`、`profile apply` 和 `doctor` 逐步确认。安全提示和可复用提示词见 [AI 辅助配置](/docs/guides/minebackup-v1/cli/ai-assisted-config)。
+可以。只提供必要的脱敏字段，使用一致的代号替换路径、账号和世界名称。不要发送凭据、完整配置或原始诊断。在本机回填真实值，用 `profile validate`、`profile diff` 和 `profile apply --dry-run` 检查，确认后再应用并运行 `doctor`。[三种脱敏提示词](./cli/ai-assisted-config.md)
 
 ## 第一次备份应该选择哪种模式？
 

@@ -2,11 +2,12 @@
 sidebar_position: 1
 title: "一代存档时光机 MineBackup"
 description: "用 MineBackup 在桌面或服务器上备份 Minecraft 世界，找到首次还原、归档整理、云端历史和游戏联动的操作指南。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 一代存档时光机 MineBackup
 
-MineBackup 能备份 Minecraft Java 版、基岩版的世界，也能保护普通文件夹。更新整合包前，可以给备份写上“升级前”的备注，以后在历史记录里找到这次存档。
+这组指南适用于 [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) 的桌面版和 CLI。你可以保护 Java 版、基岩版世界和普通文件夹。升级整合包前，先给备份写上「升级前」的备注，方便日后在历史中查找。
 
 <span id="你希望如何使用-minebackup" />
 
@@ -40,8 +41,10 @@ MineBackup 能备份 Minecraft Java 版、基岩版的世界，也能保护普�
 - [设置云归档](./cloud-archive.md)或[绑定游戏世界](./knotlink-integration.md)。
 - 备份失败时先查[诊断日志](./logging-and-diagnostics.md)，再按[故障现象](./troubleshooting.md)排查。
 
+- [定时备份](./automation.md)、[选择要排除的文件](./filters.md)与[一代常见问题](./faq.md)。
+
 <span id="与-folderrewind-的关系" />
 
 ## FolderRewind 与 MineBackup {/* #related */}
 
-FolderRewind 是第二代存档时光机，有独立的安装包和插件。需要二代的操作说明时，请前往 [FolderRewind 指南](/docs/intro)。一代桌面版和 CLI 均从 [MineBackup 发布页](https://github.com/Leafuke/MineBackup/releases)下载。
+二代 [FolderRewind](../../intro.md) 使用独立安装包和项目。两代可以使用相同的部分历史与元数据格式。请勿把一代配置档直接放进二代配置目录。迁移前保留完整原件，先确认[导入方式和所需文件](../data-migration.md)，再在副本上验证。

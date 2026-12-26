@@ -2,6 +2,7 @@
 sidebar_position: 5
 title: 首次备份
 description: "第一次备份 Minecraft 世界时，核对 MineBackup 配置、压缩工具和历史记录，再用测试存档还原并验证归档内容。"
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # 首次备份
@@ -10,7 +11,7 @@ description: "第一次备份 Minecraft 世界时，核对 MineBackup 配置、�
 
 ## 推荐操作
 
-1. 在主界面选中目标世界。
+1. 先正常退出游戏。在主界面选中测试世界，例如 `Practice`，核对所属配置和完整路径。
 2. 保持备份模式为 `Full`。
 3. 输入可选注释，例如 `baseline_20260806`。
 4. 触发备份并等待任务完成。
@@ -50,11 +51,11 @@ description: "第一次备份 Minecraft 世界时，核对 MineBackup 配置、�
 4. 退出游戏后再测试一次普通备份。
 5. 普通备份成功后，再单独验证热备份、Smart 或云任务。
 
-如果使用的是旧格式配置档，请先完成[升级](./data-and-migration.md#upgrade)，再继续使用该备份历史。
+若仍失败，请按[日志与诊断](./logging-and-diagnostics.md)导出并检查脱敏结果。如果使用旧格式配置档，先完成[升级](./data-and-migration.md#upgrade)。
 
 ## 备份后的两个动作
 
 - 在历史记录中写下可读注释，并给关键节点标记为重要。
-- 立刻在测试目录执行一次还原，确认“备份成功”不仅代表文件写入成功，也代表恢复链可用。
+- 对刚才选中的 `Practice` 演练还原。成功只能证明这份归档可恢复这个测试世界。同名的另一个实例和其他世界需要分别验证。
 
 完成这次验证后，再阅读[备份模式、链完整性与安全删除](/docs/guides/minebackup-v1/backup-modes)和[首次还原](/docs/guides/minebackup-v1/first-restore)。

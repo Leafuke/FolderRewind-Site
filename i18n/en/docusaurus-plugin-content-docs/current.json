@@ -38,5 +38,8 @@
   },
   "sidebar.docs.category.插件使用与开发": {
     "message": "Using and developing plugins"
+  },
+  "sidebar.docs.category.开发版预览": {
+    "message": "Development preview"
   }
 }

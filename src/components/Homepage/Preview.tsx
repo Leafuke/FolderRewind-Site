@@ -87,7 +87,7 @@ export default function Preview() {
             )}
           </div>
         ))}
-        <p className={styles.version}>{active === 'merge' || active === 'map' ? copy.newImageVersion : copy.imageVersion}</p>
+        <p className={styles.version}>{active === 'restore' ? copy.restoreImageVersion : active === 'merge' || active === 'map' ? copy.newImageVersion : copy.imageVersion}</p>
         <noscript>
           <p>
             {scenes.map((scene) => (

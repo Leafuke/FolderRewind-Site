@@ -2,33 +2,29 @@
 sidebar_position: 2
 title: Platform Support and Installation Boundaries
 description: MineBackup desktop and CLI support ranges, distribution forms, and installation boundaries
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Platform Support and Installation Boundaries
 
-MineBackup keeps backup, restore, history, and core data contracts consistent across platforms. Desktop integration and the headless CLI are separate distribution and runtime boundaries.
+These packages are available for [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0). Use the desktop app to manage worlds in a window or the CLI for a terminal or scheduler.
 
 ## Support matrix
 
-| Platform | Desktop | CLI |
+| System requirements | Desktop | CLI |
 | --- | --- | --- |
-| Windows x64 | Officially supported; Windows 10 22H2 and Windows 11 | Official CLI ZIP: `MineBackup-CLI-<version>-windows-x64.zip` |
-| Linux x86_64 | Officially supported; Ubuntu 24.04/glibc 2.39 baseline | Portable `.tar.gz` and `.deb` |
-| macOS arm64 | Officially supported; macOS 15 and later | CLI-only build validation; no formal CLI release asset at present |
+| Windows 10 22H2 or Windows 11, x64 | `MineBackup-windows-x64.exe` | `MineBackup-CLI-1.17.0-windows-x64.zip` |
+| Ubuntu 24.04+ or Debian 13+, x86_64 | `minebackup_1.17.0_amd64.deb` or `MineBackup-1.17.0-x86_64.AppImage` | `minebackup-cli_1.17.0_amd64.deb` or `MineBackup-CLI-1.17.0-linux-x64.tar.gz` |
+| macOS 15+, Apple silicon | `MineBackup-1.17.0-macos-arm64.dmg` | No official CLI package in this release |
 
-Linux release builds use the Ubuntu 24.04 toolchain and glibc 2.39 baseline. Ubuntu 22.04 and Debian 12 are outside the current support range. Use [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) for exact desktop/CLI asset names and checksums.
-
-The macOS CLI-only build continues to receive build and regression validation, but a self-built result is not an official server download.
+Linux builds require glibc 2.39 as a baseline. Ubuntu 22.04 and Debian 12 are outside the supported range. Download `SHA256SUMS` from the same release and compare the SHA-256 hash for the exact filename. Stop on a mismatch. Continue to [installation and first launch](./installation.md).
 
 ## Core capability is separate from desktop integration
 
 Linux desktop services report states such as `Available`, `Unavailable`, `PermissionRequired`, or `Failed`, together with a diagnostic. If a tray host, portal, or shortcut permission is missing:
 
-- Backup, restore, and history should remain available.
-- The main window should still be reachable.
-- A desktop-dependent feature should show its reason instead of silently pretending success.
-
-For the first run, verify an ordinary backup and restore before working on tray behavior, autostart, or global hotkeys.
+1. Check that the main window opens. Back up a test world locally, find it in history and try restoring it.
+2. Check the tray, notifications and shortcuts individually. For `PermissionRequired`, review desktop permissions. For `Unavailable` or `Failed`, record the feature and reason and check the [diagnostic log](./logging-and-diagnostics.md).
 
 ## First launch on macOS
 

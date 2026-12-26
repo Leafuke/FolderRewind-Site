@@ -2,6 +2,7 @@
 sidebar_position: 6
 title: Job 工作流
 description: 说明 MineBackup CLI Job、Stage、Step 的结构、执行顺序与外部系统调度方式
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Job 工作流
@@ -44,13 +45,19 @@ Windows Task Scheduler 也调用同一个 `job run` 命令。Job 本身不会保
 
 ## 查看和运行 Job
 
+沿用[快速开始](./quick-start.md)中的 `PROFILE`。按列表输入 `jobId`，检查阶段顺序、目标世界和外部程序的参数。
+
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json job list
-minebackup-cli --data-dir "$PROFILE" --json job show --job <JobId>
-minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
+read -r -p 'jobId: ' JOB_ID
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
-第一次运行前先单独执行各个 Config/World 的 Backup、History 和 Verify；然后再运行 Job。`job run` 返回结构化的 Job/Stage/Step 结果，保留原始 JSON 和退出码用于排查。
+先对每个世界单独完成备份、校验和预演。确认所有步骤都可以执行后，才手动运行作业。
+
+```bash
+minebackup-cli --data-dir "$PROFILE" --json job run --job "$JOB_ID"
+```
 
 ## Manifest 中的 Job 形状
 
@@ -98,6 +105,8 @@ minebackup-cli --data-dir "$PROFILE" --json job run --job <JobId>
 ## 失败、取消和部分成功
 
 Job 可能出现全部成功、全部失败、取消或部分成功。部分成功意味着某些 Stage/Step 已完成、另一些失败；不要把它当成整个 Job 可恢复的证明。
+
+例如，阶段一同时备份生存世界和测试世界，阶段二运行报表程序。如果测试世界的备份失败，先对照 `job show` 找到失败步骤的 ID 和诊断，再到历史确认生存世界的归档。阶段二会跳过。修好测试世界的路径或权限后再决定是否重跑，避免重复执行已成功的外部步骤。
 
 收到错误时：
 

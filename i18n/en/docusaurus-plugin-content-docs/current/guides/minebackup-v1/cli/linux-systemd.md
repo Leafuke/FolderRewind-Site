@@ -2,6 +2,7 @@
 sidebar_position: 8
 title: Linux and systemd
 description: Deploy a Linux server with MineBackup CLI, the official systemd templates, and a timer
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Linux and systemd
@@ -34,10 +35,11 @@ Complete the [five-minute quick start](/en/docs/guides/minebackup-v1/cli/quick-s
 
 ## 1. Install the CLI
 
-Download `minebackup-cli_<version>_amd64.deb` or the portable `MineBackup-CLI-<version>-linux-x64.tar.gz` from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases). For a `.deb`:
+Download the Linux x64 CLI package from [MineBackup 1.17.0](https://github.com/Leafuke/MineBackup/releases/tag/v1.17.0) and verify it against `SHA256SUMS`. Install the Debian package from its download directory.
 
 ```bash
-sudo apt install ./minebackup-cli_<version>_amd64.deb
+PACKAGE=minebackup-cli_1.17.0_amd64.deb
+sudo apt install "./$PACKAGE"
 minebackup-cli --version
 ```
 
@@ -51,7 +53,7 @@ Example variables:
 PROFILE=/var/lib/minebackup/server
 SAVE_ROOT=/srv/minecraft
 BACKUP_ROOT=/var/backups/minecraft
-JOB_ID=22222222-2222-4222-8222-222222222222
+id -un
 ```
 
 The Unix user running MineBackup (the official templates default to `minecraft`) must:
@@ -61,20 +63,22 @@ The Unix user running MineBackup (the official templates default to `minecraft`)
 - read and write the Profile;
 - be the same account used by `serve` and one-shot CLI commands.
 
-Do not open the same Profile in the GUI as another user. Permission problems commonly appear first in `doctor` or as `target_not_found`; do not run one command as root and leave ownership inconsistent.
+Compare `id -un` with `User` and `Group` in both units. If your interactive account differs, test again under the service account. Check the manifest’s save and backup roots, `--data-dir`, tool paths and permissions. Restore also needs space and permission to create a folder beside the world. Use a readable manifest and reserve `sudo` for system administration.
 
 ## 3. Prepare and validate the Manifest
 
 Generate or edit `server.json` as described in [Profiles and Manifests](/en/docs/guides/minebackup-v1/cli/profile-manifest). Ensure that `saveRoot` is the parent of the worlds, `backupRoot` is the archive root, and each `worlds[].path` is relative. Then run the complete sequence:
 
+Save `server.json` in the service account’s home directory and use absolute roots. Run each command separately and apply only after checking the proposed changes.
+
 ```bash
-minebackup-cli --json profile validate --file /etc/minebackup/server.json
+minebackup-cli --json profile validate --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile diff --file /etc/minebackup/server.json
+  profile diff --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile apply --file /etc/minebackup/server.json --dry-run
+  profile apply --file "$HOME/server.json" --dry-run
 minebackup-cli --data-dir "$PROFILE" --json \
-  profile apply --file /etc/minebackup/server.json
+  profile apply --file "$HOME/server.json"
 minebackup-cli --data-dir "$PROFILE" --json --no-network doctor
 ```
 
@@ -82,8 +86,11 @@ Then inspect the Config, World, and Job:
 
 ```bash
 minebackup-cli --data-dir "$PROFILE" --json config list
-minebackup-cli --data-dir "$PROFILE" --json world list --config <ConfigId>
+read -r -p 'configId: ' CONFIG
+minebackup-cli --data-dir "$PROFILE" --json world list --config "$CONFIG"
 minebackup-cli --data-dir "$PROFILE" --json job list
+read -r -p 'jobId: ' JOB_ID
+minebackup-cli --data-dir "$PROFILE" --json job show --job "$JOB_ID"
 ```
 
 ## 4. Run one Job manually
@@ -108,13 +115,13 @@ The `.env` file contains instance paths and a Job ID; it does not replace the Ma
 Copy it for the instance and edit it:
 
 ```bash
-sudo install -d -m 0750 /etc/minebackup
+sudo install -d -m 0750 -g minecraft /etc/minebackup
 sudo cp /usr/share/doc/minebackup-cli/examples/systemd.env \
   /etc/minebackup/server.env
 sudoedit /etc/minebackup/server.env
 ```
 
-Confirm at least these variables:
+Replace the examples below with your own values. Copy the UUID from `job list` into `MINEBACKUP_JOB_ID`. The command uses the profile and job ID. Check the save and backup roots against the manifest as well.
 
 ```dotenv
 MINEBACKUP_DATA_DIR=/var/lib/minebackup/server
@@ -146,7 +153,7 @@ The templates default to the `minecraft` user and group, a restrictive umask, an
 ```bash
 sudo systemctl daemon-reload
 sudo systemctl enable --now minebackup-serve@server.service
-sudo systemctl enable --now minebackup-backup@server.timer
+
 ```
 
 Confirm the long-running runtime first:
@@ -157,6 +164,10 @@ minebackup-cli --data-dir "$PROFILE" --json serve status
 ```
 
 Then inspect the timer and the latest Job:
+
+```bash
+sudo systemctl enable --now minebackup-backup@server.timer
+```
 
 ```bash
 systemctl list-timers 'minebackup-backup@*'

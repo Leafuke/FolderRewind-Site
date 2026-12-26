@@ -2,7 +2,7 @@
 sidebar_position: 4
 title: "能力与操作契约"
 description: "为发现、过滤、备份一致性、还原协调、地图和领域合并设计插件能力，使用修订、只读输入、暂存输出与取消控制完整操作。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 能力与操作契约
@@ -51,3 +51,12 @@ Reconciliation 返回带 `ExpectedRevision` 的 `ConfigChangeProposal`，表达�
 SpatialPreview 提供只读画面与详情，SpatialComparison 比较固定输入，SpatialScopeSelection 返回可供 Host 保存的范围参数。MergeProvider 从三方输入产生分析和输出计划，用户决策与最终写入由 Host 管理。
 
 按[API 参考](/docs/plugins/developing/plugin-api)声明所需能力与契约，并覆盖取消、缺失输入、过期修订和资源释放场景。
+
+## 从单来源租约扩展到整次操作
+
+[GameRewind](/docs/plugins/developing/tutorial) 演示 API 3.17 的发现、文件策略和命令。若使用下面的 API 3.28 契约，请按[能力表](/docs/plugins/developing/plugin-api)更新 SDK、清单和注册，不能只提高版本号。
+
+- [`IBackupRunCoordinationCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/BackupRunCoordination.cs) 协调同一任务中的来源 A、B。`CreateSessionAsync` 先观察输入，逐个获取来源租约。直到连元数据都读完，才对该来源调用 `ReportSourceReadCompleted`。如果读取 B 时取消，应停止读取，向 `CompleteAsync` 报告各来源的实际结果及终态消息发送状态，再释放会话。`DisposeAsync` 本身不能证明外部程序已解冻。
+- [`IStoppedSourceProtectionCapability`](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/src/FolderRewind.Plugin.Abstractions/StoppedSourceProtection.cs) 只保护指定的、已停止使用的来源。`InUse` 和 `Unknown` 应返回空租约。只有 `Stopped` 且获得有效租约才可继续。写入前 `RevalidateAsync` 失败时停止写入，若需要立即回滚，保持保护直到回滚结束。取消时仍应释放租约，不能擅自发送退出或重开指令。
+
+验证时分别模拟第二个来源取消、重检失败和重复释放。核对诊断、已提交的结果和剩余占用。

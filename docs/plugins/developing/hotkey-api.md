@@ -2,14 +2,14 @@
 sidebar_position: 4
 title: "命令与快捷键 API"
 description: "声明插件命令和默认快捷键，使用类型化参数请求宿主操作，管理全局与应用内绑定、用户覆盖、按键冲突和调用取消。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 命令与快捷键 API
 
 声明插件命令与默认快捷键，通过类型化参数执行操作，并处理取消、冲突和持久化覆盖。
 
-API 3.17 使用 IPluginCommandCapability。命令描述 PluginCommandDescriptor 包含 Id、DisplayName、ArgumentSchema，并可设置 DefaultHotkey 与 IsGlobalHotkey。快捷键绑定是 Host 的配置和调度职责。
+在 `IPluginCommandCapability` 中提供命令 ID、名称与参数模式。设置 `DefaultHotkey` 才会注册快捷键。Host 负责保存绑定和调度，触发时传入空参数字典。
 
 <span id="pluginhotkeydefinition-字段" />
 <span id="完整示例" />
@@ -17,15 +17,14 @@ API 3.17 使用 IPluginCommandCapability。命令描述 PluginCommandDescriptor 
 
 ## 描述与执行
 
-以下为实现内的描述片段；Id 是插件自己的 PluginId：
+在 [GameRewind](/docs/plugins/developing/tutorial) 中，`backup` 需要 `configId`。应用内快捷键 `Ctrl+Shift+F8` 绑定独立命令 `backup-single`，通过 `configQuery` 查询本插件类型的项目。清单还申请 `backupRequest` 和 `logging`。
 
-```csharp
-new PluginCommandDescriptor(new PluginCommandId(Id, "backup"), "Backup",
-    JsonSerializer.SerializeToElement(new { type = "object" }))
-{ DefaultHotkey = "Ctrl+Shift+B", IsGlobalHotkey = true };
-```
+import CodeBlock from '@theme/CodeBlock';
+import GameCommands from '!!raw-loader!@site/examples/plugins/GameRewind/Plugin.Commands.cs';
 
-完整可构建实现见[GameRewind 教程](/docs/plugins/developing/tutorial)。ExecuteAsync 接收命令身份、JsonElement 参数与调用上下文，返回明确 OperationOutcome 和诊断。快捷键不应重复实现备份流程，应使用已声明的 Backups／Restores 服务。
+<CodeBlock language="csharp" title="GameRewind/Plugin.Commands.cs">{GameCommands}</CodeBlock>
+
+在测试环境依次尝试零个、两个和一个 GameRewind 项目。前两种情况返回 `Blocked` 和 `example.no_project` 或 `example.multiple_projects`，不发起备份。仅有一个项目时会实际备份该项目，确认历史中有预期的来源。取消或停用时关联令牌会通知查询和备份服务。
 
 <span id="全局热键-vs-应用内快捷键" />
 <span id="设计建议" />

@@ -2,7 +2,7 @@
 sidebar_position: 5
 title: "Artifact transformation, incrementals and materialization"
 description: "Implement immutable artifact transforms, incremental input and isolated materialization, with fixed file views for history and Host-managed dependencies."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Artifact transformation, incrementals and materialization
@@ -47,3 +47,12 @@ A materializer can also implement `IArtifactFileViewProvider` to open a read-onl
 ## Validation
 
 Cover Full and ChangesOnly input, deletion lists, missing dependencies, stale revisions, invalid paths, cancellation and recovery after commit. Load domain-format results in the real application as well. See the [domain merge reference](/docs/plugins/developing/plugin-api#semantic-merge).
+
+## Pair a transform with a restore
+
+Use the [TextRewind 0.3.0 manifest](https://github.com/Leafuke/FolderRewind-Plugin-Text/blob/v0.3.0/TextRewind/manifest.json), an ordinary folder project and a practice directory containing just `options.txt`.
+
+1. Write `level=1`. Record the length and SHA-256. Enable [semantic backup](/docs/guides/semantic-backup) and verify that the `content-bundle` transformer produces a representation owned by `com.folderrewind.textrewind` with format `content-bundle` version `1`.
+2. Change the value to `level=2` and back up again. For `ChangesOnly` input, inspect the change list and baseline dependencies. Keep all artifacts required by both versions.
+3. Materialize each version with `content-materializer` in isolated workspaces. Check the original hash for the first file and `level=2` for the second. Compare encoding and line endings too.
+4. On disposable copies, simulate a missing dependency or incorrect hash. Stop using a representation when its materializer is unavailable or verification fails. On pre-commit cancellation, release temporary files and read leases and check the destination is intact. After commit, follow recovery diagnostics and check what was persisted.

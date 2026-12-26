@@ -2,14 +2,20 @@
 sidebar_position: 3
 title: "备份文件与历史存储"
 description: "了解归档、不可变历史数据包、本机索引与工作区的存放方式，按版本依赖准备备份，并正确迁移和维护历史资料。"
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # 备份文件与历史存储
 
 <span id="备份载荷与原生历史存储规范" />
 
-一个可还原版本由历史记录和实际文件共同组成。历史保存来源、分支与版本关系，归档或插件 Artifact 保存可恢复内容。
+| 你要找什么 | 从哪里开始 |
+| --- | --- |
+| 备份文件 | 查看项目设置中的备份位置。要取回某个旧文件，先[导出该版本](/docs/guides/history-timeline#one-file)，单独打开增量包可能找不到它。 |
+| 换机所需的全部资料 | 先[选择迁移包类型](/docs/guides/data-migration#package)，另备密码与所需插件。 |
+| 历史中有记录却不能还原的版本 | 查看归档位置与缺失依赖。只有云副本时，先[准备离线副本](/docs/guides/cloud-recovery#offline)。 |
+
+历史记录说明各个版本之间的关系。要找回文件，还需要当时保存的内容。
 
 <span id="备份文件存储结构" />
 
@@ -25,7 +31,7 @@ reviewed_baseline: "1.10-api3.17"
 └─ quarantine/
 ```
 
-`packs` 保存不可变共享事实，`index` 支持查询，`local-state` 保存本机工作区和副本位置。归档通过 Representation／Replica 定位，通常在项目选择的备份位置或受控存储中。
+应用数据目录取决于[安装渠道](/docs/getting-started/installation#数据目录与安装渠道)。`packs` 保存可在设备间共享的历史记录，`index` 方便检索，`local-state` 记录本机工作目录状态与副本位置。重建索引会重新读取已有记录，无法找回丢失的归档。
 
 <span id="metadatajson-版本说明" />
 <span id="命名格式规范" />
@@ -38,9 +44,7 @@ reviewed_baseline: "1.10-api3.17"
 
 ## 从一次备份到一个版本
 
-Backup Run 记录本次参与来源的结果。每个 Source Checkpoint 指向一个来源版本，并记录历史延续。Version Representation 描述物化方式和依赖，Storage Replica 描述一份副本。
-
-一个 Commit Pack 原子公开关联事实。备注、Pin 与展示策略使用 Annotation 更新。寻找备份时，以应用中的来源与版本为入口。
+一次任务可以备份多个来源，每个来源有自己的检查点。例如，照片文件夹没有变化，可以沿用上次的版本，同时文稿文件夹生成了新版本。开发者可进一步了解[共享历史与本机状态](/docs/architecture/data-models)。
 
 <span id="与重建历史记录的关系" />
 <span id="相关链接" />
@@ -48,9 +52,7 @@ Backup Run 记录本次参与来源的结果。每个 Source Checkpoint 指向�
 
 ## 移动与维护
 
-迁移时分别准备配置、`.frhistory` 和实际归档。历史传输包携带 Pack，归档及增量依赖另外复制，见[数据迁移](/docs/guides/data-migration)。
-
-重建索引会重新读取 Pack。文件或依赖缺失时，优先准备可靠本地副本或云副本，再检查可还原状态。旧版备份通过接管报告定位和验证。
+引用包记录查找归档的线索，迁移时要另带完整备份目录。选择「将备份文件一并打包」后，所选历史需要的归档和依赖会随包带走。两者都可使用 `.frhistory` 扩展名。以导出选项和实际试还原结果为准。详见[数据迁移](/docs/guides/data-migration#package)。
 
 <span id="自动清理与安全删除" />
 <span id="重要标记与自动清理" />

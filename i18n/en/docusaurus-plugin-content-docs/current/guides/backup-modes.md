@@ -2,20 +2,26 @@
 sidebar_position: 2
 title: "Backup modes and retention"
 description: "Choose between full and incremental backups, restore older archives after upgrading, and configure per-source retention, cleanup and compression."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Backup modes and retention
 
-Choose Full when you need an independent archive of the entire source. Smart can save space when you back up frequently and only a few files change each time.
+Choose Full when you need an independent archive of the files included by your backup rules. Smart can save space when you back up frequently and only a few files change each time.
 
-![The Resources tab holds per-source retention, immediate cleanup and reports.](/img/docs/v1-9-6/retention-detail-en-light-1305.webp)
+import DocScreenshot from '@site/src/components/DocScreenshot';
+
+<DocScreenshot src="/img/docs/v1-9-6/retention-detail-en-light-1305.webp" alt="The Resources tab holds per-source retention, immediate cleanup and reports." />
 
 *The Resources tab holds per-source retention, immediate cleanup and reports.*
 
-## Folder copies
+<span id="folder-copies" />
 
-This option is available in 1.11 development builds. Consider a document you edit every day. Choose **Version history** when creating the project if you want to recover earlier drafts. Choose **Folder copy** if you want the latest copy on another drive, ready to open in File Explorer. If you later want both, create a second project with the same sources.
+## Folder copies {/* #folder-copy */}
+
+Version 1.11 introduced a choice of two storage modes when you create a project. Consider a document you edit every day. Choose **Version history** when creating the project if you want to recover earlier drafts. Choose **Folder copy** if you want the latest copy on another drive, ready to open in File Explorer. If you later want both, create a second project with the same sources.
+
+A folder copy stores ordinary files without archive encryption. Anyone with read access to that directory can open them. To keep encrypted versions, use [an encrypted project](/docs/guides/encryption) with Version history.
 
 1. Add the folder containing the document. Choose a parent directory outside the source and review the subfolder assigned to each source.
 2. After the first backup, select **Open copy** and open the document. Edit the source document and back it up again to update the copy. Files you delete from the source stay in the copy.
@@ -34,7 +40,7 @@ This option is available in 1.11 development builds. Consider a document you edi
 | Smart | Records additions, changes and deletions relative to a baseline; restore needs the baseline and incremental chain | Large folders with small changes between saves |
 | Rolling (1.10) | Creates a new complete archive from a trusted baseline and keeps previous archives | Falls back to Full if the baseline is unavailable |
 
-**After upgrading to a 1.11 development build**, older projects set to Rolling or Overwrite now create Full backups. You can still restore existing rolling archives from History. The old Incremental setting maps to Smart. On the restore page, Overwrite refers to how files are written back.
+**After upgrading to 1.11 or later**, older projects set to Rolling or Overwrite now create Full backups. You can still restore existing rolling archives from History. The old Incremental setting maps to Smart. On the restore page, Overwrite refers to how files are written back.
 
 <span id="how-to-configure" />
 <span id="key-settings-strongly-related-to-mode" />
@@ -45,6 +51,8 @@ This option is available in 1.11 development builds. Consider a document you edi
 Choose the mode, archive format and location in the project's backup policy. A full capture covers the source's managed range; excluded content is outside that backup.
 
 The default Smart chain limit is 5, after which a new Full baseline is created. Skip if unchanged can mean a run creates no new version. Test additions, changes and deletions after changing modes.
+
+For a full source with a compatible plugin, see [experimental semantic backup](/docs/guides/semantic-backup). Restoring these versions requires the plugin, even when you have a self-contained checkpoint.
 
 ## Keep the latest N versions
 

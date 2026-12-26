@@ -2,20 +2,49 @@
 sidebar_position: 16
 title: "Merge Minecraft worlds"
 description: "Merge Java world branches with MineRewind, choose Conservative or Terrain first, resolve chunk conflicts on the map and review the result."
-reviewed_baseline: "development-1.11-api3.25"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Merge Minecraft worlds
 
-Branches let you try a build, terrain changes or a different approach separately. To bring changes together, select MineRewind's Minecraft semantic merge in the merge workspace and work through the changes by world and chunk.
+| Your inputs | Where to start | Result |
+| --- | --- | --- |
+| Two separate Java saves. No shared ancestor required. | Tools → MineRewind → Merge world terrain | A new world in a separate folder. Both inputs stay intact. |
+| Two branches of one world with a common ancestor | Advanced history → merge workspace | Review and apply to update the target branch and world. |
 
 ## Merge terrain from two independent saves (experimental)
 
 Suppose you want a city from an old world at the same coordinates in another save. Open **Tools → MineRewind → Merge world terrain**. The tool uses the target world as its base and writes the result to a new directory. It keeps both original saves.
 
-1. Save and exit both worlds. Choose the save containing the city as the source and the world you want to play as the target. Select **Load both worlds**. The tool supports Java 1.20.4 and 26.1.2. Both saves must use the same supported data version and compatible Overworld layouts and data pack configurations.
+1. Save and close both worlds. Select the city’s save as the source and the world you plan to play as the target, then select **Load both worlds**. Both need **the same Java data version** supported by map preview, for example two 1.20.4 saves or two 26.1.2 saves. They also need compatible Overworld layouts and data packs. Mod support alone does not guarantee map support. If the tool reports a mismatch, stop and keep both originals.
 2. Select the chunks around the city. You can fill chunks that the target has never generated. Where both worlds have terrain, compare the maps and choose **Use source** or **Keep target**. Using the source replaces the whole chunk column, including underground blocks and points of interest. Players, ordinary entities and the world seed come from the target save.
 3. Select **Preview changes** and check how many chunks will be filled, replaced or kept. Confirm the output location and select **Create new world**. Open the result in a compatible game instance. Inspect walls and tunnels where they cross a chunk boundary, particularly when the two worlds have different seeds.
+
+<figure>
+  <svg viewBox="0 0 484 178" role="img" aria-label="Each square represents one chunk. Only the top left chunk comes from the source. The other three keep the target terrain." style={{width: '100%', maxWidth: 600}}>
+    <g fill="currentColor" fontSize="17" textAnchor="middle">
+      <text x="74" y="20">Source</text>
+      <text x="242" y="20">Target</text>
+      <text x="410" y="20">New world</text>
+      <text x="158" y="105">+</text><text x="326" y="105">→</text>
+    </g>
+    <g fill="#147859">
+      <rect x="10" y="36" width="128" height="128" />
+      <rect x="178" y="36" width="128" height="128" />
+      <rect x="346" y="36" width="128" height="128" />
+    </g>
+    <path fill="none" stroke="#80d5ff" strokeWidth="16" d="M178 67 H255 V164 M410 67 H423 V164" />
+    <path fill="none" stroke="#ffd357" strokeWidth="14" d="M26 67 H122 M362 67 H410" />
+    <path stroke="white" strokeDasharray="4 3" d="M10 100 H138 M74 36 V164 M178 100 H306 M242 36 V164 M346 100 H474 M410 36 V164" />
+    <g fill="none" stroke="#ffd357" strokeWidth="3">
+      <rect x="10" y="36" width="64" height="64" />
+      <rect x="346" y="36" width="64" height="64" />
+    </g>
+  </svg>
+  <figcaption>Example · The wall in the source spans two chunks. If you replace only the top left chunk, the wall ends at the boundary. Select both top chunks to bring the full wall across, then check what they will replace underground.</figcaption>
+</figure>
+
+That completes the separate-save workflow. The remaining steps apply only to branches.
 
 ## Prepare both sides
 

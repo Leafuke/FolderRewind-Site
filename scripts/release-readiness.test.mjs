@@ -122,3 +122,46 @@ test('network failure identifies the public endpoint', async () => {
   f.fetchImpl = async () => { throw new TypeError('network unavailable'); };
   await assert.rejects(checkPublicRelease(f), /https:\/\/api\.nuget\.org\/.*network unavailable/);
 });
+
+function splitReleaseFixture() {
+  const f = fixture({api: '3.28', sdk: '3.28.0', hostVersion: '1.11.5.0', hostTag: 'v1.11.5',
+    pluginVersion: '1.11.5', pluginTag: 'v1.11.5'});
+  const content = Buffer.from('standalone text plugin');
+  const name = 'TextRewind-0.3.0.frplugin';
+  const url = 'https://github.com/Leafuke/FolderRewind-Plugin-Text/releases/download/v0.3.0/' + name;
+  f.baseline.exampleApi = '3.17';
+  f.baseline.exampleSdk = '3.17.0';
+  f.baseline.publicPluginApi = '3.25';
+  f.baseline.textPlugin = {tag: 'v0.3.0', version: '0.3.0', api: '3.28', sha256: sha(content)};
+  f.data.get('https://api.nuget.org/v3-flatcontainer/folderrewind.plugin.abstractions/index.json').versions.push('3.17.0');
+  f.catalog.entries[0].pluginApi.minor = 25;
+  f.catalog.entries.push({pluginId: 'com.folderrewind.textrewind', version: '0.3.0', channel: 'stable',
+    pluginApi: {major: 3, minor: 28}, artifact: {url, sha256: sha(content)}});
+  f.data.set('https://api.github.com/repos/Leafuke/FolderRewind-Plugin-Text/releases/tags/v0.3.0',
+    {tag_name: 'v0.3.0', published_at: '2026-12-24T12:48:00Z', assets: [{name, browser_download_url: url}]});
+  f.data.set(url, content);
+  f.restoreSdk = async () => true;
+  return f;
+}
+
+test('the current SDK and the examples can target different published API versions', async () => {
+  const f = splitReleaseFixture();
+  const restored = [];
+  f.restoreSdk = async version => { restored.push(version); return true; };
+  const result = await checkPublicRelease(f);
+  assert.equal(result.ready, true, result.failures.join('\n'));
+  assert.deepEqual(restored, ['3.28.0', '3.17.0']);
+  assert.equal(result.downloads.length, 4);
+});
+
+test('unavailable example SDK, incompatible TextRewind or changed bytes close the release gate', async () => {
+  const f = splitReleaseFixture();
+  f.restoreSdk = async version => version !== '3.17.0';
+  f.catalog.entries[1].pluginApi.minor = 29;
+  f.data.set(f.catalog.entries[1].artifact.url, 'changed');
+  const result = await checkPublicRelease(f);
+  assert.equal(result.ready, false);
+  assert.match(result.failures.join(' '), /Example SDK/);
+  assert.match(result.failures.join(' '), /Catalog.*TextRewind/);
+  assert.match(result.failures.join(' '), /checksum mismatch: TextRewind/);
+});

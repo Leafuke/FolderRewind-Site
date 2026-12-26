@@ -1,30 +1,37 @@
 ---
 title: Releasing plugins, the SDK and FolderRewind
 description: A repeatable cross-repository release sequence covering candidate verification, NuGet publication, frozen plugins, bundled Host payloads and public Setup assets.
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Releasing plugins, the SDK and FolderRewind
 
-Commands use FolderRewind / MineRewind **1.10.0** and Plugin API / NuGet **3.17 / 3.17.0** as examples. Version changes, file generation, upload success and public restore are separate stages; public records determine publication status. Stop subsequent release steps on any nonzero PowerShell command exit code.
+The workflow references below identify released versions. Use new version numbers and pushed commits for a future release. Never republish existing tags. Stop at the first nonzero command exit code.
+
+| Repository and workflow | Reviewed revision | Version and distribution |
+| --- | --- | --- |
+| [FolderRewind](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/plugin-v3-hardening.yml) | `7387e6a` | `v1.11.5` · API 3.28 · SDK 3.28.0 |
+| [MineRewind](https://github.com/Leafuke/FolderRewind-Plugin-Minecraft/blob/v1.11.5/.github/workflows/release-plugin-v3.yml) | `288a29e` | `v1.11.5` · API 3.25 · bundled |
+| [TextRewind](https://github.com/Leafuke/FolderRewind-Plugin-Text/blob/v0.3.0/.github/workflows/release-plugin.yml) | `618b371` | `v0.3.0` · API 3.28 · separate installation |
+| [Catalog](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/tree/408d5ba9b08cfc6f29a049ca0432d46d32427d68/.github/workflows) | `408d5ba` | verify published assets before catalog updates |
 
 ## Release order and versions
 
 1. Freeze Host API sources, test the SDK candidate with the independent plugin, then publish NuGet.
 2. Wait for public restore, then freeze public SDK provenance and hashes.
 3. Build, test and package the plugin with the public SDK; publish the exact `.frplugin` and SHA-256.
-4. Bundle the same bytes in Host, update the preset and application versions, verify, then run Release Setup.
+4. Bundle the verified MineRewind package unchanged, update the preset and Host versions, verify and run Release Setup. Keep TextRewind separate.
 5. Verify public downloads before updating the independent Catalog and website. Retain previous public releases for rollback.
 
 | Identity | Example | Location and rule |
 | --- | --- | --- |
-| Host product / Windows package | `1.10.0` / `1.10.0.0` | `src/FolderRewind/FolderRewind.csproj`, `Package.appxmanifest`, default `ProductVersion` in both Installer `.wixproj` files |
-| Plugin product | `1.10.0` | `Version` in `MineRewind/MineRewind.csproj` matches `version` in `manifest.json` |
-| Required plugin API | `3.17` | Manifest `pluginApi`; matching major, Host minor at least the required minor |
-| NuGet SDK | `3.17.0` | Abstractions `Version`, `PackageVersion`, `FileVersion`; exact plugin `PluginApiPackageVersion` |
+| Host product / Windows package | `1.11.5` / `1.11.5.0` | `src/FolderRewind/FolderRewind.csproj`, `Package.appxmanifest`, default `ProductVersion` in both Installer `.wixproj` files |
+| Plugin product | `1.11.5` | `Version` in `MineRewind/MineRewind.csproj` matches `version` in `manifest.json` |
+| Minimum plugin API | MineRewind `3.25`, TextRewind `3.28` | Each manifest’s `pluginApi`. The Host must match the major and meet the minimum minor |
+| NuGet SDK | `3.28.0` | Abstractions `Version`, `PackageVersion` and `FileVersion`. Plugins independently pin `PluginApiPackageVersion`. This MineRewind release uses `3.25.0` |
 | API assembly identity | `3.0.0.0` | Unchanged throughout API 3.x, independent of product versions |
 
-A product-only update can reuse an unchanged, published SDK. Do not rename the API package to `1.10.0` to match product versions.
+A product-only update can reuse an unchanged, published SDK. Do not rename the API package to `1.11.5` to match product versions.
 
 ## 1. Prepare repositories and commit sources
 
@@ -34,15 +41,19 @@ Check Host, MineRewind and Site independently, and Catalog when needed. Nested p
 $HostRoot = 'D:\Programs\FolderRewind'
 $PluginRoot = Join-Path $HostRoot 'FolderRewind-Plugin-Minecraft'
 $SiteRoot = Join-Path $HostRoot 'FolderRewind-Site'
-$ProductVersion = '1.10.0'
-$WindowsVersion = '1.10.0.0'
-$ApiVersion = '3.17.0'
+$TextRoot = Join-Path $HostRoot 'FolderRewind-Plugin-Text'
+$ProductVersion = '1.11.5'
+$WindowsVersion = '1.11.5.0'
+$ApiVersion = '3.28.0'
+$MineVersion = '1.11.5'
+$MineSdkVersion = '3.25.0'
 git -C $HostRoot status --short
 git -C $PluginRoot status --short
 git -C $SiteRoot status --short
+git -C $TextRoot status --short
 ```
 
-Commit under each repository's conventions using Conventional Commits, for example `chore(release): 准备 1.10.0 发布`. Push required branches and commits, recording exact SHAs. Commit API sources before packing so the NuGet repository commit identifies the candidate's source. Keep candidates, logs, screenshots and acceptance results in ignored `artifacts/` directories.
+Commit under each repository's conventions using Conventional Commits, for example `chore(release): 准备 1.11.5 发布`. Push required branches and commits, recording exact SHAs. Commit API sources before packing so the NuGet repository commit identifies the candidate's source. Keep candidates, logs, screenshots and acceptance results in ignored `artifacts/` directories.
 
 ## 2. Verify and publish NuGet
 
@@ -59,7 +70,7 @@ $ApiCandidate = Join-Path $HostRoot "$ApiOutput/FolderRewind.Plugin.Abstractions
 
 The candidate must contain only the BCL-only API DLL, XML documentation, README and NuGet metadata, with no package dependencies or Host/Core/Runtime/WinUI implementation. Verify MineRewind using a separate candidate feed and empty NuGet cache before publication; old same-version machine caches are insufficient.
 
-For local candidate verification, create a temporary configuration containing only the candidate directory and NuGet.org. Pass `-p:PluginApiPackageVersion=$ApiVersion` through plugin restore, build and test, using both test commands in step 4 without publishing production packages. Keep temporary configuration and caches in artifacts rather than retaining a local source in production NuGet.Config. The automated workflow already performs this candidate override.
+Follow the [pinned candidate workflow](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/plugin-v3-hardening.yml#L115-L184). `New-DevelopmentPluginContract.ps1` generates temporary provenance and NuGet configuration. Each plugin runs its own `tools/Build-Plugin.ps1`. Retarget the MineRewind SDK and manifest only in a disposable candidate checkout. Keep test evidence and use each plugin’s pinned public SDK for release.
 
 ### Automated default-branch publication
 
@@ -71,10 +82,11 @@ $PluginCommit = git -C $PluginRoot rev-parse HEAD
 gh workflow run plugin-v3-hardening.yml -R Leafuke/FolderRewind --ref $DefaultBranch -f publish_api=true -f "plugin_ref=$PluginCommit"
 gh run list -R Leafuke/FolderRewind --workflow plugin-v3-hardening.yml --event workflow_dispatch --limit 5
 # Check this run's branch and SHA, then assign its actual ID to $ApiRunId.
+$ApiRunId = Read-Host 'Verified API run ID'
 gh run watch $ApiRunId -R Leafuke/FolderRewind --exit-status
 ```
 
-`publish_api=true` publishes on the default branch; omitting it runs validation. Check publication against this branch, SHA, run results and NuGet indexing. Download this run's `plugin-api-candidate` and use those tested bytes for `$ApiCandidate`.
+Publication requires the default branch and `publish_api=true`. For validation only, keep a nonempty `plugin_ref` and set `publish_api=false`. Omitting both skips the two-plugin candidate job. Check branch, SHA, workflow result and NuGet index. Download that run’s `plugin-api-candidate` and point `$ApiCandidate` at the tested package.
 
 ### Authorized manual publication
 
@@ -89,7 +101,7 @@ A maintainer or CI Secret supplies the key; GitHub Secrets cannot be downloaded 
 
 ## 3. Freeze the public SDK
 
-Wait for NuGet validation and indexing. Once the public index includes the version, run this from the **Host commit that produced the candidate**:
+Wait for the target version to appear in the NuGet index. **Run the export below only when intentionally upgrading MineRewind to this SDK**, from the Host commit that produced the candidate. Skip export for MineRewind 1.11.5, which retains SDK 3.25.0. TextRewind verifies 3.28.0 in its own workflow.
 
 ```powershell
 Set-Location $HostRoot
@@ -115,9 +127,9 @@ Update product versions in the plugin project and manifest, keeping API requirem
 
 ```powershell
 Set-Location $PluginRoot
-$PublicCache = "artifacts/public-sdk-$ApiVersion-$([guid]::NewGuid().ToString('N'))"
+$PublicCache = "artifacts/public-sdk-$MineSdkVersion-$([guid]::NewGuid().ToString('N'))"
 ./tools/Build-Plugin.ps1 -PackageCache $PublicCache
-$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$ProductVersion.frplugin"
+$PluginPackage = Join-Path $PluginRoot "artifacts/packages/MineRewind-$MineVersion.frplugin"
 Get-Content "$PluginPackage.sha256"
 ```
 
@@ -134,7 +146,7 @@ gh workflow run release-plugin-v3.yml -R Leafuke/FolderRewind-Plugin-Minecraft -
 gh workflow run release-plugin.yml -R Leafuke/FolderRewind-Plugin-Text --ref main -f publish=true
 ```
 
-Download and verify the public package and SHA-256, then copy the **same bytes** to Host `src/FolderRewind/Assets/Plugins/` and update `packagePath` in `Assets/PluginPresets/minecraft-enhanced-experience.v1.json`. Remove or move only superseded repository bundles, finishing with exactly one MineRewind package and checksum. Do not rebuild a published version or replace attachments with `--clobber`.
+Copy only the published MineRewind package and checksum unchanged into Host `src/FolderRewind/Assets/Plugins/`. Check `packagePath` in `Assets/PluginPresets/minecraft-enhanced-experience.v1.json` and keep exactly this MineRewind version and checksum. Compute public and bundled SHA-256 values separately. Both 1.11.5 hashes begin with `349e563dde71`. Compare all digits. Verify TextRewind separately against its catalog entry. Never rebuild a published version or overwrite assets.
 
 ## 6. Verify and publish FolderRewind
 
@@ -144,26 +156,32 @@ Align application and installer versions in the table and prepare bilingual Host
 Set-Location $HostRoot
 ./scripts/release/Get-SetupReleaseMetadata.ps1
 dotnet restore FolderRewind.slnx -p:Platform=x64
-dotnet build FolderRewind.slnx -c Debug -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false --no-restore
+$sevenZip = ./scripts/build/Stage-SevenZip.ps1 -Platform x64 | Select-Object -Last 1
+dotnet build FolderRewind.slnx -c Debug -p:Platform=x64 -p:GenerateAppxPackageOnBuild=false "-p:SevenZipExecutable=$sevenZip" --no-restore
 ./scripts/test/Invoke-SetupCoreTests.ps1
 ```
 
 Automated UI acceptance uses winapp by default; record installation, older-version upgrade, uninstall and real-game acceptance separately. `Test-Legacy182ReleasePayload.ps1` verifies a single plugin, manifest and hashes in build/unpacked payloads, not installer execution.
 
-Commit and push the final Host branch, recording `$HostCommit`. Execute this only when choosing to publish the application publicly:
+Commit and push the final Host branch. These commands **verify only** and force core tests. Check the source SHA in the list before assigning `$SetupRunId`.
 
 ```powershell
 $HostBranch = git -C $HostRoot branch --show-current
 $HostCommit = git -C $HostRoot rev-parse HEAD
-gh workflow run release-setup.yml -R Leafuke/FolderRewind --ref $HostBranch
+gh workflow run release-setup.yml -R Leafuke/FolderRewind --ref $HostBranch -f verify_only=true -f force_core_tests=true
 gh run list -R Leafuke/FolderRewind --workflow release-setup.yml --event workflow_dispatch --limit 5
+$SetupRunId = Read-Host 'Verified workflow run ID'
 gh run watch $SetupRunId -R Leafuke/FolderRewind --exit-status
+
+```
+
+**To publish**, verify version and SHA, then run [Release Setup](https://github.com/Leafuke/FolderRewind/blob/v1.11.5/.github/workflows/release-setup.yml) again with `verify_only=false`. That is the default and publishes as Latest on success. The workflow can reuse verified core test evidence or run fresh tests. Check the two x64 and ARM64 Setup EXEs and their checksums for exactly four assets. Keep internal MSI files, tests and fault-injection outputs private.
+
+```powershell
 gh release view "v$ProductVersion" -R Leafuke/FolderRewind --json url,isDraft,isPrerelease,assets
 ```
 
-**Release Setup automatically publishes and marks Latest, with no additional manual approval.** It checks version, tag and source SHA, runs four core test suites, builds frozen x64/ARM64 candidates, aggregates tests, resources, ICE, production identity, migration payload and exact hash evidence, then publishes two Setup EXEs and their SHA-256 files: four attachments total. Internal MSIs, test support assemblies and fault-injection payloads must not be public attachments.
-
-Reports are preserved in `setup-release-report`. `installerExperience: not-run` does not mean manual installation experience passed. For local candidates only, use `scripts/build/Build-SetupCandidate.ps1 -Platform x64 -Version $WindowsVersion`, building ARM64 separately. Do not start production publication merely to obtain candidates.
+Reports are preserved in `setup-release-report`. `installerExperience: not-run` does not mean manual installation experience passed. For local candidates only, use `scripts/build/Build-SetupCandidate.ps1 -Platform x64 -Version $WindowsVersion`, building ARM64 separately. For remote verification explicitly use `verify_only=true`.
 
 ## 7. Catalog, website and post-release checks
 
@@ -184,7 +202,7 @@ The Catalog is the source of installation and update facts. Replacing a Host bun
    ```
 
    Keep `public/catalog.v1.json` generated rather than editing it manually. Open a PR, check CI and merge into `main`; the existing workflow regenerates and deploys GitHub Pages. Check the [public Catalog](https://leafuke.github.io/FolderRewind-Plugin-Catalog/catalog.v1.json), then verify update discovery, download and installation in Host.
-4. Use [`update-plugin.yml`](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/blob/main/.github/workflows/update-plugin.yml) only for updates whose declarations are unchanged. Its `pluginId`, `version`, `artifactUrl` and `sha256` inputs create a PR updating the version, stable channel and artifact facts. It does not update API, architectures, Host services or Artifact summaries. An API 3.6 to 3.17 upgrade therefore needs a complete declaration update first.
+4. Use [`update-plugin.yml`](https://github.com/Leafuke/FolderRewind-Plugin-Catalog/blob/main/.github/workflows/update-plugin.yml) only for updates whose declarations are unchanged. Its `pluginId`, `version`, `artifactUrl` and `sha256` inputs create a PR updating the version, stable channel and artifact facts. It does not update API, architectures, Host services or Artifact summaries. An API 3.6 to 3.28 upgrade therefore needs a complete declaration update first.
 5. Check that installation channels in `presets` match the entry; a stable publication should not still request candidate. The current format permits one entry per PluginId; retain older versions in Releases. Removing an entry or lowering its version does not downgrade installed plugins. Fix a published version with a higher version instead of replacing its attachments.
 
 ### Website and public assets
@@ -193,13 +211,13 @@ Update both website languages, download links and genuinely published baselines.
 
 ```powershell
 Set-Location $SiteRoot
-npm run check:i18n
-npm run typecheck
-npm run check:contracts
-npm run build
-npm run check:built-docs
+npm run check:all
 ```
 
 Website `check:release` and `prepare:release` read the reviewed publication baseline. Record Host and plugin tags separately, with the public SDK, exact artifact hashes and Catalog binding. Blog dates use official publication time in Asia/Shanghai. Record website checks, screenshots and real-game scenarios with their actual results.
 
-Finally check empty-cache NuGet restore, matching public/bundled plugin hashes, Host tag at the frozen SHA, exactly four public application attachments with valid checksums, and matching Catalog/website versions. Preserve failed candidates and run evidence, fix and reverify, without mixing files from other commits or runs.
+Finally check empty-cache NuGet restore, matching public and bundled MineRewind hashes, Host tag at the frozen SHA, exactly four public application attachments with valid checksums, and matching Catalog/website versions. Preserve failed candidates and run evidence, fix and reverify, without mixing files from other commits or runs.
+
+## Historical exception for 1.10.0
+
+[Host v1.10.0](https://github.com/Leafuke/FolderRewind/blob/v1.10.0/.github/workflows/plugin-v3-hardening.yml) tested only MineRewind and required `plugin_ref` for API publication. The plugin tag was `1.10.0`. That revision lacked the current `publish` input and `tools/Build-Plugin.ps1`. In the website’s `audit/baseline.json`, `previous110` records separate public (`57795c25…`) and bundled (`acf63fba…`) identities. Compare each historical package with its own full digest. The difference alone does not establish corruption.

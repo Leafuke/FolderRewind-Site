@@ -2,7 +2,7 @@
 sidebar_position: 3
 title: "Automatic backup tasks"
 description: "Run backups by interval, schedule, startup or file unlock, choose sources and review background results alongside retention and cloud uploads."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Automatic backup tasks
@@ -41,7 +41,7 @@ File unlock responds to a change from occupied to released. For Minecraft, try `
 
 Check the source selection and save. Use Tasks to review the trigger time and result, or select the [notification center](/docs/guides/notifications) for a summary.
 
-Successful automatic backups and no-change results stay quiet. Important warnings and errors follow your notification settings. Skip when unchanged avoids repeated archives. A configured threshold can stop a task after consecutive unchanged runs; changes reset the counter.
+Successful automatic backups and no-change results stay quiet. Important warnings and errors follow your notification settings. Skip when unchanged avoids repeated archives. A configured threshold can stop a task after consecutive unchanged runs.
 
 <span id="recommended-combinations" />
 <span id="related-links" />
@@ -58,7 +58,11 @@ After testing cloud connections and recovery, enable uploads after backups. Loca
 <span id="troubleshooting" />
 <span id="if-a-task-does-not-run" />
 
-## Pause, cancel and troubleshoot
+<span id="pause-cancel-and-troubleshoot" />
+
+## Pause, cancel and troubleshoot {/* #stopped */}
+
+For example, if you set a limit of three unchanged runs, a change on run three resets the count. If all three runs find no changes and automation turns off, editing a file later will not restart it. Re-enable automation in project settings, save and check the next scheduled run in **Backup tasks**. A quiet notification alone does not tell you whether the task ran.
 
 Turn off automation or stop a task to prevent later triggers. Cancel running backups from Tasks and wait for cleanup before another operation on the same project. The initial backup started by the creation wizard is also available in global Tasks.
 

@@ -2,14 +2,22 @@
 sidebar_position: 1
 title: "Minecraft overview"
 description: "Protect Minecraft saves with bundled MineRewind, including discovery, hot backup, player preservation, regions, maps, world merging and game integration."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Minecraft overview
 
 <span id="bundled-and-separate-releases" />
 
-Start with one world backup and add automatic saves, maps and in-game shortcuts as you need them. Bundled MineRewind recognizes Minecraft worlds and supplies their domain features.
+FolderRewind 1.11.5 includes MineRewind 1.11.5. A project stores your backup rules. Each world folder you add is a source. With the game closed, you can back up directly from the desktop. For in-game controls, first identify the computer that stores the world.
+
+| How you play | What to install and where |
+| --- | --- |
+| Java singleplayer | Enable MineRewind and install KnotLink locally. Put [MineBackup-Mod](./minebackup-mod.md) in the instance’s `mods` folder. |
+| Java LAN | The host follows the singleplayer setup. Guests do not need the backup application. |
+| Modded dedicated server | Run FolderRewind and KnotLink on the Windows server storing the world. Install the mod in the server’s `mods` folder. For other systems see [MineBackup server setup](../minebackup-v1/knotlink-integration.md). |
+| Spigot / Paper | Stop the server and back up offline first. Game integration needs a dedicated plugin in the server’s `plugins` folder. [Check builds and limits](./minebackup-plugin.md). |
+| Bedrock | Close the game and back up the whole folder. No Java mod or KnotLink is required. |
 
 <span id="1-save-discovery-and-batch-configuration" />
 <span id="minerewind-capabilities" />

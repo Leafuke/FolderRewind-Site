@@ -35,13 +35,17 @@ jobs:
         run: npm run test:i18n
 
       - name: Test localized search destinations
-        run: node --test scripts/search.test.mjs
+        run: npm run test:search
 
       - name: Type check
         run: npm run typecheck
 
       - name: Check reviewed documentation contracts
         run: npm run check:contracts
+
+      - name: Parse code examples without executing them
+        shell: pwsh
+        run: ./scripts/check-doc-snippets.ps1
 
       - name: Check images
         run: npm run check:images
@@ -65,6 +69,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
+      - name: Install dependencies for documentation checks
+        run: npm ci --ignore-scripts
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -80,6 +87,8 @@ jobs:
           repository: Leafuke/FolderRewind
           ref: ${{ steps.baseline.outputs.ref }}
           path: artifacts/host
+      - name: Check referenced commands and capabilities against the released Host
+        run: node scripts/check-doc-contracts.mjs artifacts/host
       - name: Build, pack and validate independent examples
         env:
           NUGET_PACKAGES: ${{ runner.temp }}/fr-public-packages

@@ -2,6 +2,7 @@
 sidebar_position: 7
 title: Backup Modes, Chain Integrity, and Safe Deletion
 description: Full, Smart, and Overwrite modes and Smart-chain maintenance rules in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # Backup Modes, Chain Integrity, and Safe Deletion
@@ -40,6 +41,8 @@ A Smart chain needs a usable Full baseline. Once the configured chain-length lim
 ## How retention counts versions
 
 With a retention count of three, MineBackup looks for the three most recent verified local versions of each source. The report flags damaged versions and can count an earlier healthy version in their place. Important versions, the current baseline, and required archives are also kept, so more than three files may remain on disk. A normal `keepCount` of zero means unlimited. Overwrite retains the latest usable overwrite backup. `maxSmartBackupsPerFull` controls how many increments can follow a Full.
+
+Suppose Monday’s Full is followed by Smart archives on Tuesday and Wednesday. All three are healthy. With a retention count of two, Tuesday and Wednesday still need Monday’s Full. You will see three files on disk. Keep the Monday archive in place.
 
 ## Smart safe deletion
 

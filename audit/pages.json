@@ -6,16 +6,16 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "not applicable; maintainer release procedure",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
       "sourceState": "released",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all",
       "screenshots": []
     },
     {
@@ -24,18 +24,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -44,18 +44,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -64,18 +64,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -84,18 +84,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -104,18 +104,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -124,18 +124,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -144,18 +144,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -164,18 +164,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -184,18 +184,17 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -204,22 +203,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "manualAcceptance": "pending",
+      "manualAcceptance": "Isolated 1.11.5 x64. Captured the creation wizard and ran a folder backup with test data.",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
-        "/img/docs/v1-9-6/creation-review-zh-light-1604.webp"
+        "/img/docs/v1-11-5/creation-1115-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
+      "screenshotReview": "Isolation build of tagged source. See the 1.11.5 capture manifest.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/getting-started/first-restore.md",
@@ -227,20 +224,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "manualAcceptance": "pending",
+      "manualAcceptance": "Isolated 1.11.5 x64. Tested Clean and Overwrite on a modified, a missing and an extra file.",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
-        "/img/docs/v1-9-6/restore-detail-zh-light-710.webp"
+        "/img/docs/v1-11-5/restore-1115-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "screenshotReview": "Isolation build of tagged source. See the 1.11.5 capture manifest.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -249,18 +245,17 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -269,20 +264,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "use the current installation and 1.9 upgrade guides",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "currentGuideStatus": "retired: old instructions removed; unlisted bookmark compatibility page",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
       "sourceState": "released",
-      "reviewedAt": "2026-10-31"
+      "reviewedAt": "2026-12-26"
     },
     {
       "path": "docs/guides/automation.md",
@@ -290,20 +284,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-9-6/automation-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -312,18 +305,17 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -332,23 +324,21 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-9-6/retention-detail-zh-light-1305.webp",
         "/img/docs/v1-9-6/cleanup-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/cloud-archive.md",
@@ -356,19 +346,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "manualAcceptance": "WinUI catalog and recoverable publication controls, plus real rclone publication against a controlled destination.",
+      "manualAcceptance": "Earlier evidence: WinUI catalog and recoverable publication controls, plus real rclone publication against a controlled destination.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/data-migration.md",
@@ -376,19 +365,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "manualAcceptance": "Released 1.10.2 writer bundle. Project binding and shared-parent workflows exercised on synthetic data.",
+      "manualAcceptance": "Verified both choices in the 1.11.5 export wizard. Complete cross-device transfer pending.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
-      "screenshots": [],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
+      "screenshots": [
+        "/img/docs/v1-11-5/migration-1115-zh-light-1604.webp"
+      ],
+      "screenshotReview": "Isolation build of tagged source. See the 1.11.5 capture manifest.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/encryption.md",
@@ -396,18 +386,17 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -416,20 +405,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-10-0/filters-110-zh-light-1604.webp"
       ],
-      "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -438,22 +426,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-9-6/manager-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/history-timeline.md",
@@ -461,20 +447,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-9-6/history-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -483,16 +468,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/backup-modes.md",
@@ -500,16 +488,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/ai-assisted-config.md",
@@ -517,16 +508,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/backup-restore.md",
@@ -534,16 +528,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
-      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "manualAcceptance": "MineBackup CLI 1.17.0 Windows x64. After a second backup, the pinned dry-run selected the first archive and preserved existing files.",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/jobs.md",
@@ -551,16 +548,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/linux-systemd.md",
@@ -568,16 +568,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/overview.md",
@@ -585,16 +588,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/profile-manifest.md",
@@ -602,16 +608,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
-      "manualAcceptance": "not-applicable",
+      "manualAcceptance": "The one-world JSON passed profile validate with MineBackup CLI 1.17.0 Windows x64.",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/quick-start.md",
@@ -619,16 +628,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
-      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "manualAcceptance": "MineBackup CLI 1.17.0 Windows x64. Synthetic local profile, backup, verify, dry-run and retention preview.",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/reference.md",
@@ -636,16 +648,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
-      "manualAcceptance": "Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
+      "manualAcceptance": "Earlier evidence: Windows CLI: isolated Full/Smart backup, verify, restore dry-run, retention preview, compaction preview and status.",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/serve.md",
@@ -653,16 +668,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/troubleshooting.md",
@@ -670,16 +688,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cli/windows-task-scheduler.md",
@@ -687,16 +708,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/headless-cli.md",
-        "MineBackup/src/cli/CliArguments.cpp"
+        "MineBackup v1.17.0",
+        "MineBackup/src/cli and MineBackup/src/runtime"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/cloud-archive.md",
@@ -704,16 +728,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/data-and-migration.md",
@@ -721,16 +748,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/data-and-migration.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/faq.md",
@@ -738,16 +768,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/filters.md",
@@ -755,16 +788,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/first-backup.md",
@@ -772,16 +808,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/first-config.md",
@@ -789,20 +828,23 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/guides/minebackup-v1/where-folder-saves.gif",
         "/img/docs/guides/minebackup-v1/where-bedrock-saves.jpg",
         "/img/docs/guides/minebackup-v1/pcl-to-find.gif"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/first-restore.md",
@@ -810,16 +852,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/history-and-restore.md",
@@ -827,16 +872,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/hot-backup.md",
@@ -844,16 +892,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Verify game integration with the companion build used on the target machine.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/installation.md",
@@ -861,16 +912,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/platform-support.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/knotlink-integration.md",
@@ -878,16 +932,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Verify game integration with the companion build used on the target machine.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/logging-and-diagnostics.md",
@@ -895,16 +952,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/logging-and-diagnostics.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/overview.md",
@@ -912,16 +972,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/platform-support.md",
@@ -929,16 +992,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/platform-support.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/service-mode.md",
@@ -946,16 +1012,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/data-and-migration.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/special-mode.md",
@@ -963,16 +1032,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minebackup-v1/troubleshooting.md",
@@ -980,16 +1052,19 @@
       "product": "MineBackup",
       "status": "source-checked",
       "sources": [
-        "MineBackup/docs/release-notes/v1.17.0.md",
-        "MineBackup/docs/headless-cli.md"
+        "MineBackup v1.17.0",
+        "MineBackup documentation and desktop workflows"
       ],
       "manualAcceptance": "not-applicable",
       "followUp": "Recheck when the documented product behavior changes.",
-      "responsibleCommit": "MineBackup ed851c833962",
-      "languageReview": "Chinese and English reviewed against MineBackup; generated article structure and links checked.",
+      "responsibleCommit": "MineBackup v1.17.0 03dbacf3460ab0935a723f7bbe18693162d8bf00",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all; built article links and original anchors checked in both locales."
+      "siteValidation": "npm run check:all",
+      "reviewedBaseline": "minebackup-1.17.0",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/death-rewind.md",
@@ -997,18 +1072,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1017,22 +1092,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/hot-restore.md",
@@ -1040,21 +1112,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/just-enough-accidents.md",
@@ -1062,18 +1132,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1082,21 +1152,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/minebackup-mod.md",
@@ -1104,20 +1172,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/minebackup-plugin.md",
@@ -1125,18 +1192,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1145,18 +1212,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1165,21 +1232,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
-      "manualAcceptance": "Two synthetic profiles activated the exact MineRewind package and exchanged region changes via the Host. Game-client play on separate computers is pending.",
+      "manualAcceptance": "Earlier evidence: Two synthetic profiles activated the exact MineRewind package and exchanged region changes via the Host. Game-client play on separate computers is pending.",
       "followUp": "Recheck against the final release candidate.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/selected-region-backup.md",
@@ -1187,21 +1252,21 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
-      "manualAcceptance": "pending",
+      "manualAcceptance": "Isolated 1.11.5 x64 with MineRewind. Selection (490,100) to (533,140) in a synthetic Java world gave bounds (0,0) to (1024,512). No game load.",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
-      "screenshots": [],
-      "screenshotReview": "not applicable; no screenshot",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
+      "screenshots": [
+        "/img/docs/v1-11-5/region-1115-zh-light-1604.webp"
+      ],
+      "screenshotReview": "Isolated build of tagged source with synthetic terrain. See the 1.11.5 capture manifest.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/troubleshooting.md",
@@ -1209,21 +1274,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind 1.11 working tree at d085a489bea1d92019a60b511530ed4945b589a6: Minecraft starter preset and localized controls",
-        "MineBackup-Mod 4.0.0 at 2ee2160b8cd4f4db121256a7e8d7fbf2142be777: maintained targets, commands and dedicated restore"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English game instructions checked against preset, settings and command labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "Passed npm run check:all, including both production builds and 158 original route/anchor sets (2026-12-03).",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/mini-window.md",
@@ -1231,18 +1294,17 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1251,19 +1313,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "Host Views/Recipes, RecipeLibrary, RecipeCatalogClient and OfficialRecipeCatalog",
-        "Companion repository schema, scripts/catalog.py and contribution Issue form"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "Check the complete workflow against the release build and the published catalog.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
-      "reviewedAt": "2026-12-25",
-      "languageReview": "Chinese and English reviewed against current source and UI labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/templates.md",
@@ -1271,18 +1332,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "Host Views/Recipes, RecipePolicyMapper, RecipeProjectUpdate and RecipeTrackingService"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "Check the complete workflow against the release build and the published catalog.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
-      "reviewedAt": "2026-12-25",
-      "languageReview": "Chinese and English reviewed against current source and UI labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/intro.md",
@@ -1290,20 +1351,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-9-6/home-zh-light-1604.webp"
       ],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1312,18 +1372,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1332,18 +1392,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1352,18 +1412,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1372,18 +1432,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1392,18 +1452,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1412,18 +1472,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1432,18 +1492,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1452,18 +1512,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1472,18 +1532,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1492,18 +1552,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1512,18 +1572,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1532,18 +1592,20 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "screenshots": [],
-      "screenshotReview": "contact-sheet reviewed; manifest/hash checked",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
+      "screenshots": [
+        "/img/docs/v1-11-5/plugins-1115-zh-light-1604.webp"
+      ],
+      "screenshotReview": "Isolation build of tagged source. See the 1.11.5 capture manifest.",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1552,18 +1614,18 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1572,18 +1634,18 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1592,18 +1654,18 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1612,18 +1674,17 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1632,22 +1693,20 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [
         "/img/docs/v1-10-0/merge-110-zh-light-1604.webp"
       ],
-      "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/safety-snapshots.md",
@@ -1655,18 +1714,17 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "siteValidation": "npm run check:all",
       "sourceState": "released"
     },
     {
@@ -1675,18 +1733,18 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "Host RecipeDiscoveryService, DiscoveryRuleEngine, DiscoveryTrackingSettings and RecipeTrackingService"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "pending",
       "followUp": "Check the complete workflow against the release build and the published catalog.",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
-      "reviewedAt": "2026-12-25",
-      "languageReview": "Chinese and English reviewed against current source and UI labels.",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
-      "sourceState": "working-tree"
+      "siteValidation": "npm run check:all",
+      "sourceState": "released"
     },
     {
       "path": "docs/guides/minecraft/world-preview.md",
@@ -1694,39 +1752,37 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "pending",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "reviewedAt": "2026-12-03",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "reviewedAt": "2026-12-26",
       "screenshots": [
         "/img/docs/v1-10-0/map-compare-110-zh-light-1604.webp"
       ],
-      "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified",
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "screenshotReview": "Retained reference image. See capture version where marked.",
+      "languageReview": "Chinese and English content reviewed together.",
       "siteValidation": "npm run check:all",
-      "sourceState": "working-tree"
+      "sourceState": "released"
     },
     {
       "path": "docs/architecture/development.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/architecture/development.md",
       "product": "FolderRewind/integration",
       "status": "source-checked",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
       "sourceState": "released",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
       "manualAcceptance": "not applicable",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "siteValidation": "npm run check:all",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": []
     },
     {
@@ -1735,140 +1791,252 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "reviewedBaseline": "support-policy",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
       "sourceState": "released",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
       "manualAcceptance": "not applicable",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "siteValidation": "npm run check:all",
+      "reviewedAt": "2026-12-26",
+      "languageReview": "Chinese and English content reviewed together.",
       "screenshots": []
     },
     {
       "path": "docs/guides/cloud-recovery.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/cloud-recovery.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "sourceState": "working-tree",
-      "reviewedAt": "2026-12-03",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "sourceState": "released",
+      "reviewedAt": "2026-12-26",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "languageReview": "Chinese and English content reviewed together.",
       "siteValidation": "npm run check:all",
       "screenshots": [
         "/img/docs/v1-10-0/cloud-recovery-110-zh-light-1604.webp"
       ],
-      "manualAcceptance": "Bilingual WinUI discovery and folder transfer. Offline restoration exercised with real archives and read-only WebDAV.",
-      "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified"
+      "manualAcceptance": "Earlier evidence: Bilingual WinUI discovery and folder transfer. Offline restoration exercised with real archives and read-only WebDAV.",
+      "screenshotReview": "Retained reference image. See capture version where marked."
     },
     {
       "path": "docs/guides/minecraft/world-merge.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/minecraft/world-merge.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "development-1.11-api3.25",
-      "reviewedHostRef": "d085a489bea1d92019a60b511530ed4945b589a6",
-      "sourceState": "working-tree",
-      "reviewedAt": "2026-12-03",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "sourceState": "released",
+      "reviewedAt": "2026-12-26",
       "status": "source-checked",
       "sources": [
-        "FolderRewind 1.11.x development snapshot 79d7199b39471afa3f895933cea6fefbc1201524",
-        "FolderRewind working tree at d085a489bea1d92019a60b511530ed4945b589a6: UI resources, source and backup workflows",
-        "MineRewind 1.11.0 candidate in the plugin working tree; Plugin API 3.25"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
       ],
-      "languageReview": "Chinese and English checked against the current controls and workflow.",
+      "languageReview": "Chinese and English content reviewed together.",
       "siteValidation": "npm run check:all",
       "screenshots": [],
-      "manualAcceptance": "History branch preservation and export tested with real archives. Game-client verification on separate computers is pending."
+      "manualAcceptance": "Earlier evidence: History branch preservation and export tested with real archives. Game-client verification on separate computers is pending."
     },
     {
       "path": "docs/guides/notifications.md",
       "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/notifications.md",
       "product": "FolderRewind",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
       "sourceState": "released",
-      "reviewedAt": "2026-10-31",
+      "reviewedAt": "2026-12-26",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
       ],
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all",
       "screenshots": [
         "/img/docs/v1-10-0/notifications-110-zh-light-1604.webp"
       ],
       "manualAcceptance": "not applicable",
-      "screenshotReview": "Official build captured with winapp; 20 language/theme variants visually reviewed; source hashes and responsive pairs verified"
+      "screenshotReview": "Retained reference image. See capture version where marked."
+    },
+    {
+      "path": "docs/guides/semantic-backup.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/semantic-backup.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "sources": [
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
+    },
+    {
+      "path": "docs/guides/troubleshooting.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/guides/troubleshooting.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "sources": [
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
+    },
+    {
+      "path": "docs/plugins/textrewind.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/plugins/textrewind.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "1.11.5-api3.28",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "released",
+      "reviewedHostRef": "7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+      "sources": [
+        "FolderRewind v1.11.5, 7387e6a5c8e5834a2fb402627ff01d215a8e6d7d",
+        "MineRewind v1.11.5 (API 3.25), TextRewind v0.3.0 (API 3.28), public SDK 3.28.0"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
+    },
+    {
+      "path": "docs/preview/discovery.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/preview/discovery.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "development-recipes",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "working-tree",
+      "reviewedHostRef": "0250373a4a8adf05762abd59d904806861acf7ab",
+      "sources": [
+        "Host 0250373a: Views/Recipes and discovery tracking"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
+    },
+    {
+      "path": "docs/preview/recipes.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/preview/recipes.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "development-recipes",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "working-tree",
+      "reviewedHostRef": "0250373a4a8adf05762abd59d904806861acf7ab",
+      "sources": [
+        "Host 0250373a: Views/Recipes and discovery tracking"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
+    },
+    {
+      "path": "docs/preview/sharing.md",
+      "english": "i18n/en/docusaurus-plugin-content-docs/current/preview/sharing.md",
+      "product": "FolderRewind",
+      "status": "source-checked",
+      "manualAcceptance": "pending",
+      "reviewedBaseline": "development-recipes",
+      "reviewedAt": "2026-12-26",
+      "sourceState": "working-tree",
+      "reviewedHostRef": "0250373a4a8adf05762abd59d904806861acf7ab",
+      "sources": [
+        "Host 0250373a: Views/Recipes and discovery tracking"
+      ],
+      "screenshots": [],
+      "languageReview": "Chinese and English content reviewed together.",
+      "siteValidation": "npm run check:all"
     }
   ],
   "blogs": [
     {
       "path": "blog/2026-01-15-v1.4.0-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-01-15-v1.4.0-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-01-15-v1.4.0-release.md",
+      "source": "GitHub Release v1.4.0 published_at 2026-02-23T02:55:19Z"
     },
     {
       "path": "blog/2026-02-20-v1.4.1-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-02-20-v1.4.1-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-02-20-v1.4.1-release.md",
+      "source": "GitHub Release v1.4.1 published_at 2026-02-24T09:29:34Z"
     },
     {
       "path": "blog/2026-03-01-v1.4.2-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-01-v1.4.2-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-01-v1.4.2-release.md",
+      "source": "GitHub Release v1.4.2 published_at 2026-03-01T02:46:23Z"
     },
     {
       "path": "blog/2026-03-11-v1.5.0-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-11-v1.5.0-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-11-v1.5.0-release.md",
+      "source": "GitHub Release v1.5.0 published_at 2026-03-11T03:43:56Z"
     },
     {
       "path": "blog/2026-03-21-v1.6.0-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-21-v1.6.0-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-03-21-v1.6.0-release.md",
+      "source": "GitHub Release v1.6.0 published_at 2026-03-21T08:07:57Z"
     },
     {
       "path": "blog/2026-04-05-v1.6.1-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-05-v1.6.1-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-05-v1.6.1-release.md",
+      "source": "GitHub Release v1.6.1 published_at 2026-04-05T04:58:25Z"
     },
     {
       "path": "blog/2026-04-16-v1.7.0-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-16-v1.7.0-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-16-v1.7.0-release.md",
+      "source": "GitHub Release v1.7.0 published_at 2026-04-16T09:22:58Z"
     },
     {
       "path": "blog/2026-04-25-v1.7.1-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-25-v1.7.1-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-04-25-v1.7.1-release.md",
+      "source": "GitHub Release v1.7.1 published_at 2026-04-25T02:23:59Z"
     },
     {
       "path": "blog/2026-05-01-v1.7.2-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-05-01-v1.7.2-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-05-01-v1.7.2-release.md",
+      "source": "GitHub Release v1.7.2 published_at 2026-05-01T15:11:28Z"
     },
     {
       "path": "blog/2026-07-10-v1.7.4-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-10-v1.7.4-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-10-v1.7.4-release.md",
+      "source": "GitHub Release v1.7.4 published_at 2026-07-10T05:37:22Z"
     },
     {
       "path": "blog/2026-07-29-v1.8.0-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-29-v1.8.0-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-29-v1.8.0-release.md",
+      "source": "GitHub Release v1.8.0 published_at 2026-07-29T13:49:29Z"
     },
     {
       "path": "blog/2026-07-30-v1.8.1-release.md",
       "status": "historical-facts-retained-current-entrypoint-added",
-      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-30-v1.8.1-release.md"
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-07-30-v1.8.1-release.md",
+      "source": "GitHub Release v1.8.1 published_at 2026-07-30T00:48:54Z"
     },
     {
       "path": "blog/2026-08-03-v1.8.2-release.md",
@@ -1877,10 +2045,70 @@
       "source": "GitHub Release v1.8.2 published_at 2026-08-03T05:24:42Z"
     },
     {
+      "path": "blog/2026-10-03-v1.9.3-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-03-v1.9.3-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.9.3 published_at 2026-10-03T09:19:17Z"
+    },
+    {
+      "path": "blog/2026-10-05-v1.9.4-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-05-v1.9.4-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.9.4 published_at 2026-10-04T17:22:02Z"
+    },
+    {
+      "path": "blog/2026-10-06-v1.9.6-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-06-v1.9.6-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.9.6 published_at 2026-10-06T05:41:18Z"
+    },
+    {
+      "path": "blog/2026-10-15-v1.9.7-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-15-v1.9.7-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.9.7 published_at 2026-10-15T15:03:04Z"
+    },
+    {
+      "path": "blog/2026-10-21-v1.9.8-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-21-v1.9.8-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.9.8 published_at 2026-10-21T05:33:26Z"
+    },
+    {
       "path": "blog/2026-10-30-v1.10.0-release.md",
       "english": "i18n/en/docusaurus-plugin-content-blog/2026-10-30-v1.10.0-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.10.0 published_at 2026-10-30T08:22:21Z"
+    },
+    {
+      "path": "blog/2026-11-06-v1.10.1-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-11-06-v1.10.1-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.10.1 published_at 2026-11-06T12:47:11Z"
+    },
+    {
+      "path": "blog/2026-11-08-v1.10.2-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-11-08-v1.10.2-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.10.2 published_at 2026-11-08T12:57:52Z"
+    },
+    {
+      "path": "blog/2026-12-04-v1.11.0-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-12-04-v1.11.0-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.11.0 published_at 2026-12-03T16:47:01Z"
+    },
+    {
+      "path": "blog/2026-12-10-v1.11.3-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-12-10-v1.11.3-release.md",
+      "status": "historical-facts-retained-current-entrypoint-added",
+      "source": "GitHub Release v1.11.3 published_at 2026-12-10T13:59:13Z"
+    },
+    {
+      "path": "blog/2026-12-24-v1.11.5-release.md",
+      "english": "i18n/en/docusaurus-plugin-content-blog/2026-12-24-v1.11.5-release.md",
       "status": "source-checked",
-      "source": "Official v1.10.0 published_at 2026-10-30T08:22:21Z"
+      "source": "GitHub Release v1.11.5 published_at 2026-12-24T12:29:21Z"
     }
   ],
   "images": [
@@ -2045,7 +2273,11 @@
     "src/pages/download.tsx"
   ],
   "releaseReady": false,
-  "date": "2026-10-31",
+  "date": "2026-12-26",
   "publicReleaseVerified": true,
-  "releaseReadyMeaning": "Historical complete desktop acceptance flag; public publication is checked separately."
+  "releaseReadyMeaning": "Historical complete desktop acceptance flag; public publication is checked separately.",
+  "screenshotManifests": [
+    "static/img/docs/v1-11-5/manifest.json",
+    "static/img/docs/v1-10-0/manifest.json"
+  ]
 }

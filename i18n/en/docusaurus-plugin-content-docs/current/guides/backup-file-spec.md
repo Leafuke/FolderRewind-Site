@@ -2,14 +2,20 @@
 sidebar_position: 3
 title: "Backup files and history storage"
 description: "Understand archives, immutable history packs, local indexes and workspaces, prepare version dependencies and migrate backup data correctly."
-reviewed_baseline: "1.10-api3.17"
+reviewed_baseline: "1.11.5-api3.28"
 ---
 
 # Backup files and history storage
 
 <span id="backup-payloads-and-native-history-storage" />
 
-A recoverable version combines history records with file content. History stores sources, branches and version relationships; archives or plugin Artifacts provide recoverable bytes.
+| What are you looking for? | Start here |
+| --- | --- |
+| A backup file | Check the project's backup location. For an older file, [export the version](/docs/guides/history-timeline#one-file) instead of opening a single incremental archive. |
+| Everything needed on a new computer | [Choose a migration package](/docs/guides/data-migration#package). Keep the original password and any required plugins. |
+| A version you can see but cannot restore | Check the archive and its dependencies. If files are only in the cloud, [prepare a local copy](/docs/guides/cloud-recovery#offline). |
+
+History records how versions relate to each other. Restoring one also requires the files saved for it.
 
 <span id="backup-storage-structure" />
 
@@ -25,7 +31,7 @@ A recoverable version combines history records with file content. History stores
 └─ quarantine/
 ```
 
-`packs` contains immutable shared facts, `index` supports queries and `local-state` holds device workspaces and replica locations. Representation/Replica locators point to archives, usually in project backup storage or controlled storage.
+The app data directory depends on your [installation channel](/docs/getting-started/installation#data-directories-and-channels). The `packs` folder holds shared history records, `index` speeds up searches and `local-state` tracks this device's workspace and file locations. Rebuilding the index reads existing records. It cannot recreate missing files.
 
 <span id="default-destination-path" />
 <span id="field-definition" />
@@ -38,9 +44,7 @@ A recoverable version combines history records with file content. History stores
 
 ## From a run to a version
 
-A Backup Run records participating source outcomes. Each Source Checkpoint refers to a source version and records history continuation. A Version Representation describes materialization and dependencies; a Storage Replica describes one copy.
-
-A Commit Pack atomically publishes related facts. Annotations update comments, Pins and presentation. Use the app's source and version entries to locate backups.
+One run can back up several sources. Each has its own checkpoint. For example, an unchanged photos folder may reuse an earlier version while your documents get a new one. For the storage model behind these records, see [history and local state](/docs/architecture/data-models).
 
 <span id="related-links" />
 <span id="relationship-to-rebuild-history" />
@@ -48,9 +52,7 @@ A Commit Pack atomically publishes related facts. Annotations update comments, P
 
 ## Move and maintain data
 
-Prepare configuration, `.frhistory` and archives separately during migration. History packages carry Packs, with archives and incremental dependencies copied separately. See [data migration](/docs/guides/data-migration).
-
-Rebuilding the index rereads Packs. For missing files or dependencies, prepare reliable local or cloud copies and reassess recovery status. Locate and verify older backups through the adoption report.
+A reference package points to external archives. Bring their complete backup directories along. A package exported with backup files includes the required archives and dependencies. Both use `.frhistory`. Check your export options and test a restore on the destination before retiring the original drive. See [migration](/docs/guides/data-migration#package).
 
 <span id="auto-cleanup-and-safe-delete" />
 <span id="important-flag-and-auto-pruning" />

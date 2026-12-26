@@ -2,6 +2,7 @@
 sidebar_position: 8
 title: History and Restore Strategy
 description: History maintenance, important markers, deletion choices, and recovery decisions in MineBackup
+reviewed_baseline: "minebackup-1.17.0"
 ---
 
 # History and Restore Strategy
@@ -53,6 +54,10 @@ Typical choices are:
 - Roll a Smart chain back to a selected point: consider `Reverse` only after confirming chain integrity.
 
 See [Your first restore](/en/docs/guides/minebackup-v1/first-restore) for the procedure. Perform the first drill in a test world with pre-restore backup enabled.
+
+### Recover one deleted file {/* #custom-file */}
+
+Suppose you deleted `notes.txt` from the world root. Close the test world and copy its current folder. In desktop History, choose a version containing the file, open the advanced `Custom` option and enter only the relative path `notes.txt`. Check that the list contains exactly that entry and enable backup before restore. Compare the text and confirm other files are unchanged. For chunks, entities or related files, try a [whole-world restore](./first-restore.md) on a copy instead.
 
 ## Cloud history
 
