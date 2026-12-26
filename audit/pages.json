@@ -1251,19 +1251,19 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Host Views/Recipes, RecipeLibrary, RecipeCatalogClient and OfficialRecipeCatalog",
+        "Companion repository schema, scripts/catalog.py and contribution Issue form"
       ],
       "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "followUp": "Check the complete workflow against the release build and the published catalog.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
+      "reviewedAt": "2026-12-25",
+      "languageReview": "Chinese and English reviewed against current source and UI labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/templates.md",
@@ -1271,19 +1271,18 @@
       "product": "FolderRewind/integration",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Host Views/Recipes, RecipePolicyMapper, RecipeProjectUpdate and RecipeTrackingService"
       ],
       "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "followUp": "Check the complete workflow against the release build and the published catalog.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
+      "reviewedAt": "2026-12-25",
+      "languageReview": "Chinese and English reviewed against current source and UI labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/intro.md",
@@ -1676,19 +1675,18 @@
       "product": "FolderRewind",
       "status": "source-checked",
       "sources": [
-        "FolderRewind v1.10.0: a07b8d29ba03af182119dd5db21972f25ceee597",
-        "Bundled MineRewind 1.10.0 and public Plugin SDK 3.17.0"
+        "Host RecipeDiscoveryService, DiscoveryRuleEngine, DiscoveryTrackingSettings and RecipeTrackingService"
       ],
       "manualAcceptance": "pending",
-      "followUp": "manual validation pending",
-      "reviewedBaseline": "1.10-api3.17",
-      "reviewedHostRef": "a07b8d29ba03af182119dd5db21972f25ceee597",
-      "reviewedAt": "2026-10-31",
-      "languageReview": "Bilingual content reviewed; production HTML checked; browser interaction review blocked by desktop automation policy",
+      "followUp": "Check the complete workflow against the release build and the published catalog.",
+      "reviewedBaseline": "development-1.11-api3.25",
+      "reviewedHostRef": "aa884d4f662f2a4e3ba487d76316cb65bd59a2d6",
+      "reviewedAt": "2026-12-25",
+      "languageReview": "Chinese and English reviewed against current source and UI labels.",
       "screenshots": [],
       "screenshotReview": "not applicable; no screenshot",
-      "siteValidation": "passed: npm run check:all; bilingual build, types, contracts, images, SEO, original routes and anchors (2026-10-31)",
-      "sourceState": "released"
+      "siteValidation": "npm run check:all passed on 2026-12-25, including the bilingual production build and original route and anchor checks.",
+      "sourceState": "working-tree"
     },
     {
       "path": "docs/guides/minecraft/world-preview.md",
