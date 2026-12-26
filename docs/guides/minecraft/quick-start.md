@@ -7,6 +7,9 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # Minecraft 快速开始
 
+<span id="步骤-1安装插件" />
+<span id="安装并启用" />
+
 ## 1. 启用 MineRewind
 
 想在 Java 版 Minecraft 里输入指令备份世界，可以直接使用 FolderRewind 的入门预设。
@@ -16,6 +19,10 @@ reviewed_baseline: "development-1.11-api3.25"
 3. 查看预设列出的各步结果。准备就绪后，继续在首页创建备份项目。游戏里的指令由 MineBackup-Mod 提供，创建项目后再安装对应的模组 JAR。[模组安装与首次备份](./minebackup-mod.md)
 
 只打算在退出游戏后备份存档时，可以直接在「设置」的插件管理中启用内置 MineRewind。[插件管理与独立更新](../../plugins/using-plugins.md)
+
+<span id="步骤-2扫描-minecraft" />
+<span id="发现实例" />
+<span id="多启动器与基岩版" />
 
 ## 2. 找到你的世界
 
@@ -27,11 +34,17 @@ reviewed_baseline: "development-1.11-api3.25"
 
 勾选要备份的世界，特别是不同实例里有同名世界时，请核对完整路径和版别。填好项目名，在存档目录外选择备份位置，再确认创建。要按日期查看和还原每次备份，请在项目的「备份方式」中选择「版本备份」。
 
+<span id="步骤-3验证一次备份" />
+<span id="首次验证" />
+
 ## 3. 保存与还原
 
 装好模组后，打开 Java 世界并执行 `/mb status`，查看刚才创建的项目。输入 `/mb backup 第一次备份`，等聊天显示成功后，用 `/mb list backups` 按备注找到这条记录。要从桌面试一次还原，可以退出游戏，创建一份 Full 备份，再从历史中将该版本恢复到测试目录。
 
 Java 世界可以继续打开[地图预览](/docs/guides/minecraft/world-preview)，浏览维度和玩家位置。Bedrock 操作前保持游戏关闭，使用普通文件备份与还原。
+
+<span id="下一步" />
+<span id="推荐设置" />
 
 ## 4. 加入日常设置
 
@@ -46,14 +59,3 @@ MineRewind 的 `AutoDiscoverSaves` 默认开启，`AutoCreateConfigs` 和 `Prese
 1. 在 A 保存并退出世界。在历史页选择“发送当前世界进度”，核对来源、分支和目标。待提示进度已发布后再通知 B。遇到网络中断，可以从“待发送的世界接力”继续原任务。
 2. 在 B 退出游戏，选择“接收世界进度”。核对交接的版本并下载。此时仍可放弃，或另存一份在测试实例中试开。要在已有世界继续，确认本机路径和环境后选择应用。本机有未备份的改动时，先按提示保存到保全分支。
 3. 等应用完成后再在 B 打开世界。玩完保存退出，由 B 发送、A 接收。若看到多个分支尖端，请先检查各侧进度。较早的回执仍可恢复为副本。合并步骤见[世界合并](/docs/guides/minecraft/world-merge)。
-
-<span id="下一步" />
-<span id="推荐设置" />
-<span id="步骤-1安装插件" />
-<span id="步骤-2扫描-minecraft" />
-<span id="步骤-3验证一次备份" />
-
-<span id="安装并启用" />
-<span id="发现实例" />
-<span id="首次验证" />
-<span id="多启动器与基岩版" />

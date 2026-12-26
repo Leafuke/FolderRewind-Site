@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Translate, {translate} from '@docusaurus/Translate';
@@ -8,6 +9,8 @@ import Layout from '@theme/Layout';
 import styles from './404.module.css';
 
 export default function NotFound(): ReactNode {
+  const search = useBaseUrl('/search/');
+  const label = translate({id: 'fr.search.title', message: '站内搜索'});
   return (
     <Layout
       title={translate({
@@ -35,6 +38,10 @@ export default function NotFound(): ReactNode {
             </Translate>
           </p>
 
+          <form className="fr-search-field" role="search" aria-label={label} action={search}>
+            <input type="search" name="q" placeholder={label} aria-label={label} required />
+            <button className="button button--primary" type="submit"><Translate id="fr.search.label">搜索</Translate></button>
+          </form>
           <div className={styles.actions}>
             <Link className="button button--primary" to="/docs/intro">
               <Translate id="notFound.quickStart">返回快速开始</Translate>

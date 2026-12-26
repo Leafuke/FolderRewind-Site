@@ -1,0 +1,14 @@
+release:
+  label: Release
+  permalink: /release
+  description: FolderRewind release notes
+
+plugin:
+  label: Plugins
+  permalink: /plugin
+  description: Plugin updates
+
+announcement:
+  label: Announcements
+  permalink: /announcement
+  description: Project announcements

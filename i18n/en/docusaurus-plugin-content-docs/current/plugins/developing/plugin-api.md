@@ -7,15 +7,34 @@ reviewed_baseline: "1.10-api3.17"
 
 # Plugin API reference
 
+<span id="plugin-api-39-reference" />
+
 FolderRewind 1.10.0 supports **Plugin API 3.17**. The public NuGet package is **FolderRewind.Plugin.Abstractions 3.17.0**, targeting `net10.0`. API 3.x retains assembly identity `3.0.0.0`.
 
 A plugin is compatible when its API major matches and its requested minor is no newer than the Host's. Application, plugin product and SDK package versions each serve their own release and compatibility purpose.
+
+<span id="core-interface-and-lifecycle" />
+<span id="knotlink-and-hotkeys" />
+<span id="manifest-and-target-framework" />
+<span id="disable-and-settings-transitions" />
 
 ## Lifecycle and registration
 
 `IFolderRewindPlugin` provides `ActivateAsync(IPluginActivationContext, CancellationToken)` and `DeactivateAsync(CancellationToken)`. Activation reads settings, configuration and folder snapshots, registers declared capabilities and returns `PluginActivationResult`.
 
 The Host validates registrations and state patches, commits atomically and then exposes the capabilities. Register one implementation per capability contract; one instance can implement several interfaces. Use DataStore during committed runtime and the supplied snapshots during activation.
+
+<span id="backup-filters-and-scopes" />
+<span id="backup-preparation-and-folder-details" />
+<span id="full-backuprestore-takeover" />
+<span id="ifolderrewindbackuppreparationprovider" />
+<span id="ifolderrewindbackupscopeprovider" />
+<span id="ifolderrewindconfigaugmenter" />
+<span id="ifolderrewindfolderdetailsprovider" />
+<span id="ifolderrewindrestoreinterceptor" />
+<span id="related-links" />
+<span id="restore-interception-and-config-augmentation" />
+<span id="discovery-scope-in-api-39" />
 
 ## All capabilities
 
@@ -43,6 +62,9 @@ The Host validates registrations and state patches, commits atomically and then 
 
 Manifest capability strings use camelCase, such as `spatialComparison` and `mergeProvider`. `IDiscoveryDefinitionCatalog`, `IKnotLinkTargetResolver` and `IArtifactFileViewProvider` extend their corresponding capability implementations.
 
+<span id="identities-and-snapshots" />
+<span id="host-services" />
+
 ## Identity and Host services
 
 Use `PluginId` for products, `ConfigKindRef` for domain kinds, `DiscoveryProviderId` for discovery providers and `StateOwnerId` for state owners. Names serve display; stable IDs serve routing and persistence.
@@ -50,6 +72,8 @@ Use `PluginId` for products, `ConfigKindRef` for domain kinds, `DiscoveryProvide
 `IPluginHostServices` exposes Configs, Backups, Restores, History, Notifications, KnotLink, DataStore, TemporaryStorage and Logger. Declare required services in `requestedHostServices`. Operation contexts provide scoped Artifact read and staging services.
 
 Plugins execute in-process with the current user's permissions. Choose trusted code; service declarations describe and gate formal Host API access.
+
+<span id="ifolderrewindbackupfilterprovider" />
 
 ## Typed file rules
 
@@ -80,6 +104,9 @@ The Host persists analysis and user decisions before calling `BuildAsync`. Read 
 
 Query coverage with `InspectPathAsync` and `CheckCoverageAsync`, handling unknown or filtered content through explicit diagnostics. Policy versions are independent of product versions; saved sessions bind their policy and fixed inputs.
 
+<span id="exceptions-threads-and-compatibility" />
+<span id="cancellation-outcomes-and-diagnostics" />
+
 ## Cancellation and results
 
 Observe both `OperationCancellation` and `PluginLifetime` and release leases, streams and temporary resources. Results include Success, SuccessWithWarnings, NoChanges, Canceled, Failed, Blocked, RecoveryRequired and CommittedRecoveryRequired.
@@ -87,27 +114,3 @@ Observe both `OperationCancellation` and `PluginLifetime` and release leases, st
 `CommittedRecoveryRequired` means history has committed and recovery still has work to finish. Follow the controlled recovery diagnostics. During disable, the Host revokes routes, cancels and drains calls, then invokes Deactivate. `RequiresRestart` identifies resources retained until restart.
 
 Continue with [capability design](/docs/plugins/developing/capabilities), [artifact contracts](/docs/plugins/developing/artifacts) and [the quick start](/docs/plugins/developing/quick-start).
-
-<span id="backup-filters-and-scopes" />
-<span id="backup-preparation-and-folder-details" />
-<span id="core-interface-and-lifecycle" />
-<span id="exceptions-threads-and-compatibility" />
-<span id="full-backuprestore-takeover" />
-<span id="ifolderrewindbackupfilterprovider" />
-<span id="ifolderrewindbackuppreparationprovider" />
-<span id="ifolderrewindbackupscopeprovider" />
-<span id="ifolderrewindconfigaugmenter" />
-<span id="ifolderrewindfolderdetailsprovider" />
-<span id="ifolderrewindrestoreinterceptor" />
-<span id="knotlink-and-hotkeys" />
-<span id="manifest-and-target-framework" />
-<span id="related-links" />
-<span id="restore-interception-and-config-augmentation" />
-
-<span id="plugin-api-39-reference" />
-
-<span id="identities-and-snapshots" />
-<span id="host-services" />
-<span id="cancellation-outcomes-and-diagnostics" />
-<span id="disable-and-settings-transitions" />
-<span id="discovery-scope-in-api-39" />

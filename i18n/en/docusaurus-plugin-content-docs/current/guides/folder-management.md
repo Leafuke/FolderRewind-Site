@@ -25,6 +25,11 @@ Find the source card on the Manage page. Its backup button updates just that sou
 
 For example, you may have annotated a document on the external drive holding your copy. If the next update reports a conflict, open that document and save the annotations separately or merge them into the source. Once the source contains the text you want, choose **Resolve copy conflicts** and **Restore from source**. This replaces the selected **file in the copy**.
 
+<span id="cloud-objects-are-not-physically-renamed" />
+<span id="name-and-conflict-validation" />
+<span id="what-the-transaction-migrates" />
+<span id="where-to-rename" />
+
 ## Rename a folder
 
 Choose Rename in the source action menu. Review the proposed changes to source directories, archive locations, metadata and configuration references. Resolve naming conflicts before confirming.
@@ -35,15 +40,11 @@ The app attempts rollback on failure. If rollback also fails, check path and con
 
 When restoring or checking out history, an old source may lack a current path. Confirm its real location and retain the original stable identity when rebinding. Exporting files to another directory is separate from restoring that historical binding.
 
+<span id="post-rename-checklist" />
+<span id="related-links" />
+
 ## Check after saving
 
 After saving, check directories, scope, automation targets and recovery of older versions. Follow permission or disk diagnostics and retry if saving fails.
 
 Minecraft Java sources can open [map preview](/docs/guides/minecraft/world-preview) from their action menu. Ordinary folders can use the [mini window](/docs/guides/mini-window) for everyday backups.
-
-<span id="cloud-objects-are-not-physically-renamed" />
-<span id="name-and-conflict-validation" />
-<span id="post-rename-checklist" />
-<span id="related-links" />
-<span id="what-the-transaction-migrates" />
-<span id="where-to-rename" />

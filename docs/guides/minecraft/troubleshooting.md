@@ -21,6 +21,15 @@ reviewed_baseline: "development-1.11-api3.25"
 | 合并需要整世界选择 | 阅读保守策略的实体与布局诊断，检查所有维度后选择一侧 |
 | 已恢复但游戏尚未重进 | 查看重进警告，确认环境后手动进入 |
 
+<span id="先做-60-秒链路体检" />
+<span id="命令诊断模板可直接复用" />
+<span id="现象-1扫描不到存档" />
+<span id="现象-2热备份没有触发协同" />
+<span id="现象-3热还原中途取消" />
+<span id="先检查链路" />
+<span id="诊断与恢复" />
+<span id="未找到存档或版别不符" />
+
 ## 检查游戏联动
 
 | 游戏中看到的情况 | 接下来怎么做 |
@@ -35,6 +44,12 @@ reviewed_baseline: "development-1.11-api3.25"
 
 Java、Bedrock 和普通目录使用相应流程。Bedrock 先关闭游戏，再执行完整文件备份；Java 的地图、玩家 NBT 和热协调由 MineRewind 提供。
 
+<span id="仍未解决" />
+<span id="现象-4指定备份还原失败" />
+<span id="现象-5还原后玩家状态异常" />
+<span id="现象与源码定位表" />
+<span id="相关链接" />
+
 ## 处理恢复与反馈
 
 出现需要恢复的结果时，保留原始文件和日志，按应用诊断完成恢复。复现问题时记录应用、插件、游戏组件版本、时间、目标路径、操作步骤和实际结果。
@@ -42,18 +57,3 @@ Java、Bedrock 和普通目录使用相应流程。Bedrock 先关闭游戏，再
 地图问题附上维度、坐标与区块状态；合并问题附上所选策略与冲突项。游戏加载失败时同时保存游戏错误日志，便于定位具体数据。
 
 相关指南：[热备份](/docs/guides/minecraft/hot-backup)、[热还原](/docs/guides/minecraft/hot-restore)、[地图](/docs/guides/minecraft/world-preview)、[世界合并](/docs/guides/minecraft/world-merge)。
-
-<span id="仍未解决" />
-<span id="先做-60-秒链路体检" />
-<span id="命令诊断模板可直接复用" />
-<span id="现象-1扫描不到存档" />
-<span id="现象-2热备份没有触发协同" />
-<span id="现象-3热还原中途取消" />
-<span id="现象-4指定备份还原失败" />
-<span id="现象-5还原后玩家状态异常" />
-<span id="现象与源码定位表" />
-<span id="相关链接" />
-
-<span id="先检查链路" />
-<span id="诊断与恢复" />
-<span id="未找到存档或版别不符" />

@@ -14,6 +14,7 @@ import {
   HtmlClassNameProvider,
   ThemeClassNames,
 } from '@docusaurus/theme-common';
+import useRelease from '../../useRelease';
 import BlogLayout from '@site/src/theme/BlogLayout';
 import BlogListPaginator from '@theme/BlogListPaginator';
 import Heading from '@theme/Heading';
@@ -43,6 +44,7 @@ function BlogListPageMetadata(props: Props): ReactNode {
 function BlogListPageContent(props: Props): ReactNode {
   const {metadata, items, sidebar} = props;
   const {i18n} = useDocusaurusContext();
+  const {tag} = useRelease();
   const dateFormat = new Intl.DateTimeFormat(i18n.currentLocale === 'en' ? 'en' : 'zh-CN', {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'});
   return (
     <BlogLayout sidebar={sidebar} hero={
@@ -60,7 +62,12 @@ function BlogListPageContent(props: Props): ReactNode {
         {items.map(({content: Content}) => {
           const post = Content.metadata;
           return <Link className={styles.entry} to={post.permalink} key={post.permalink}>
-            <div className={styles.meta}><time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time></div>
+            <div className={styles.meta}>
+              <time dateTime={post.date}>{dateFormat.format(new Date(post.date))}</time>
+              {post.permalink.endsWith('/' + tag + '-release/') && (
+                <strong className={styles.current}><Translate id="changelog.current">当前版本</Translate></strong>
+              )}
+            </div>
             <Heading as="h2">{post.title}</Heading>
             <p>{post.description}</p>
             <span className={styles.read}><Translate id="changelog.read">阅读更新说明</Translate><span aria-hidden="true">↗</span></span>

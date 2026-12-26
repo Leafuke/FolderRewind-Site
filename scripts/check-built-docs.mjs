@@ -42,5 +42,37 @@ for (const locale of ['','en']) {
     }
   }
 }
+
+// Existence alone is insufficient: an alias after the article scrolls to the footer.
+const bookmarks = [
+  ['docs/intro', '三步开始使用', '从一个文件夹开始'],
+  ['en/docs/intro', 'start-in-3-steps', 'start-with-one-folder'],
+  ['docs/getting-started/installation', 'setup-exe', 'verify-setup'],
+  ['en/docs/getting-started/installation', 'setup-exe', 'verify-setup'],
+  ['docs/getting-started/first-restore', '2-核对目标与保护选项', '2-检查目录与保护选项'],
+  ['en/docs/getting-started/first-restore', '2-review-the-destination-and-protection', '2-check-the-destination-and-protection'],
+];
+for (const [route, oldId, target] of bookmarks) {
+  const page = parse(fs.readFileSync(path.join('build', route, 'index.html'), 'utf8'));
+  let section = page.getElementById(oldId)?.nextElementSibling;
+  while (section?.tagName === 'SPAN' && section.id) section = section.nextElementSibling;
+  if (section?.id !== target || section.tagName !== 'H2') {
+    errors.push(`Misplaced bookmark: /${route}/#${oldId} should open #${target}`);
+  }
+}
+
+for (const prefix of ['', 'en/']) {
+  const root = path.join('build', prefix);
+  const download = parse(fs.readFileSync(path.join(root, 'download/index.html'), 'utf8'));
+  const tagUrl = 'https://github.com/Leafuke/FolderRewind/releases/tag/' + baseline.latestHostRelease;
+  if (!download.querySelectorAll('a').some(link => link.getAttribute('href') === tagUrl)) {
+    errors.push(`/${prefix}download/ must link to the reviewed release ${baseline.latestHostRelease}`);
+  }
+  const indexName = fs.readdirSync(root).find(name => /^search-index-\w+\.json$/.test(name));
+  const titles = indexName && JSON.parse(fs.readFileSync(path.join(root, indexName), 'utf8'))[0].documents;
+  if (!titles?.some(doc => doc.u === '/' + prefix + 'download/' && doc.t)) {
+    errors.push(`Missing download page in search index: /${prefix}download/`);
+  }
+}
 if(errors.length){console.error([...new Set(errors)].join('\n'));process.exitCode=1;}
 else console.log(`Built routes/anchors OK: ${checked} original bilingual routes plus both locale sitemaps.`);

@@ -15,11 +15,16 @@ Choose Full when you need an independent archive of the entire source. Smart can
 
 ## Folder copies
 
-Consider a document you edit every day. Choose **Version history** when creating the project if you want to recover earlier drafts. Choose **Folder copy** if you want the latest copy on another drive, ready to open in File Explorer. If you later want both, create a second project with the same sources.
+This option is available in 1.11 development builds. Consider a document you edit every day. Choose **Version history** when creating the project if you want to recover earlier drafts. Choose **Folder copy** if you want the latest copy on another drive, ready to open in File Explorer. If you later want both, create a second project with the same sources.
 
 1. Add the folder containing the document. Choose a parent directory outside the source and review the subfolder assigned to each source.
 2. After the first backup, select **Open copy** and open the document. Edit the source document and back it up again to update the copy. Files you delete from the source stay in the copy.
 3. If someone has also edited the copy, save any edits you want to keep before [resolving the conflict](/docs/guides/folder-management).
+
+<span id="choosing-tips" />
+<span id="mode-comparison" />
+<span id="quick-recommendation" />
+<span id="starter-presets" />
 
 ## Choose a mode
 
@@ -27,8 +32,13 @@ Consider a document you edit every day. Choose **Version history** when creating
 | --- | --- | --- |
 | Full | Saves the entire managed range in an independent archive | First backups, milestones and a new baseline after upgrading |
 | Smart | Records additions, changes and deletions relative to a baseline; restore needs the baseline and incremental chain | Large folders with small changes between saves |
+| Rolling (1.10) | Creates a new complete archive from a trusted baseline and keeps previous archives | Falls back to Full if the baseline is unavailable |
 
-Older projects set to Rolling or Overwrite now create Full backups. You can still restore existing rolling archives from History. The old Incremental setting maps to Smart. On the restore page, Overwrite refers to how files are written back.
+**After upgrading to a 1.11 development build**, older projects set to Rolling or Overwrite now create Full backups. You can still restore existing rolling archives from History. The old Incremental setting maps to Smart. On the restore page, Overwrite refers to how files are written back.
+
+<span id="how-to-configure" />
+<span id="key-settings-strongly-related-to-mode" />
+<span id="related-links" />
 
 ## Configure and verify
 
@@ -52,20 +62,13 @@ Run immediate cleanup in project settings and review each source's result. You m
 
 Retention cleanup affects local archives, retaining logical history and cloud copies. Before deleting a history node, review the impact preview. The app can rebuild dependencies to keep later versions recoverable. See [history management](/docs/guides/history-timeline).
 
+<span id="additional-7-zip-arguments" />
+<span id="compression-and-performance" />
+<span id="performance-presets-18" />
+<span id="restore-rules-for-partial-backups" />
+
 ## Compression and partial captures
 
 0 compression threads selects automatically. Light presets use roughly half the logical processors; the lightest uses at most 2. File-type compression rules disable solid archives. Advanced 7-Zip arguments cannot replace app-controlled output, source, password or progress options.
 
 Partial captures, including selected Minecraft regions, restore with Overwrite and retain current content outside the capture.
-
-<span id="additional-7-zip-arguments" />
-<span id="choosing-tips" />
-<span id="compression-and-performance" />
-<span id="how-to-configure" />
-<span id="key-settings-strongly-related-to-mode" />
-<span id="mode-comparison" />
-<span id="performance-presets-18" />
-<span id="quick-recommendation" />
-<span id="related-links" />
-<span id="restore-rules-for-partial-backups" />
-<span id="starter-presets" />

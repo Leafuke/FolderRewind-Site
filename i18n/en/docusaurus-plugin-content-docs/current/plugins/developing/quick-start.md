@@ -9,6 +9,10 @@ reviewed_baseline: "1.10-api3.17"
 
 Start with a minimal lifecycle plugin. Build, package and install it first, then add the capabilities you need.
 
+<span id="create-the-project" />
+<span id="prerequisites" />
+<span id="create-an-independent-library" />
+
 ## Prepare the environment and project
 
 Install .NET 10 SDK, Node.js 24 and Python 3.10+ and get the [website repository examples](https://github.com/Leafuke/FolderRewind-Site/tree/main/examples/plugins). The public `FolderRewind.Plugin.Abstractions 3.17.0` NuGet package supplies API 3.17.
@@ -19,6 +23,9 @@ dotnet add MyFirstPlugin package FolderRewind.Plugin.Abstractions --version 3.17
 ```
 
 Reference Abstractions only. Set `Private="false"` on that reference so the Host supplies the shared contract assembly at runtime.
+
+<span id="choose-interfaces" />
+<span id="implement-the-core-lifecycle" />
 
 ## Implement the lifecycle
 
@@ -31,6 +38,10 @@ import MinimalSource from '!!raw-loader!@site/examples/plugins/MinimalPlugin/Plu
 
 Activation reads snapshots and registers capabilities, which the Host validates before exposing. This minimal example exercises activation and deactivation. Add discovery or commands as your next step.
 
+<span id="add-manifestjson" />
+<span id="knotlink-and-region-examples" />
+<span id="static-manifest-and-settings" />
+
 ## Manifest and settings
 
 import MinimalManifest from '!!raw-loader!@site/examples/plugins/MinimalPlugin/manifest.json?raw';
@@ -40,6 +51,11 @@ import MinimalSettings from '!!raw-loader!@site/examples/plugins/MinimalPlugin/s
 <CodeBlock language="json" title="settings.schema.json">{MinimalSettings}</CodeBlock>
 
 Use `manifestVersion=3`, an API major/minor and a stable plugin ID. The entry type is fully qualified. Supply a valid empty settings array when the plugin has no settings.
+
+<span id="next-steps" />
+<span id="package-and-test" />
+<span id="build-package-and-install" />
+<span id="verify-and-troubleshoot" />
 
 ## Build and install
 
@@ -55,18 +71,3 @@ The package root contains the manifest, settings and plugin DLL, with private de
 Check runtime state and activation diagnostics. For loading issues, review API compatibility, entry type, settings and capability registration. Complete any restart requested by the interface.
 
 Continue with [GameRewind](/docs/plugins/developing/tutorial), the [API reference](/docs/plugins/developing/plugin-api) and [packaging](/docs/plugins/developing/packaging).
-
-<span id="add-manifestjson" />
-<span id="choose-interfaces" />
-<span id="create-the-project" />
-<span id="implement-the-core-lifecycle" />
-<span id="knotlink-and-region-examples" />
-<span id="next-steps" />
-<span id="package-and-test" />
-
-<span id="prerequisites" />
-<span id="create-an-independent-library" />
-
-<span id="static-manifest-and-settings" />
-<span id="build-package-and-install" />
-<span id="verify-and-troubleshoot" />

@@ -2,13 +2,16 @@ import {translate} from '@docusaurus/Translate';
 
 export function useHomepageCopy() {
   return {
-    tagline: translate({id: 'homepage.v2.tagline', message: '存档时光机'}),
+    tagline: translate({id: 'homepage.v2.tagline', message: '给文件夹做备份，按版本找回文件'}),
     heroCopy: translate({
       id: 'homepage.v2.heroCopy',
-      message: '为重要文件保留历史，让误改与误删有机会回到过去。',
+      message: '用存档时光机为工作文档、项目和游戏存档定时备份。误改文件后，从历史里选一个版本，核对后再还原。',
     }),
+    heroNote: translate({id: 'homepage.v2.heroNote', message: '在历史中核对时间、备注和可还原状态'}),
     store: translate({id: 'homepage.v2.store', message: '从 Microsoft Store 获取'}),
     quick: translate({id: 'homepage.v2.quick', message: '快速上手'}),
+    windowsDownload: translate({id: 'homepage.v2.windowsDownload', message: '查看 Windows 下载方式'}),
+    restoreLink: translate({id: 'homepage.v2.restoreLink', message: '查看还原步骤'}),
     other: translate({id: 'homepage.v2.other', message: '其他下载方式'}),
     free: translate({id: 'homepage.v2.free', message: '免费 · 开源'}),
     startLabel: translate({id: 'homepage.v2.startLabel', message: '开始使用'}),
@@ -51,7 +54,7 @@ export function useHomepageCopy() {
     }),
     restoreCaption: translate({
       id: 'homepage.v2.restoreCaption',
-      message: '执行前核对版本、目标目录与还原方式，并检查是否启用了还原前备份。',
+      message: '执行前核对版本、目标和还原前备份。旧图中的「安全还原」在 1.10 中叫「清理还原」，会删除受管范围内多出的文件。',
     }),
     homeAlt: translate({
       id: 'homepage.v2.homeAlt',

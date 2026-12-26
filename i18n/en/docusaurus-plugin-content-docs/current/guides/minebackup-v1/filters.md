@@ -29,6 +29,8 @@ The source path-rule implementation normalizes case and slash direction and supp
 
 An invalid regular expression is ignored for compatibility and recorded; saving a rule does not prove that it matches. These rules are not arbitrary 7-Zip command-line arguments, and `*` or `?` should not be assumed to be independent shell-wildcard syntax.
 
+<span id="restore-whitelist" />
+
 ## Keep current files during restore
 
 Restore preservation rules carry matching content from the current world into the prepared result. For example, keep selected map data while restoring the rest of the world to the chosen backup. To extract only selected archived files, use the desktop Custom option. Paths, regions, and player-data preservation selected through game integration apply only to that operation. [Restore methods](./first-restore.md)
@@ -41,5 +43,3 @@ Restore preservation rules carry matching content from the current world into th
 4. Apply the rule to production only after two correct test results.
 
 If a rule is too broad, remove or narrow it instead of hiding the ambiguity under more exceptions.
-
-<span id="restore-whitelist" />

@@ -11,6 +11,9 @@ Declare plugin commands and default hotkeys, execute typed arguments and handle 
 
 API 3.17 uses IPluginCommandCapability. PluginCommandDescriptor contains Id, DisplayName and ArgumentSchema, with optional DefaultHotkey/IsGlobalHotkey. The Host owns binding persistence and dispatch.
 
+<span id="interface" />
+<span id="key-fields" />
+
 ## Description and execution
 
 This descriptor fragment assumes Id is the plugin's PluginId:
@@ -23,17 +26,16 @@ new PluginCommandDescriptor(new PluginCommandId(Id, "backup"), "Backup",
 
 See the [buildable GameRewind tutorial](/docs/plugins/developing/tutorial). ExecuteAsync receives a command identity, JsonElement arguments and invocation context; return OperationOutcome/diagnostics. Request Host Backups/Restores through declared services rather than duplicating workflows.
 
+<span id="practical-advice" />
+
 ## Global versus in-app
 
 IsGlobalHotkey=true registers globally; false dispatches within the app. Users can change defaults. Inspect registration diagnostics for collisions; do not assume later plugins override earlier bindings.
+
+<span id="related-links" />
 
 ## MineRewind and verification
 
 MineRewind defaults to Alt+Ctrl+S backup and Alt+Ctrl+Z Quick Restore of the active world, detected via session.lock. Quick Restore resolves the Host active branch, not the newest timestamp archive.
 
 Exercise bindings, missing/multiple targets, cancellation, removed routing after Disable and duplicate invocations. Never block the UI synchronously; respect operation cancellation and plugin lifetime.
-
-<span id="interface" />
-<span id="key-fields" />
-<span id="practical-advice" />
-<span id="related-links" />

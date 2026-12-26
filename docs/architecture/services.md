@@ -7,6 +7,14 @@ reviewed_baseline: "1.10-api3.17"
 
 # 服务编排与核心职责
 
+<span id="ui-辅助" />
+<span id="其他" />
+<span id="安全" />
+<span id="插件与扩展" />
+<span id="核心备份" />
+<span id="系统集成" />
+<span id="自动化与调度" />
+
 | 子系统 | 入口与职责 |
 | --- | --- |
 | 配置 | ConfigService、ConfigWriteCoordinator：快照、串行保存、恢复与迁移激活 |
@@ -27,11 +35,3 @@ reviewed_baseline: "1.10-api3.17"
 云连接、历史同步和载荷传输分别管理结果。取消与诊断沿操作上下文传至 ViewModel，最终结果进入任务、日志与通知中心。
 
 查找具体实现时，按项目与功能目录查看 partial 文件。整体依赖见[架构总览](/docs/architecture/)。
-
-<span id="ui-辅助" />
-<span id="其他" />
-<span id="安全" />
-<span id="插件与扩展" />
-<span id="核心备份" />
-<span id="系统集成" />
-<span id="自动化与调度" />

@@ -7,15 +7,32 @@ reviewed_baseline: "1.10-api3.17"
 
 # Quick start
 
-FolderRewind saves versions of important folders on Windows. Make a backup before working, recover an earlier file after an accidental edit, or let the app regularly save your projects and game worlds in the background.
+<span id="what-folderrewind-now-helps-with" />
 
-![Organize folders by project and start backups from frequently used sources.](/img/docs/v1-9-6/home-en-light-1604.webp)
+Use a test folder on Windows to practise saving and recovering a few files. If you make a mistake later, you can find earlier versions in History.
+
+<span id="start-in-3-steps" />
+<span id="step-1-install" />
+<span id="step-2-create-a-config" />
+<span id="step-3-run-a-first-backup-and-validate" />
 
 ## Start with one folder
 
-1. [Install the app](/docs/getting-started/installation) from Microsoft Store or choose the Setup package for your device.
-2. [Create your first backup](/docs/getting-started/first-backup): add a folder, select backup storage and save a complete version.
-3. [Try a restore](/docs/getting-started/first-restore) with a few test files to learn how to recover content.
+import Link from '@docusaurus/Link';
+
+<ol className="fr-steps">
+  <li><Link to="/docs/getting-started/installation"><strong>Install the app</strong><span>Choose the Store or a Setup package.</span></Link></li>
+  <li><Link to="/docs/getting-started/first-backup"><strong>Make your first backup</strong><span>Save “Initial version” in a separate location.</span></Link></li>
+  <li><Link to="/docs/getting-started/first-restore"><strong>Try a restore</strong><span>Edit a test file and recover the earlier draft.</span></Link></li>
+</ol>
+
+Already have a backup? [Check local history](/docs/guides/history-timeline) · [Restore from the cloud](/docs/guides/cloud-recovery)
+
+![Organize folders by project and start backups from frequently used sources.](/img/docs/v1-9-6/home-en-light-1604.webp)
+
+<span id="next-steps" />
+<span id="recent-capabilities" />
+<span id="current-versions" />
 
 ## Choose your next step
 
@@ -31,13 +48,3 @@ FolderRewind saves versions of important folders on Windows. Make a backup befor
 | Develop an extension | [Plugin quick start](/docs/plugins/developing/quick-start) |
 
 Visit [Downloads](/download) for the current release and the [release log](/blog) for changes. For the first-generation app, choose a desktop or CLI package from [MineBackup releases](https://github.com/Leafuke/MineBackup/releases) and follow the [MineBackup guides](/docs/guides/minebackup-v1/overview).
-
-<span id="next-steps" />
-<span id="recent-capabilities" />
-<span id="start-in-3-steps" />
-<span id="step-1-install" />
-<span id="step-2-create-a-config" />
-<span id="step-3-run-a-first-backup-and-validate" />
-<span id="what-folderrewind-now-helps-with" />
-
-<span id="current-versions" />

@@ -7,6 +7,10 @@ reviewed_baseline: "1.10-api3.17"
 
 # 项目目录与构建边界
 
+<span id="仓库根目录" />
+<span id="主项目内部结构" />
+<span id="关键入口文件" />
+
 ```text
 FolderRewind.slnx
 src/
@@ -29,7 +33,3 @@ Installer/  tools/  benchmarks/  scripts/  docs/
 Core 包含 History 的领域、存储、索引、捕获、恢复、合并、保留、迁移和副本算法，以及不依赖 UI 的相关策略。应用保留启动、窗口、通知、资源加载和 Host 编排。Core 面向 Windows，不引用 WinUI；Runtime 不反向引用 Core，插件只引用 Abstractions。
 
 MineRewind、Catalog、模板和网站保持独立仓库。Host 的 docs 只留领域术语、有效 ADR 与协议/安全约束；计划、进度和验收结果不长期入库。
-
-<span id="仓库根目录" />
-<span id="主项目内部结构" />
-<span id="关键入口文件" />

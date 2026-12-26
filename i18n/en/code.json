@@ -338,47 +338,26 @@
   "download.heading": {
     "message": "Download FolderRewind"
   },
-  "download.subheading": {
-    "message": "Choose an installer for your device and start with one backup"
-  },
   "download.notice.title": {
-    "message": "Installation and upgrade notice"
+    "message": "Upgrading or switching channels?"
   },
   "download.notice.desc": {
-    "message": "Keep your configuration and archives before upgrading. When changing installation channels, export configuration and history, import them in the new installation, and check source paths."
-  },
-  "download.notice.point1": {
-    "message": "Microsoft Store manages updates for everyday use."
-  },
-  "download.notice.point2": {
-    "message": "Choose one channel for everyday use and exit the old version before upgrading."
-  },
-  "download.notice.point3": {
-    "message": "Keep configuration, history and archives before switching channels, then check paths after importing."
+    "message": "Exit the app, keep your settings, history and archives, then verify the source paths after switching."
   },
   "download.notice.upgradeLink": {
-    "message": "Read the upgrade and data migration guide"
+    "message": "Migration guide"
   },
   "download.badge.recommended": {
     "message": "Recommended"
   },
   "download.store.desc": {
-    "message": "Auto updates, simpler installation, and the recommended long-term installation option."
+    "message": "Simple installation and automatic updates."
   },
   "download.store.btn": {
     "message": "Open Microsoft Store"
   },
-  "download.badge.msi": {
-    "message": "GitHub stable release"
-  },
-  "download.msi.desc": {
-    "message": "GitHub release 1.10.0 offers x64 and ARM64 Setup EXEs. Choose your architecture and verify the matching .sha256 file."
-  },
-  "download.msi.btn": {
-    "message": "View Setup EXE releases"
-  },
   "download.archHint": {
-    "message": "Choose x64 for most Intel/AMD PCs. Choose ARM64 only for Windows on Arm devices."
+    "message": "Choose x64 for Intel or AMD, ARM64 for Windows on Arm."
   },
   "download.sysreq.heading": {
     "message": "System Requirements"
@@ -405,7 +384,7 @@
     "message": "Official Plugins"
   },
   "download.plugin.minerewind.desc": {
-    "message": "Bundled MineRewind 1.10.0 provides save discovery, Java maps and historical comparisons, region backups and world merging. The independent plugin is also available from its official releases."
+    "message": "Bundled MineRewind {version} supports save discovery, Java maps and history comparisons, region backups and world merging. A separate package is available on GitHub."
   },
   "download.plugin.downloadBtn": {
     "message": "View separate plugin release"
@@ -495,10 +474,10 @@
     "message": "Join GitHub Discussions"
   },
   "homepage.v2.tagline": {
-    "message": "A little peace of mind."
+    "message": "Back up folders and restore earlier versions."
   },
   "homepage.v2.heroCopy": {
-    "message": "Keep a history of your important files, and a way back from accidental edits and deletions."
+    "message": "Schedule backups of documents, projects and game saves. If a file changes by mistake, review its history and restore an earlier version."
   },
   "homepage.v2.store": {
     "message": "Get it from Microsoft Store"
@@ -564,7 +543,7 @@
     "message": "Review versions, notes and restore status to find the point you want to return to."
   },
   "homepage.v2.restoreCaption": {
-    "message": "Before restoring, check the version, destination and restore mode, including whether backup before restore is enabled."
+    "message": "Check the version, destination and backup-before-restore option. In 1.10, Clean restore removes extra files within the managed scope."
   },
   "homepage.v2.homeAlt": {
     "message": "FolderRewind home with documents, design, personal files and game backup projects"
@@ -724,5 +703,107 @@
   },
   "changelog.read": {
     "message": "Read release notes"
+  },
+  "fr.search.start": {
+    "message": "Quick start"
+  },
+  "fr.search.faq": {
+    "message": "FAQ"
+  },
+  "fr.search.loading": {
+    "message": "Searching…"
+  },
+  "fr.search.label": {
+    "message": "Search"
+  },
+  "fr.search.error": {
+    "message": "Search is unavailable. Try one of these links."
+  },
+  "fr.search.none": {
+    "message": "No matches. Try one of these links."
+  },
+  "fr.search.all": {
+    "message": "See all results"
+  },
+  "fr.search.title": {
+    "message": "Search this site"
+  },
+  "fr.search.count": {
+    "message": "Results shown: {count}"
+  },
+  "changelog.current": {
+    "message": "Current release"
+  },
+  "changelog.historical": {
+    "message": "This note covers {version}."
+  },
+  "changelog.latest": {
+    "message": "Get the current release"
+  },
+  "download.setup": {
+    "message": "Setup EXE"
+  },
+  "download.setup.btn": {
+    "message": "Choose a file on GitHub"
+  },
+  "download.firstBackup": {
+    "message": "Make your first backup"
+  },
+  "download.checksum": {
+    "message": "Installation and SHA-256 checks"
+  },
+  "download.legacy": {
+    "message": "Looking for MineBackup?"
+  },
+  "download.channels": {
+    "message": "Store and GitHub updates may arrive at different times. Check your installed version in About."
+  },
+  "docs.preview": {
+    "message": "Includes steps for the {dev} development build. Some options may differ in your installed version."
+  },
+  "docs.stable": {
+    "message": "Stable release {version}"
+  },
+  "docs.legacy": {
+    "message": "Original MineBackup guide"
+  },
+  "docs.scrollTable": {
+    "message": "Scroll horizontally for the full table"
+  },
+  "paths.ok": {
+    "message": "Copied"
+  },
+  "paths.manual": {
+    "message": "Select the path above and copy it manually"
+  },
+  "paths.copy": {
+    "message": "Copy path"
+  },
+  "paths.store": {
+    "message": "Microsoft Store / older MSIX"
+  },
+  "homepage.v2.heroNote": {
+    "message": "Check the time, notes and restore status of each version."
+  },
+  "capture.size": {
+    "message": "Actual size"
+  },
+  "capture.fit": {
+    "message": "Fit to window"
+  },
+  "capture.open": {
+    "message": "Open in new tab"
+  },
+  "capture.close": {
+    "message": "Close"
+  },
+  "capture.version": {
+    "message": "Screenshot {version}"
+  },
+  "homepage.v2.restoreLink": {
+    "message": "Restore a backup"
+  },
+  "homepage.v2.windowsDownload": {
+    "message": "Windows download options"
   }
 }

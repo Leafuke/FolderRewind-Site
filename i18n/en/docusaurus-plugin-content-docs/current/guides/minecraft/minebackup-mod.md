@@ -17,15 +17,15 @@ MineBackup-Mod lets you save progress and roll back a Minecraft Java world from 
 
 | Loader | Maintained Minecraft versions |
 | --- | --- |
-| Fabric | 1.21–1.21.8, 1.21.11, 26.1–26.1.2, 26.2, 26.3, 26.4 |
+| Fabric | 1.21–1.21.8, 1.21.11, 26.1–26.1.2, 26.2, 26.3, 26.4.x |
 | NeoForge | 1.21–1.21.8, 26.1–26.1.2 |
-| Forge | 1.20–1.20.4 |
+| Forge | 1.20–1.20.1 |
 
 1. On Windows, run the Minecraft starter preset in FolderRewind and create a project for the world you play in. Choose **Version history** if you want to select restore points by date in chat. A folder-copy project updates its copy in place. You can also use the original MineBackup application. Its first-run wizard lets you select your saves and install KnotLink. Leave the application running on the machine hosting the world. [FolderRewind quick start](./quick-start.md) · [Download MineBackup](https://github.com/Leafuke/MineBackup/releases) · [Bind a world in MineBackup](../minebackup-v1/knotlink-integration.md)
 2. Download the JAR for your loader and game version. For singleplayer or LAN, put it in the host's game instance under `mods`. For a dedicated server, use the server's `mods` directory. Install the matching Fabric API on Fabric. Spigot and Paper servers use MineBackupPlugin. [Mod downloads](https://github.com/Leafuke/MineBackup-Mod/releases) · [Spigot/Paper guide](./minebackup-plugin.md)
 3. Enter the world and run `/mb status`. Check the project name and source directory against the save you opened. Guests with browse permission can use the backup list from vanilla clients. Installing the mod on a guest client adds settings, command suggestions with dates and comments, and automatic LAN reconnection after a restore.
 
-On Windows, use MineBackup-Mod 4.0.2 for the matching target in the table above with FolderRewind 1.11.4. The mod checks the new shared location first. If it confirms that no new endpoint is available, it looks for the original MineBackup in the previous location. Leave the world before rebinding it. Finish pending restores and reopens before upgrading, and use one backup application per world during the transition.
+On Windows, use MineBackup-Mod 4.2.0 for the matching target in the table above with FolderRewind 1.11.4. The mod checks the new shared location first. If it confirms that no new endpoint is available, it looks for the original MineBackup in the previous location. Leave the world before rebinding it. Finish pending restores and reopens before upgrading, and use one backup application per world during the transition.
 
 <span id="in-game-commands" />
 <span id="hot-backup-flow" />
@@ -37,6 +37,18 @@ Before heading to the End, for example, run `/mb backup Before the Ender Dragon 
 After the success message, run `/mb list backups` and find your backup by date and comment. Hover over the entry to see the archive name. If the application reports no changes, the previous restore point still applies.
 
 The selection applies to everyone in this world session. To keep using the same project after a restart, run `/mb status`, then use the choice key it shows with `/mb status fix <choice>`. Use `/mb status select <choice>` for a temporary selection. If the pinned project is offline, start its backup application or run `/mb status ask` to clear the pin and match again. Pin the project before scheduling unattended backups if several match. A scheduled backup that needs a selection waits until the next scheduled attempt. [Full command list](https://github.com/Leafuke/MineBackup-Mod/blob/main/README.md#commands)
+
+### Protect a backup (4.2.0+)
+
+Before updating a modpack, run `/mb backup-important Before the update`. You can also select **Protect** in `/mb list backups`. The commands are `/mb protect <backup>` and `/mb unprotect <backup>`. Confirm **Unprotect** to allow automatic cleanup again. A protection flag does not verify archive integrity. Folder-copy projects have no historical versions to protect.
+
+On servers with permission nodes, creation requires both `backup` and `protect`. Changing a flag from the list requires both `browse` and `protect`. Existing host and administrator rules still apply.
+
+### Check a task
+
+Use `/mb status` to check the project, connection, local operation and schedule. If a result is uncertain, click **Check task** or use `/mb task <domain> <operation>` as printed in the console. A query only reads a permitted task from the currently bound project and source. After changing projects, keep the full ID and check the original backup app. Keep the world closed if the restore result is uncertain. Do not resubmit the restore.
+
+The default 10-second restore countdown appears in chat. Use **Restore now** or **Cancel** on the first message. Reminders follow at 5, 3, 2 and 1 seconds. Buttons in old messages can only control their original request.
 
 <span id="hot-restore-flow" />
 

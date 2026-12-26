@@ -7,9 +7,15 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # Minecraft hot backup
 
+<span id="minecraft-hot-backup-and-consistency-leases" />
+
 Hot backup lets you save progress while playing. MineRewind identifies the active world and coordinates saving and capture with the game component.
 
 For the first-generation app, follow the [MineBackup in-game backup guide](../minebackup-v1/hot-backup.md).
+
+<span id="difference-vs-regular-backup" />
+<span id="trigger-conditions" />
+<span id="active-target" />
 
 ## Prepare game integration
 
@@ -23,6 +29,12 @@ Create a **Folder copy** project and bind a compatible MineBackup-Mod to that wo
 
 If the app reports an unbound world, an outdated mod or an expired read window, follow the prompt to bind the project or update the mod, or save and exit the world before updating the copy. To choose a dated restore point from inside the game, use a **Version history** project.
 
+<span id="best-practices" />
+<span id="key-timeout-behavior" />
+<span id="source-mapping" />
+<span id="coordination" />
+<span id="prefer-and-require" />
+
 ## Choose consistency requirements
 
 | Setting | Behavior |
@@ -31,6 +43,15 @@ If the app reports an unbound world, an outdated mod or an expired read window, 
 | Require | Begin capture after handshake, saving and stable-reading conditions are met; otherwise show the blocking diagnostic |
 
 The game component saves the world and reports status. The app then enumerates and archives a controlled source, releasing coordination and temporary resources on completion, cancellation or failure.
+
+<span id="command-example" />
+<span id="execution-flow" />
+<span id="related-links" />
+<span id="request" />
+<span id="sequence-text" />
+<span id="trigger-entry-points" />
+<span id="typical-response" />
+<span id="request-and-acceptance" />
 
 ## Request and review a backup
 
@@ -45,22 +66,3 @@ cmd=BACKUP;current_save=true;backup_mode=smart;from=panel;request_id=hot-001
 Use `request_id` to look up the result from the panel. You can also expand the backup details in FolderRewind's [notification center](/en/docs/guides/notifications) to see the capture method and any warnings.
 
 For a new modpack, try an online backup, cancellation and historical restore, then inspect builds, entities and players in a world copy.
-
-<span id="best-practices" />
-<span id="command-example" />
-<span id="difference-vs-regular-backup" />
-<span id="execution-flow" />
-<span id="key-timeout-behavior" />
-<span id="related-links" />
-<span id="request" />
-<span id="sequence-text" />
-<span id="source-mapping" />
-<span id="trigger-conditions" />
-<span id="trigger-entry-points" />
-<span id="typical-response" />
-
-<span id="minecraft-hot-backup-and-consistency-leases" />
-<span id="active-target" />
-<span id="coordination" />
-<span id="prefer-and-require" />
-<span id="request-and-acceptance" />

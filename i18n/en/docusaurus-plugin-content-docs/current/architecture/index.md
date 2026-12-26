@@ -7,6 +7,10 @@ reviewed_baseline: "1.10-api3.17"
 
 # Architecture overview
 
+<span id="tech-stack" />
+<span id="architecture-birds-eye-view" />
+<span id="documentation-navigation" />
+
 FolderRewind uses .NET 10 and WinUI 3. Project files, `global.json` and central package configuration declare the actual build dependencies.
 
 ```mermaid
@@ -26,7 +30,3 @@ Plugins provide domain capabilities through independent Abstractions contracts. 
 Core targets Windows independently of WinUI. Ordinary tests reference production Core; recovery tests use isolated output and an explicit fault-injection configuration. Public Abstractions is the plugin development entry point.
 
 Continue with [directories](/docs/architecture/directory-structure), [patterns](/docs/architecture/patterns), [services](/docs/architecture/services), [data models](/docs/architecture/data-models) and [plugin architecture](/docs/architecture/plugin-system).
-
-<span id="tech-stack" />
-<span id="architecture-birds-eye-view" />
-<span id="documentation-navigation" />

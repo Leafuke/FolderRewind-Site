@@ -1,28 +1,80 @@
-.page { width: min(1200px, calc(100% - 64px)); margin: 0 auto; padding-bottom: 96px; }
-.hero { padding: 76px 0 44px; border-bottom: 1px solid var(--hp-line); margin-bottom: 40px; }
-.eyebrow { color: var(--hp-accent); font-size: .78rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 600; margin-bottom: 20px; }
-.title { font-size: clamp(2.6rem, 5.6vw, 4.8rem); margin: 0 0 24px; }
-.subtitle { font-size: clamp(1.05rem, 1.8vw, 1.35rem); color: var(--hp-muted); margin-bottom: 32px; max-width: 680px; }
-.versionLine { display: flex; flex-wrap: wrap; gap: 12px 28px; color: var(--hp-muted); font-size: .85rem; }
-.sectionTitle { font-size: clamp(1.8rem, 3vw, 2.7rem); margin-bottom: 28px; }
-.channelGrid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
-.channelColumn { min-width: 0; }
-.downloadCard { background: var(--hp-surface); padding: 36px; border: 1px solid var(--hp-line); border-radius: 8px; height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
-.downloadCard :global(.download-icon-wrap), .pluginCard :global(.download-icon-wrap) { background: var(--hp-panel); color: var(--hp-accent); border-radius: 6px; margin-bottom: 22px; }
-.cardTitle { font-size: 1.65rem; margin-bottom: 16px; }
-.cardDesc { color: var(--hp-muted); margin-bottom: 28px; max-width: 650px; }
-.downloadCard .cardDesc { flex: 1; }
-.badge, .badgeAlt, .badgeWarn { display: inline-flex; border: 1px solid var(--hp-line); padding: 3px 10px; border-radius: 4px; color: var(--hp-accent); background: var(--hp-paper); font-size: .75rem; font-weight: 600; margin-bottom: 16px; }
-.cardBtn { display: inline-flex; align-items: center; gap: 6px; }
-.architectureHint { color: var(--hp-muted); font-size: .9rem; margin: 24px 0 0; }
-.noticeSection { margin-top: 40px; }
-.noticeBox { border-top: 1px solid var(--hp-line); border-bottom: 1px solid var(--hp-line); padding: 28px 0; display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; column-gap: 36px; }
-.noticeTitle { grid-row: span 3; font-size: 1.35rem; }
-.noticeText { color: var(--hp-muted); margin: 0; }
-.noticeList { color: var(--hp-muted); padding-left: 20px; margin: 16px 0; }
-.noticeList li + li { margin-top: 5px; }
-.noticeLink { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; width: fit-content; }
-.page > section { margin-top: 60px; }
+.page {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 3rem 0 5rem;
+}
+.hero { margin-bottom: 2rem; }
+.title { font-size: clamp(1.7rem, 3.55vw, 3.25rem); margin: 0 0 .75rem; }
+.versionLine { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--hp-muted); }
+.channelGrid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.downloadCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--hp-line);
+  background: var(--hp-surface);
+  border-radius: 12px;
+  padding: 1.875rem;
+}
+.downloadCard:first-child {
+  background: linear-gradient(120deg, var(--hp-surface), color-mix(in srgb, var(--hp-surface) 92%, var(--hp-accent)));
+  border-color: color-mix(in srgb, var(--hp-accent), var(--hp-line));
+}
+.downloadCard h2 {
+  font-size: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .75rem;
+  margin: 0;
+}
+.downloadCard svg { color: var(--hp-accent); }
+.downloadCard small {
+  font-size: .78rem;
+  border-radius: 5px;
+  color: var(--hp-accent);
+  background: var(--hp-panel);
+  padding: .3rem .5rem;
+  letter-spacing: normal;
+}
+.downloadCard p { margin: 1rem 0 1.5rem; color: var(--hp-muted); flex: 1; }
+.downloadCard a:last-child, .note a {
+  color: var(--hp-accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  font-size: .92rem;
+}
+.downloadCard a:last-child { margin-top: .75rem; }
+.downloadCard a span { margin-left: .45rem; }
+.downloadCard :global(.button), .pluginCard :global(.button) { white-space: normal; }
+.note {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .4rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--hp-line);
+}
+.note a { margin-left: auto; }
+.channelInfo { margin-top: 1.25rem; color: var(--hp-muted); font-size: .9rem; }
+.sectionTitle { font-size: clamp(1.65rem, 2.5vw, 2.2rem); margin-bottom: 1.25rem; }
+.cardDesc { color: var(--hp-muted); margin: .75rem 0 1.5rem; max-width: 650px; }
+@media (max-width: 740px) {
+  .page { width: calc(100% - 32px); padding: 1.5rem 0 3rem; }
+  .title { font-size: clamp(1.65rem, 7.6vw, 2rem); margin-bottom: .5rem; }
+  .versionLine { font-size: .875rem; gap: 6px 12px; }
+  .hero { margin-bottom: 1.25rem; }
+  .channelGrid { grid-template-columns: 1fr; gap: .75rem; }
+  .downloadCard { padding: 1rem; }
+  .downloadCard h2 { font-size: 1.15rem; gap: .45rem; }
+  .downloadCard small { font-size: .75rem; padding: .2rem .4rem; }
+  .downloadCard p { font-size: .95rem; margin: .6rem 0 .85rem; }
+  .downloadCard :global(.button) { width: 100%; padding-inline: .35rem; min-height: 44px; }
+  .downloadCard a:last-child { margin-top: .5rem; font-size: .875rem; }
+  .note { display: block; padding: 1rem 0; font-size: .95rem; }
+  .note strong { display: block; }
+  .note a { display: inline-block; }
+}
 .sysReqGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid var(--hp-line); border-radius: 8px; background: var(--hp-surface); }
 .sysReqCard { padding: 28px 24px; min-width: 0; }
 .sysReqCard + .sysReqCard { border-left: 1px solid var(--hp-line); }
@@ -32,4 +84,4 @@
 .pluginCard { text-align: left; padding: 36px; background: var(--hp-panel); border: 1px solid var(--hp-line); border-radius: 8px; }
 .pluginCard h3 { font-size: 1.8rem; }
 @media (max-width: 996px) { .sysReqGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } .sysReqCard:nth-child(3) { border-left: 0; } .sysReqCard:nth-child(n+3) { border-top: 1px solid var(--hp-line); } }
-@media (max-width: 640px) { .page { width: calc(100% - 32px); padding-bottom: 56px; } .hero { padding: 48px 0 32px; } .channelGrid { grid-template-columns: 1fr; gap: 16px; } .downloadCard, .pluginCard { padding: 24px; } .noticeBox { display: block; } .noticeTitle { margin-bottom: 16px; } .sysReqCard { padding: 22px 16px; } .versionLine { gap: 8px 16px; } .pluginCard :global(.button) { margin: 5px 0; } }
+@media (max-width: 640px) { .pluginCard { padding: 20px; } .pluginCard :global(.button) { margin: 5px 0; } .sysReqCard { padding: 22px 16px; } }

@@ -21,6 +21,13 @@ For a problem in game chat, run `/mb status` to check the connection and project
 | Merge requests a whole-world choice | Read Conservative policy entity/layout diagnostics and inspect all dimensions |
 | Files restored but game not reopened | Read the re-entry warning and enter manually after checking the environment |
 
+<span id="60-second-chain-health-check" />
+<span id="diagnostic-command-template" />
+<span id="symptom-1-saves-are-not-discovered" />
+<span id="symptom-2-hot-backup-coordination-does-not-trigger" />
+<span id="check-the-chain" />
+<span id="missing-saves-or-wrong-edition" />
+
 ## Check game integration
 
 | What you see in game | What to do |
@@ -35,6 +42,14 @@ External tools using the parameterized KnotLink interface (v2) can query `GET_CA
 
 Use the matching workflow for Java, Bedrock or ordinary folders. Close the game for complete Bedrock file backups. MineRewind provides Java maps, player NBT handling and hot coordination.
 
+<span id="related-links" />
+<span id="still-not-solved" />
+<span id="symptom-3-hot-restore-is-cancelled-midway" />
+<span id="symptom-4-specified-backup-restore-fails" />
+<span id="symptom-5-player-state-is-abnormal-after-restore" />
+<span id="symptom-to-source-map" />
+<span id="diagnostics" />
+
 ## Recover and report
 
 For recovery requests, keep original files and logs and complete the app's diagnostic steps. Record app, plugin and game component versions, time, target path, steps and observed result when reproducing an issue.
@@ -42,18 +57,3 @@ For recovery requests, keep original files and logs and complete the app's diagn
 For maps, include dimension, coordinates and chunk status. For merging, include the policy and conflict item. Keep the game's error log for loading issues to help identify the affected data.
 
 See [hot backup](/en/docs/guides/minecraft/hot-backup), [hot restore](/en/docs/guides/minecraft/hot-restore), [maps](/en/docs/guides/minecraft/world-preview) and [world merging](/en/docs/guides/minecraft/world-merge).
-
-<span id="60-second-chain-health-check" />
-<span id="diagnostic-command-template" />
-<span id="related-links" />
-<span id="still-not-solved" />
-<span id="symptom-1-saves-are-not-discovered" />
-<span id="symptom-2-hot-backup-coordination-does-not-trigger" />
-<span id="symptom-3-hot-restore-is-cancelled-midway" />
-<span id="symptom-4-specified-backup-restore-fails" />
-<span id="symptom-5-player-state-is-abnormal-after-restore" />
-<span id="symptom-to-source-map" />
-
-<span id="check-the-chain" />
-<span id="diagnostics" />
-<span id="missing-saves-or-wrong-edition" />

@@ -7,9 +7,13 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # World maps, history previews and comparisons
 
+<span id="read-only-world-map-preview" />
+
 Open MineRewind's world map to locate an old build, compare changes between backups or choose an area to protect.
 
 ![Compare world versions in the map workspace and inspect chunk changes.](/img/docs/v1-10-0/map-compare-110-en-light-1604.webp)
+
+<span id="open-the-map" />
 
 ## Open saves directly from disk
 
@@ -36,18 +40,16 @@ Choose the left and right versions and check their world, dimension and dates. F
 
 A partial backup's visible content follows its captured coverage. Read status and coverage messages when interpreting a change. To combine work from two branches, use [world merging](/docs/guides/minecraft/world-merge).
 
+<span id="backups-and-region-selection" />
+
 ## Select a backup region on the map
 
 To use a selection for future backups, enable **Selected Minecraft regions** in project settings, then open **Select backup area on map…** from the corresponding world card. Review the dimension and files in scope before saving. See [selected-region backups](/docs/guides/minecraft/selected-region-backup) for an example.
+
+<span id="if-the-map-does-not-load" />
 
 ## If loading needs attention
 
 Check the world path, MineRewind runtime state and the selected version's local dependencies. Try a dimension with generated data and read chunk details for format or access diagnostics. The plugin provides Java maps; Bedrock saves use the ordinary folder backup workflow.
 
 Developers can read the [spatial preview and comparison contracts](/docs/plugins/developing/plugin-api#spatial-preview).
-
-<span id="read-only-world-map-preview" />
-<span id="open-the-map" />
-
-<span id="backups-and-region-selection" />
-<span id="if-the-map-does-not-load" />

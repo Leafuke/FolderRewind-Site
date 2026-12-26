@@ -7,6 +7,10 @@ reviewed_baseline: "1.10-api3.17"
 
 # Repository directories and build boundaries
 
+<span id="repository-root" />
+<span id="main-project-internal-structure" />
+<span id="key-entry-files" />
+
 ```text
 FolderRewind.slnx
 src/
@@ -29,7 +33,3 @@ The application retains MVVM: Views, ViewModels, Models and Services group files
 Core owns History domain, storage, indexing, capture, restore, merge, retention, migration and replica algorithms plus related headless policies. Startup, windows, notifications, resources and Host composition remain in the application. Core remains Windows-oriented without WinUI; Runtime never references Core and plugins reference only Abstractions.
 
 MineRewind, Catalog, templates and the website remain separate repositories. Host docs retains terminology, effective ADRs and protocol/safety specifications; plans, progress and run reports are not permanent documentation.
-
-<span id="repository-root" />
-<span id="main-project-internal-structure" />
-<span id="key-entry-files" />

@@ -7,15 +7,34 @@ reviewed_baseline: "1.10-api3.17"
 
 # Plugin API 参考
 
+<span id="plugin-api-39-参考" />
+
 FolderRewind 1.10.0 支持 **Plugin API 3.17**，公开 NuGet 包为 **FolderRewind.Plugin.Abstractions 3.17.0**，目标框架为 `net10.0`。API 3.x 的程序集身份保持 `3.0.0.0`。
 
 插件请求相同 API major，且 minor 小于或等于 Host 支持值时兼容。应用版本、插件产品版本、SDK 包版本分别用于各自的发布与兼容判断。
+
+<span id="manifest-与目标框架" />
+<span id="核心接口与生命周期" />
+<span id="停用与设置更新" />
 
 ## 生命周期与注册
 
 `IFolderRewindPlugin` 提供 `ActivateAsync(IPluginActivationContext, CancellationToken)` 与 `DeactivateAsync(CancellationToken)`。激活读取设置、配置和文件夹快照，注册 manifest 声明的能力并返回 `PluginActivationResult`。
 
 Host 验证注册集合和状态 patch 后原子提交，随后开放能力调用。每种能力契约注册一个实现；一个实例可以实现多种接口。DataStore 在正式运行阶段使用，激活阶段使用传入快照。
+
+<span id="ifolderrewindbackuppreparationprovider" />
+<span id="ifolderrewindbackupscopeprovider" />
+<span id="ifolderrewindconfigaugmenter" />
+<span id="ifolderrewindfolderdetailsprovider" />
+<span id="ifolderrewindrestoreinterceptor" />
+<span id="knotlink-与快捷键" />
+<span id="备份准备与文件夹详情" />
+<span id="备份过滤与范围" />
+<span id="完整接管备份还原" />
+<span id="相关链接" />
+<span id="还原拦截与配置补全" />
+<span id="api-36-起的发现范围" />
 
 ## 全部能力
 
@@ -43,6 +62,9 @@ Host 验证注册集合和状态 patch 后原子提交，随后开放能力调�
 
 manifest 中的能力字符串采用 camelCase，如 `spatialComparison`、`mergeProvider`。`IDiscoveryDefinitionCatalog`、`IKnotLinkTargetResolver` 和 `IArtifactFileViewProvider` 附加在相应能力实现上，随该实现提供服务。
 
+<span id="身份与快照" />
+<span id="host-服务" />
+
 ## 身份与 Host 服务
 
 使用 `PluginId` 标识产品，`ConfigKindRef` 标识领域类型，`DiscoveryProviderId` 标识发现提供器，`StateOwnerId` 标识状态所有者。名称用于显示，稳定 ID 用于路由和持久化。
@@ -50,6 +72,8 @@ manifest 中的能力字符串采用 camelCase，如 `spatialComparison`、`merg
 `IPluginHostServices` 提供 Configs、Backups、Restores、History、Notifications、KnotLink、DataStore、TemporaryStorage 和 Logger。需要的服务在 `requestedHostServices` 中声明；Artifact 读取与暂存服务由具体操作上下文提供。
 
 插件以当前用户权限在进程内运行。选择可信代码；服务声明用于说明和约束正式 Host API 的调用范围。
+
+<span id="ifolderrewindbackupfilterprovider" />
 
 ## 类型化文件规则
 
@@ -80,6 +104,9 @@ Host 保存分析计划与用户决策，再调用 `BuildAsync`。提供器从 `
 
 覆盖证据通过 `InspectPathAsync` 和 `CheckCoverageAsync` 查询；未知或已过滤内容由诊断明确处理。策略版本独立于插件产品版本，已保存会话绑定对应策略和固定输入。
 
+<span id="异常线程与兼容性" />
+<span id="取消结果与诊断" />
+
 ## 取消与结果
 
 同时响应 `OperationCancellation` 和 `PluginLifetime`，释放租约、流和临时资源。结果包括 Success、SuccessWithWarnings、NoChanges、Canceled、Failed、Blocked、RecoveryRequired 和 CommittedRecoveryRequired。
@@ -87,27 +114,3 @@ Host 保存分析计划与用户决策，再调用 `BuildAsync`。提供器从 `
 `CommittedRecoveryRequired` 表示历史已提交，后续恢复仍需完成；按诊断进入受控恢复流程。停用时 Host 撤销路由、取消并排空调用，再执行 Deactivate；需要重启时显示 `RequiresRestart`。
 
 继续阅读[能力设计](/docs/plugins/developing/capabilities)、[制品契约](/docs/plugins/developing/artifacts)和[开发入门](/docs/plugins/developing/quick-start)。
-
-<span id="ifolderrewindbackupfilterprovider" />
-<span id="ifolderrewindbackuppreparationprovider" />
-<span id="ifolderrewindbackupscopeprovider" />
-<span id="ifolderrewindconfigaugmenter" />
-<span id="ifolderrewindfolderdetailsprovider" />
-<span id="ifolderrewindrestoreinterceptor" />
-<span id="knotlink-与快捷键" />
-<span id="manifest-与目标框架" />
-<span id="备份准备与文件夹详情" />
-<span id="备份过滤与范围" />
-<span id="完整接管备份还原" />
-<span id="异常线程与兼容性" />
-<span id="核心接口与生命周期" />
-<span id="相关链接" />
-<span id="还原拦截与配置补全" />
-
-<span id="plugin-api-39-参考" />
-
-<span id="身份与快照" />
-<span id="host-服务" />
-<span id="取消结果与诊断" />
-<span id="停用与设置更新" />
-<span id="api-36-起的发现范围" />

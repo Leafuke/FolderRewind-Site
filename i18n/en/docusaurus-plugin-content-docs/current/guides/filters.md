@@ -7,13 +7,31 @@ reviewed_baseline: "1.10-api3.17"
 
 # Source scope, filters and restore preservation
 
+<span id="source-scopes-filters-and-restore-whitelists" />
+
 Use source scope, backup filters and restore preservation for different tasks: skip caches, capture only documents or keep current files during a restore.
 
 ![A filter rule can target files, folders or both.](/img/docs/v1-10-0/filters-110-en-light-1604.webp)
 
+<span id="best-practices" />
+<span id="blacklist-backup-stage" />
+<span id="typical-use-cases" />
+<span id="where-to-configure" />
+<span id="ordering-and-boundaries" />
+
 ## Set the source scope first
 
 Choose all content or relative Include rules in source settings. Project filters and plugin rules further narrow this scope. Review the effective file list before saving.
+
+<span id="backup-filter-mode" />
+<span id="examples" />
+<span id="faq" />
+<span id="regex-rule-is-not-working" />
+<span id="related-links" />
+<span id="supported-matching-methods" />
+<span id="three-filter-lists" />
+<span id="whitelist-mode-examples" />
+<span id="backup-filters" />
 
 ## Choose the rule target
 
@@ -31,9 +49,16 @@ Name-only rules match names. Rules containing a path are relative to the source 
 
 Blacklists exclude matches; whitelists include matches. Existing legacy rules keep their original matching behavior. Preview the result again after editing a rule or changing its target.
 
+<span id="old-files-remain-after-restore" />
+<span id="restore-whitelist-clean-restore-stage" />
+<span id="clean-and-restore-whitelist" />
+
 ## Restore whitelists
 
 A restore whitelist preserves matching current paths during Clean's cleanup stage. When the archive contains the same path, the backup file is written. Overwrite keeps current content outside the archive's coverage; partial captures such as region backups use Overwrite.
+
+<span id="verify" />
+<span id="one-shot-file-and-directory-preservation" />
 
 ## One-time file and directory preservation {/* #restore-preserve-paths */}
 
@@ -48,25 +73,3 @@ Use source-relative paths, a trailing `/` for directories and commas between sel
 An operation accepts up to 16 selectors, with staging limited to 4096 file operations and 64 MiB of current content. Selections stay within the effective managed boundary. Minecraft paths are relative to the unique managed world root. Use explicit file or directory paths here and use backup filters for pattern matching.
 
 These options apply to ordinary Restore and Quick Restore. Checkout and Merge apply the selected branch or merge result. Test the rules with a small set of added, modified and deleted files.
-
-<span id="backup-filter-mode" />
-<span id="best-practices" />
-<span id="blacklist-backup-stage" />
-<span id="examples" />
-<span id="faq" />
-<span id="old-files-remain-after-restore" />
-<span id="regex-rule-is-not-working" />
-<span id="related-links" />
-<span id="restore-whitelist-clean-restore-stage" />
-<span id="supported-matching-methods" />
-<span id="three-filter-lists" />
-<span id="typical-use-cases" />
-<span id="where-to-configure" />
-<span id="whitelist-mode-examples" />
-
-<span id="source-scopes-filters-and-restore-whitelists" />
-<span id="ordering-and-boundaries" />
-<span id="backup-filters" />
-<span id="clean-and-restore-whitelist" />
-<span id="verify" />
-<span id="one-shot-file-and-directory-preservation" />

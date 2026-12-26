@@ -7,7 +7,13 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # Cloud storage: connect, upload and sync
 
+<span id="cloud-archives-connections-and-recovery" />
+
 Keep a cloud copy alongside your local backups. Complete a local backup, connect storage, upload one version and try [recovering to a new folder](/docs/guides/cloud-recovery).
+
+<span id="1-core-model" />
+<span id="sync-scopes" />
+<span id="history-and-archive-files" />
 
 ## Choose what to transfer
 
@@ -17,6 +23,15 @@ Keep a cloud copy alongside your local backups. Complete a local backup, connect
 | See which backups exist on both computers | Publish the version catalog or sync history from the **Cloud history** menu. | You can browse the records. Restoring one requires the files for that version. |
 | Upload the files currently in a project folder | Choose **Upload current folder…** from the source card in Manage. | The cloud folder contains directly readable files. A download shows the proposed changes before writing them. |
 | Send someone a one-off folder | Open **Tools → Folder delivery**. | The recipient can download the delivery into a new directory using a read-only account. |
+
+<span id="3-rclone-initial-setup-onedrive-example" />
+<span id="4-global-settings-prerequisites" />
+<span id="5-config-settings---cloud-tab-actual-ui-behavior" />
+<span id="argument-template-and-variables" />
+<span id="download-and-install" />
+<span id="environment-section" />
+<span id="run-rclone-config" />
+<span id="1-prepare-the-tools" />
 
 ## 1. Prepare rclone and a connection
 
@@ -32,11 +47,24 @@ Open **Project settings → Cloud storage → Choose location**. Select a verifi
 
 A cloud connection can be shared across projects or limited to one project. Updating shared credentials affects projects using that credential store; review the associated projects before reauthorizing.
 
+<span id="9-troubleshooting" />
+<span id="templates" />
+<span id="2-configure-a-connection" />
+
 ## 2. Select and verify a directory
 
 Browse or enter a cloud directory after selecting the remote. Read the directory first, then enable write verification when preparing to upload. The app uploads a dedicated test object of about 8 KiB, reads it back for verification and cleans up that object.
 
 Confirm the account, directory and access result, save the connection, then select a local version to upload. Saving a connection and making the first upload are separate steps so you can check each one.
+
+<span id="3-upload-and-recover" />
+<span id="what-uploaddownload-actually-does" />
+<span id="7-history-page-cloud-integration" />
+<span id="analysis-stage" />
+<span id="button-enable-rules" />
+<span id="cloud-sync-section-manual" />
+<span id="history-cloud-buttons-disabled" />
+<span id="status-and-visual-cues" />
 
 ## 3. Upload one version
 
@@ -50,6 +78,9 @@ In **Manage**, choose **Upload current folder…** from the source card menu. Ch
 
 **Download to current folder** previews additions, replacements and local-only files before writing. Select **New folder** to download elsewhere. Both storage modes support these commands. To send a folder outside a project, open **Tools → Folder delivery**.
 
+<span id="6-config-level-sync-dialog-details" />
+<span id="analysis-importable-count-is-zero" />
+
 ## Choose which project settings to save {/* #choose-which-project-settings-to-save-1110 */}
 
 Portable project settings are off by default. To reuse settings on another PC, open **Choose settings to save** under **Project settings → Cloud storage → Project settings saved with history**. Select the project name, source display names, project kind, relative backup filters or source scopes. Read the actual values shown before confirming. Local paths, account details, passwords and private plugin state stay on the device.
@@ -57,6 +88,8 @@ Portable project settings are off by default. To reuse settings on another PC, o
 Settings are published separately after the corresponding version job succeeds. If the backup or catalog was published and settings failed, select **Retry settings publication**. Turning the option off revokes future publication from this device. Previously published snapshots remain visible to readers.
 
 On the other PC, select **View cloud project settings**. If two devices independently changed settings, both candidates are available for review. Compare the old and new values and apply the changes you want. If the local project changed during review, refresh the comparison before confirming.
+
+<span id="openlist-and-webdav-bridge-references" />
 
 ## Use OpenList
 
@@ -66,11 +99,23 @@ To let FolderRewind start a local instance, specify the OpenList executable, dat
 
 A started local service continues running. Use Stop this instance in Settings when you want to end it.
 
+<span id="8-best-practices" />
+<span id="advanced-upload-section-visible-when-auto-upload-enabled" />
+<span id="auto-upload-switch" />
+<span id="metadata-partial-warning" />
+<span id="related-links" />
+<span id="restore-from-cloud-only-entry" />
+<span id="sync-history-snapshot-after-upload" />
+<span id="timeoutretrylast-run-status" />
+<span id="automation-and-troubleshooting" />
+
 ## Automatic uploads and recovery
 
 Under **Project settings → Cloud storage → After each backup**, choose whether to publish history alone or include backup files, then save. This applies to future backups. To upload older versions, choose **History → Cloud history → Upload existing backups**. Review the directory, version count and estimated size, then follow the individual entries in **Backup tasks**.
 
 For lost local archives or another PC, use [cloud recovery](/docs/guides/cloud-recovery). You can also prepare cloud copies for a selected version in history. If a transfer fails, read the stage and diagnostics before retrying.
+
+<span id="2-remote-data-layout" />
 
 ## Cloud directory layout
 
@@ -87,41 +132,3 @@ For lost local archives or another PC, use [cloud recovery](/docs/guides/cloud-r
 History sync combines immutable packs from multiple devices. Each device keeps its own active branch and workspace. Choose a version or branch in history when you want to adopt another device's state.
 
 For service-specific parameters, see [rclone](https://rclone.org/docs/) and [OpenList](https://doc.oplist.org.cn/).
-
-<span id="1-core-model" />
-<span id="2-remote-data-layout" />
-<span id="3-rclone-initial-setup-onedrive-example" />
-<span id="4-global-settings-prerequisites" />
-<span id="5-config-settings---cloud-tab-actual-ui-behavior" />
-<span id="6-config-level-sync-dialog-details" />
-<span id="7-history-page-cloud-integration" />
-<span id="8-best-practices" />
-<span id="9-troubleshooting" />
-<span id="advanced-upload-section-visible-when-auto-upload-enabled" />
-<span id="analysis-importable-count-is-zero" />
-<span id="analysis-stage" />
-<span id="argument-template-and-variables" />
-<span id="auto-upload-switch" />
-<span id="button-enable-rules" />
-<span id="cloud-sync-section-manual" />
-<span id="download-and-install" />
-<span id="environment-section" />
-<span id="history-cloud-buttons-disabled" />
-<span id="metadata-partial-warning" />
-<span id="openlist-and-webdav-bridge-references" />
-<span id="related-links" />
-<span id="restore-from-cloud-only-entry" />
-<span id="run-rclone-config" />
-<span id="status-and-visual-cues" />
-<span id="sync-history-snapshot-after-upload" />
-<span id="sync-scopes" />
-<span id="templates" />
-<span id="timeoutretrylast-run-status" />
-<span id="what-uploaddownload-actually-does" />
-
-<span id="cloud-archives-connections-and-recovery" />
-<span id="1-prepare-the-tools" />
-<span id="2-configure-a-connection" />
-<span id="3-upload-and-recover" />
-<span id="history-and-archive-files" />
-<span id="automation-and-troubleshooting" />

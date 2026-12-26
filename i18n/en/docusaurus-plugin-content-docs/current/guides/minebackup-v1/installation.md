@@ -10,6 +10,8 @@ The goal of this page is not merely to open the program. It is to make the first
 
 ## Choose your installation path
 
+<span id="download-and-run-the-gui" />
+
 ### A. Desktop GUI
 
 Desktop users can download the GUI asset for their platform from [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases), then follow the compression-tool, profile, and first-run checks on this page.
@@ -44,6 +46,8 @@ If the path shown in Settings is unavailable, select the compression executable 
 
 Cloud archive requires a separate rclone setup. rclone is not distributed with MineBackup; after confirmation, the application can download, verify, and install a managed version. See [Cloud archive](/en/docs/guides/minebackup-v1/cloud-archive).
 
+<span id="what-first-launch-does" />
+
 ## First launch
 
 The wizard scans Java, Bedrock, and supported launcher instances. Select the instances to include or choose **Add Manually** to locate a directory. Select a backup destination outside the save directory. When you confirm, each instance gets its own configuration and backup subdirectory. If you already have legacy data, follow the [profile upgrade instructions](./data-and-migration.md#upgrade) first.
@@ -77,6 +81,3 @@ Before creating a configuration, confirm:
 5. Restore once in a test directory or test world.
 
 For unattended Windows backups, use the [Task Scheduler guide](./cli/windows-task-scheduler.md).
-
-<span id="download-and-run-the-gui" />
-<span id="what-first-launch-does" />

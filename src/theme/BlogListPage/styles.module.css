@@ -13,3 +13,5 @@
 .entry p { color: var(--hp-muted); margin-bottom: 24px; line-height: 1.75; }
 .read { color: var(--hp-accent); display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; font-weight: 600; }
 @media (max-width: 640px) { .hero { padding-top: 8px; padding-bottom: 32px; margin-bottom: 32px; } .entry { padding: 24px; } .actions { flex-wrap: wrap; gap: 16px; } }
+
+.current { margin-left: 1rem; color: var(--hp-accent); }

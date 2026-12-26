@@ -7,6 +7,8 @@ reviewed_baseline: "1.10-api3.17"
 
 # Capabilities and operation contracts
 
+<span id="capabilities-configuration-and-operation-contracts" />
+
 Plugins supply domain knowledge; the Host owns configuration persistence, orchestration, history, transactions and destination writes. Align declarations, runtime registrations and requested services with the implementation.
 
 ## Discovery and reconciliation
@@ -23,11 +25,16 @@ Consistency returns an `IConsistencyLease` covering enumeration and capture, fol
 
 `Prefer` allows warning-bearing fallback according to Kind policy, while `Require` requires consistency conditions. Report `IsStableSourceView` accurately so the Host can choose the capture path.
 
+<span id="restore-checkout-and-merge" />
+
 ## Restore and branch operations
 
 `IRestoreCoordinatorCapability` receives affected sources, operation ID, target identity and operation kind. Coordinate external programs, invoke `ContinueMutationAsync` once and finish external cleanup.
 
 Prepare merge analysis, decisions, building and verification outside coordination. Coordinate the sources when applying writes. If recovery is required, retain the game state until Host recovery finishes.
+
+<span id="ordinary-restore-staging" />
+<span id="one-shot-preservation-service-options" />
 
 ## Preservation during ordinary restore
 
@@ -40,9 +47,3 @@ Player preservation uses null, true and false for inherit, enable and disable. D
 SpatialPreview supplies read-only imagery and details, SpatialComparison compares fixed inputs, and SpatialScopeSelection returns parameters for the Host to save. MergeProvider analyzes three-way inputs and proposes output; the Host persists user decisions and applies the result.
 
 Use the [API reference](/docs/plugins/developing/plugin-api) for declarations and cover cancellation, missing inputs, stale revisions and resource disposal.
-
-<span id="capabilities-configuration-and-operation-contracts" />
-
-<span id="restore-checkout-and-merge" />
-<span id="ordinary-restore-staging" />
-<span id="one-shot-preservation-service-options" />

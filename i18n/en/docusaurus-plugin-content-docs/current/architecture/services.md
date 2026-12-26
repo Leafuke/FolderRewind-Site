@@ -7,6 +7,15 @@ reviewed_baseline: "1.10-api3.17"
 
 # Service orchestration and responsibilities
 
+<span id="automation--scheduling" />
+<span id="core-backup" />
+<span id="other" />
+<span id="plugin--extension" />
+<span id="security" />
+<span id="system-integration" />
+<span id="ui-helpers" />
+<span id="service-orchestration-and-core-responsibilities" />
+
 | Subsystem | Entry points and responsibility |
 | --- | --- |
 | Configuration | ConfigService, ConfigWriteCoordinator: snapshots, serialized persistence, recovery and migration activation |
@@ -27,13 +36,3 @@ Restore assesses, materializes and verifies before the Host transaction changes 
 Connections, history sync and payload transfers track outcomes separately. Operation contexts carry cancellation and diagnostics to ViewModels. Final results appear in Tasks, logs and the notification center.
 
 Locate concrete partial files by project and feature directory. See the [architecture overview](/docs/architecture/) for dependencies.
-
-<span id="automation--scheduling" />
-<span id="core-backup" />
-<span id="other" />
-<span id="plugin--extension" />
-<span id="security" />
-<span id="system-integration" />
-<span id="ui-helpers" />
-
-<span id="service-orchestration-and-core-responsibilities" />

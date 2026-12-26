@@ -7,6 +7,9 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # Minecraft quick start
 
+<span id="step-1-install-plugin" />
+<span id="install-and-enable" />
+
 ## 1. Enable MineRewind
 
 To back up a Java world from Minecraft chat, start with the FolderRewind preset.
@@ -16,6 +19,10 @@ To back up a Java world from Minecraft chat, start with the FolderRewind preset.
 3. Check the results shown for each step, then return to Home to create a backup project. Once the project is ready, install the MineBackup-Mod JAR for your game to use the chat commands. [Mod installation and first backup](./minebackup-mod.md)
 
 To back up saves with the game closed, you can enable bundled MineRewind directly in plugin management under Settings. [Plugin management and independent updates](../../plugins/using-plugins.md)
+
+<span id="step-2-scan-minecraft" />
+<span id="discover-instances" />
+<span id="launchers-and-bedrock" />
 
 ## 2. Find your worlds
 
@@ -27,11 +34,18 @@ Open New backup project → Minecraft from Home. Discover saves automatically or
 
 Select the world and check its edition and full path, particularly if two instances contain worlds with the same name. Enter a project name, choose a backup destination outside the save folder, and confirm. To keep dated restore points, select **Version history** as the project's backup method.
 
+<span id="step-3-verify-one-backup" />
+<span id="validate" />
+
 ## 3. Back up and restore
 
 Once the mod is installed, open the Java world and run `/mb status` to check the project you just created. Run `/mb backup First backup`, wait for the success message, then find the entry by comment with `/mb list backups`. To try a restore from the desktop, close the game, create a Full backup, and restore that entry from History to a test directory.
 
 For Java, open [map preview](/en/docs/guides/minecraft/world-preview) to browse dimensions and player positions. Keep the game closed for Bedrock operations and use ordinary file backup and restore.
+
+<span id="next-steps" />
+<span id="recommended-settings" />
+<span id="next" />
 
 ## 4. Add everyday settings
 
@@ -46,15 +60,3 @@ Enable MineRewind and prepare a compatible game instance on each computer. Choos
 1. Save and exit the world on A. In History, choose **Send current world progress** and check the source, branch and destination. Tell B once the app confirms publication. After a network interruption, resume the original task from **Pending world handoffs**.
 2. Exit the game on B and select **Receive world progress**. Review and download the version. You can leave at this point or export a separate copy to try in a test instance. To continue in an existing world, confirm the local path and environment, then apply. If local changes need a backup first, follow the prompt to preserve them on a separate branch.
 3. Open the world on B after application finishes. Once you have played, save and exit, then send from B and receive on A. If multiple tips are present, review each side. An older receipt can still be recovered to a separate folder. See [merge Minecraft worlds](/en/docs/guides/minecraft/world-merge).
-
-<span id="next-steps" />
-<span id="recommended-settings" />
-<span id="step-1-install-plugin" />
-<span id="step-2-scan-minecraft" />
-<span id="step-3-verify-one-backup" />
-
-<span id="install-and-enable" />
-<span id="discover-instances" />
-<span id="validate" />
-<span id="next" />
-<span id="launchers-and-bedrock" />

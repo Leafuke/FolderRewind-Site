@@ -7,15 +7,32 @@ reviewed_baseline: "1.10-api3.17"
 
 # 快速开始
 
-FolderRewind 为 Windows 上的重要文件夹保存版本。工作前留一个备份，误改文件时找回旧内容，也可以让它在后台定期保存项目和游戏存档。
+<span id="folderrewind-现在适合做什么" />
 
-![按项目整理文件夹，从常用来源快速执行备份。](/img/docs/v1-9-6/home-zh-light-1604.webp)
+在 Windows 上准备一个测试文件夹，用几个小文件练习备份和还原。以后误改了文件，就能从历史中找回旧版本。
+
+<span id="三步开始使用" />
+<span id="第一步安装" />
+<span id="第三步执行首轮备份并验证" />
+<span id="第二步创建配置" />
 
 ## 从一个文件夹开始
 
-1. [安装应用](/docs/getting-started/installation)，选择 Microsoft Store 或适合设备架构的 Setup 安装包。
-2. [创建首次备份](/docs/getting-started/first-backup)，添加文件夹并选择备份位置，保存第一个完整版本。
-3. [完成一次还原](/docs/getting-started/first-restore)，用几个测试文件熟悉找回内容的过程。
+import Link from '@docusaurus/Link';
+
+<ol className="fr-steps">
+  <li><Link to="/docs/getting-started/installation"><strong>安装应用</strong><span>选择商店或独立安装包。</span></Link></li>
+  <li><Link to="/docs/getting-started/first-backup"><strong>创建首次备份</strong><span>单独存放备份，保存「初始版本」。</span></Link></li>
+  <li><Link to="/docs/getting-started/first-restore"><strong>练习还原</strong><span>修改文件，找回旧内容并核对。</span></Link></li>
+</ol>
+
+已有备份？ [查看本地历史](/docs/guides/history-timeline)　[从云端恢复到新目录](/docs/guides/cloud-recovery)
+
+![按项目整理文件夹，从常用来源快速执行备份。](/img/docs/v1-9-6/home-zh-light-1604.webp)
+
+<span id="下一步" />
+<span id="近期能力" />
+<span id="当前版本" />
 
 ## 按需要继续
 
@@ -31,13 +48,3 @@ FolderRewind 为 Windows 上的重要文件夹保存版本。工作前留一个�
 | 开发自己的扩展 | [插件开发入门](/docs/plugins/developing/quick-start) |
 
 最新安装版本见[下载页](/download)，每次发布的变化见[更新日志](/blog)。使用一代时光机时，请从 [MineBackup 发布页](https://github.com/Leafuke/MineBackup/releases) 选择桌面版或 CLI，再按 [MineBackup 教程](/docs/guides/minebackup-v1/overview)完成第一次备份。
-
-<span id="folderrewind-现在适合做什么" />
-<span id="三步开始使用" />
-<span id="下一步" />
-<span id="第一步安装" />
-<span id="第三步执行首轮备份并验证" />
-<span id="第二步创建配置" />
-<span id="近期能力" />
-
-<span id="当前版本" />

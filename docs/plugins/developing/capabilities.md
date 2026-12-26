@@ -7,13 +7,19 @@ reviewed_baseline: "1.10-api3.17"
 
 # 能力与操作契约
 
+<span id="能力配置与备份还原契约" />
+
 插件提供领域知识，Host 负责配置保存、操作编排、历史、事务与目标写入。能力声明、运行注册和请求服务需与实现对应。
+
+<span id="discovery-与-reconciliation" />
 
 ## 发现与配置对账
 
 Discovery 返回候选及 `ConfigDraft`、`FolderDraft`。Host 为确认的草稿分配身份并提交。`DiscoveryRequest.IncludeKnownLocations` 控制是否加入机器已知位置；手选目录扫描使用指定根。
 
 Reconciliation 返回带 `ExpectedRevision` 的 `ConfigChangeProposal`，表达来源增删、路径、Provider State 或策略变化。Host 验证修订、字段所有权和影响后提交，过期提案重新计算。
+
+<span id="filepolicyscope-与-consistency" />
 
 ## 文件策略、范围与一致性
 
@@ -23,11 +29,16 @@ Reconciliation 返回带 `ExpectedRevision` 的 `ConfigChangeProposal`，表达�
 
 `Prefer` 按 Kind 策略允许带警告的降级，`Require` 要求满足一致性条件。准确填写 `IsStableSourceView`，让 Host 选择相应捕获路径。
 
+<span id="restorecheckout-与-merge" />
+
 ## 还原与分支操作
 
 `IRestoreCoordinatorCapability` 接收受影响来源、操作 ID、目标身份与操作类型。先协调外部程序，再调用一次 `ContinueMutationAsync`，最后完成外部收尾。
 
 合并分析、冲突决策、构建和验证在协调外准备，实际写入阶段再协调来源。需要恢复处理时保留游戏状态，待 Host 恢复完成后继续。
+
+<span id="普通还原暂存" />
+<span id="单次强保留服务选项" />
 
 ## 普通还原的保留
 
@@ -40,10 +51,3 @@ Reconciliation 返回带 `ExpectedRevision` 的 `ConfigChangeProposal`，表达�
 SpatialPreview 提供只读画面与详情，SpatialComparison 比较固定输入，SpatialScopeSelection 返回可供 Host 保存的范围参数。MergeProvider 从三方输入产生分析和输出计划，用户决策与最终写入由 Host 管理。
 
 按[API 参考](/docs/plugins/developing/plugin-api)声明所需能力与契约，并覆盖取消、缺失输入、过期修订和资源释放场景。
-
-<span id="能力配置与备份还原契约" />
-<span id="discovery-与-reconciliation" />
-<span id="filepolicyscope-与-consistency" />
-<span id="restorecheckout-与-merge" />
-<span id="普通还原暂存" />
-<span id="单次强保留服务选项" />

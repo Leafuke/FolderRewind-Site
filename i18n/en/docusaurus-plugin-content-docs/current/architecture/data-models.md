@@ -7,11 +7,25 @@ reviewed_baseline: "1.10-api3.17"
 
 # Configuration and immutable history models
 
+<span id="core-model-descriptions" />
+
+<span id="appconfig" />
+<span id="appconfig-hierarchy" />
+<span id="backupconfig" />
+<span id="globalsettings" />
+<span id="managedfolder" />
+<span id="serialization" />
+
 ## User configuration
 
 `AppConfig` organizes global settings, projects and presets. `BackupConfig` stores stable identity, revision, Kind, sources, archive, filters, automation, cloud and encryption settings. `ManagedFolder` retains source ID, path, display name, SourceScope and Provider State.
 
 A Kind is OwnerId + KindId. Provider state is addressed by StateOwnerId, project and optional source. Display names can change while identities continue linking history.
+
+<span id="history-and-tasks" />
+<span id="incremental-backup-metadata" />
+<span id="history-facts" />
+<span id="source-owned-branches" />
 
 ## Shared history facts
 
@@ -38,17 +52,3 @@ Workspace durably tracks active branches, continuation anchors and content basel
 Safety Snapshots protect source checkpoints and dependencies independently of active branches. Move configuration, history and archives through their respective [migration workflows](/docs/guides/data-migration).
 
 Public plugin snapshots use Abstractions records. The app and Core manage internal Host models.
-
-<span id="appconfig" />
-<span id="appconfig-hierarchy" />
-<span id="backupconfig" />
-<span id="core-model-descriptions" />
-<span id="globalsettings" />
-<span id="history-and-tasks" />
-<span id="incremental-backup-metadata" />
-<span id="managedfolder" />
-<span id="serialization" />
-
-<span id="history-facts" />
-
-<span id="source-owned-branches" />

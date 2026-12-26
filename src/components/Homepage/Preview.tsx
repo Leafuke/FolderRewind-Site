@@ -17,7 +17,7 @@ const guides = {
 export default function Preview() {
   const copy = useHomepageCopy();
   const {i18n} = useDocusaurusContext();
-  const [active, setActive] = useState<ScreenshotScene>('history');
+  const [active, setActive] = useState<ScreenshotScene>('home');
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   function keyboard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =

@@ -1,11 +1,11 @@
 import Link from '@docusaurus/Link';
+import {STORE_URL} from '../../useRelease';
 import {FaWindows, FaArrowRight, FaGamepad, FaPuzzlePiece} from 'react-icons/fa6';
 import Screenshot from './Screenshot';
 import Particles from './Particles';
 import {useHomepageCopy} from './copy';
 import styles from './styles.module.css';
 
-export const STORE_URL = 'https://apps.microsoft.com/detail/9nwsdgxdqws4';
 export function Hero() {
   const c = useHomepageCopy();
   return (
@@ -13,32 +13,38 @@ export function Hero() {
       <Particles />
       <div className={`${styles.container} ${styles.heroGrid}`}>
         <div className={styles.heroCopy}>
-          <img className={styles.logo} src="/img/logo.png" alt="" width="80" height="80" />
+          <div className={styles.platform}>
+            <img className={styles.logo} src="/img/logo.png" alt="" width="42" height="42" />
+            <span>Windows 10 / 11</span> · <span>{c.free}</span>
+          </div>
           <h1>FolderRewind</h1>
           <p className={styles.tagline}>{c.tagline}</p>
           <p className={styles.heroDescription}>{c.heroCopy}</p>
           <div className={styles.actions}>
-            <Link href={STORE_URL} className={styles.primary}>
+            <Link href={STORE_URL} className={styles.primary + ' ' + styles.desktopOnly}>
               <FaWindows aria-hidden="true" />
               {c.store}
+            </Link>
+            <Link to="/download" className={styles.primary + ' ' + styles.mobileOnly}>
+              <FaWindows aria-hidden="true" /> {c.windowsDownload}
             </Link>
             <Link to="/docs/intro" className={styles.secondary}>
               {c.quick}
               <FaArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <Link className={styles.subtleLink} to="/download">
-            {c.other} <span aria-hidden="true">↗</span>
-          </Link>
+          <div className={styles.moreActions}>
+            <Link className={styles.desktopOnly} to="/download">{c.other} →</Link>
+            <Link className={styles.mobileOnly} href={STORE_URL}>Microsoft Store ↗</Link>
+            <Link className={styles.mobileOnly} to="/docs/getting-started/first-restore">{c.restoreLink} →</Link>
+          </div>
         </div>
         <div className={styles.heroImage}>
-          <Screenshot scene="home" hero />
+          <Screenshot scene="history" hero />
+          <p className={styles.heroNote}>{c.heroNote}</p>
         </div>
       </div>
       <div className={`${styles.container} ${styles.specs}`}>
-        <span>{c.free}</span>
-        <span>Windows 10 / 11</span>
-        <span>WinUI 3</span>
         <a href="#preview">
           {c.navPreview}
           <span aria-hidden="true"> ↓</span>

@@ -10,6 +10,8 @@ description: MineBackup 桌面 GUI 与无界面 CLI 的安装步骤、平台依�
 
 ## 选择你的安装方式
 
+<span id="gui-下载与运行" />
+
 ### A. Desktop GUI
 
 桌面用户从 [MineBackup Releases](https://github.com/Leafuke/MineBackup/releases) 下载对应平台的 GUI 资产，然后按本页的压缩工具、配置档和首次运行检查操作。
@@ -44,6 +46,8 @@ MineBackup 把 7-Zip 作为备份引擎使用。当前版本通常会按以下�
 
 云归档还需要单独配置 rclone。rclone 不随 MineBackup 分发，可在用户确认后由程序下载、校验并安装受管理版本，详见[云归档](/docs/guides/minebackup-v1/cloud-archive)。
 
+<span id="首次启动会做什么" />
+
 ## 首次启动
 
 向导会查找 Java、基岩版和支持的启动器实例。勾选要备份的实例，或点击“手动添加”选择目录，然后选择存档目录以外的备份位置。确认后，每个实例都有自己的备份配置和子目录。如果已有旧格式的数据，应先完成[配置档升级](./data-and-migration.md#upgrade)。
@@ -77,6 +81,3 @@ MineBackup 把 7-Zip 作为备份引擎使用。当前版本通常会按以下�
 5. 在测试目录或测试世界中执行一次还原。
 
 Windows 无人值守备份见[任务计划程序](./cli/windows-task-scheduler.md)。
-
-<span id="gui-下载与运行" />
-<span id="首次启动会做什么" />

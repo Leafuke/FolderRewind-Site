@@ -1,49 +1,4 @@
-:global(body):has(.homepage),
-.homepage {
-  --hp-paper: #eef3f7;
-  --hp-panel: #e3ebf2;
-  --hp-surface: #f7fafc;
-  --hp-ink: #0b141c;
-  --hp-muted: #526372;
-  --hp-line: #c8d3de;
-  --hp-accent: #087c92;
-  --hp-shadow: 0 32px 72px rgb(12 32 48 / 18%);
-  --ifm-link-color: var(--hp-accent);
-  --ifm-link-hover-color: var(--hp-ink);
-  background: var(--hp-paper);
-  color: var(--hp-ink);
-}
-:global([data-theme='dark'] body):has(.homepage),
-:global([data-theme='dark']) .homepage {
-  --hp-paper: #070c12;
-  --hp-panel: #101a24;
-  --hp-surface: #0e151d;
-  --hp-ink: #e8f0f6;
-  --hp-muted: #a7bac8;
-  --hp-line: #2a3a48;
-  --hp-accent: #3dcae0;
-  --hp-shadow: 0 32px 72px rgb(0 0 0 / 42%);
-}
-:global(body):has(.homepage) :global(.navbar) {
-  background: color-mix(in srgb, var(--hp-paper) 90%, transparent);
-  border-bottom: 1px solid var(--hp-line);
-  box-shadow: none;
-  backdrop-filter: blur(16px);
-  --ifm-navbar-link-color: var(--hp-ink);
-  --ifm-navbar-link-hover-color: var(--hp-accent);
-  --ifm-navbar-background-color: var(--hp-paper);
-}
-:global(body):has(.homepage) :global(.navbar__item) {
-  font-size: 0.9rem;
-}
-:global(body):has(.homepage) :global(.footer) {
-  --ifm-footer-background-color: var(--hp-paper);
-  --ifm-footer-color: var(--hp-muted);
-  --ifm-footer-link-color: var(--hp-muted);
-  --ifm-footer-title-color: var(--hp-ink);
-  border-top: 1px solid var(--hp-line);
-  padding-top: 3rem;
-}
+.homepage { background: var(--hp-paper); color: var(--hp-ink); }
 .home {
   font-family: 'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
   line-height: 1.65;
@@ -156,15 +111,15 @@
   gap: 42px;
   align-items: center;
   min-height: 620px;
-  padding-block: 88px 72px;
+  padding-block: 74px 46px;
 }
 .heroCopy {
   position: relative;
   z-index: 1;
 }
+.platform { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; color: var(--hp-accent); font-size: .88rem; font-weight: 600; margin-bottom: 1rem; }
 .logo {
   object-fit: contain;
-  margin-bottom: 24px;
   filter: drop-shadow(0 12px 18px rgb(13 143 168 / 20%));
 }
 .heroCopy h1 {
@@ -177,7 +132,10 @@
 .tagline {
   font-size: clamp(1.35rem, 2vw, 1.8rem);
   margin-bottom: 14px;
-  color: var(--hp-muted);
+  color: var(--hp-ink);
+  font-weight: 650;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 .heroDescription {
   color: var(--hp-muted);
@@ -226,12 +184,17 @@
   border-color: var(--hp-accent);
   color: var(--hp-paper);
 }
-.subtleLink {
-  display: inline-block;
-  font-size: 0.83rem;
-  margin-top: 16px;
-  color: var(--hp-muted);
+.moreActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.1rem;
+  margin-top: 1rem;
+  font-size: .9rem;
 }
+.home .moreActions a { color: var(--hp-accent); text-decoration: underline; text-underline-offset: 4px; }
+.heroNote { text-align: center; color: var(--hp-muted); font-size: .9rem; margin: 1rem 0 0; }
+@media (min-width: 701px) { .home .mobileOnly { display: none; } }
+@media (max-width: 700px) { .home .desktopOnly { display: none; } }
 .heroImage {
   position: relative;
   min-width: 0;
@@ -301,7 +264,7 @@
   color: var(--hp-muted);
 }
 .specs a {
-  margin-left: auto;
+  margin: auto;
   color: var(--hp-ink);
 }
 .particles {
@@ -531,51 +494,6 @@
   font-size: 0.85rem;
   margin-top: 22px;
 }
-.dialog {
-  padding: 0;
-  width: min(1660px, calc(100vw - 48px));
-  max-width: none;
-  max-height: calc(100dvh - 48px);
-  border: 1px solid var(--hp-line);
-  border-radius: 10px;
-  background: var(--hp-paper);
-  color: var(--hp-ink);
-  overflow: hidden;
-}
-.dialog::backdrop {
-  background: rgb(3 9 16 / 78%);
-  backdrop-filter: blur(6px);
-}
-.dialogBar {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: center;
-  padding: 12px 20px;
-  border-bottom: 1px solid var(--hp-line);
-  font-size: 0.85rem;
-}
-.dialogBar button {
-  min-height: 44px;
-  padding: 8px 16px;
-  font: inherit;
-  background: var(--hp-surface);
-  color: var(--hp-ink);
-  border: 1px solid var(--hp-line);
-  border-radius: 6px;
-  cursor: pointer;
-}
-.dialogScroll {
-  overflow: auto;
-  max-height: calc(100dvh - 122px);
-}
-.dialogScroll img {
-  display: block;
-  width: 1604px;
-  max-width: none;
-  height: auto;
-  margin: auto;
-}
 @media (max-width: 1200px) and (min-width: 997px) {
   .heroGrid {
     gap: 28px;
@@ -643,10 +561,10 @@
   .heroCopy h1 {
     font-size: clamp(2.1rem, 8.5vw, 3.7rem);
   }
+  .platform { gap: .45rem; font-size: .77rem; }
   .logo {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 22px;
+    width: 32px;
+    height: 32px;
   }
   .heroDescription {
     font-size: 1rem;
@@ -680,9 +598,7 @@
     gap: 12px 24px;
     font-size: 0.75rem;
   }
-  .specs a {
-    margin-left: 0;
-  }
+
   .tabs {
     gap: 6px;
   }
@@ -719,17 +635,7 @@
   .downloadPanel {
     padding: 24px;
   }
-  .dialog {
-    width: calc(100vw - 24px);
-    max-height: calc(100dvh - 24px);
-  }
-  .dialogBar {
-    padding: 10px 12px;
-    font-size: 0.75rem;
-  }
-  .dialogScroll {
-    max-height: calc(100dvh - 100px);
-  }
+
 }
 @media (max-width: 480px) {
   .actions {

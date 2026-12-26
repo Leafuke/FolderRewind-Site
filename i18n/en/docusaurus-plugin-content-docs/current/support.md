@@ -1,10 +1,10 @@
 ---
-title: Support FolderRewind
+title: Sponsor FolderRewind
 description: Learn about optional Sponsor Edition appearance features, Microsoft Store licensing, support, and the consent-based public sponsor list.
 reviewed_baseline: "support-policy"
 ---
 
-# Support FolderRewind
+# Sponsor FolderRewind
 
 FolderRewind is a free, open-source backup tool. Sponsor Edition is an optional durable Microsoft Store add-on. It unlocks appearance and sound options: accent colors, Mica/Acrylic window materials, custom title text and icons, background images, and backup/restore completion sounds. Backup, restore, history, automation, plugins and templates remain free.
 

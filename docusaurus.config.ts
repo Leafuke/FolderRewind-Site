@@ -1,4 +1,5 @@
 import {themes as prismThemes} from 'prism-react-renderer';
+import baseline from './audit/baseline.json';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
@@ -14,6 +15,7 @@ const config: Config = {
 
   url: 'https://folderrewind.top',
   baseUrl: '/',
+  customFields: {releaseTag: baseline.latestHostRelease, pluginVersion: baseline.plugin},
   trailingSlash: true,
 
   organizationName: 'Leafuke',
@@ -117,7 +119,8 @@ const config: Config = {
       {
         indexDocs: true,
         indexBlog: true,
-        indexPages: false,
+        indexPages: true,
+        ignoreFiles: ['404'],
         language: ['zh', 'en'],
         hashed: 'filename',
         searchBarPosition: 'right',
@@ -157,13 +160,13 @@ const config: Config = {
       },
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'docs',
+          to: '/docs/intro',
+          activeBaseRegex: '^/(?:en/)?docs/(?!guides/minecraft/|plugins/)',
           position: 'left',
           label: '文档',
         },
-        {to: '/docs/guides/minecraft/overview', label: 'Minecraft', position: 'left'},
-        {to: '/docs/plugins/overview', label: '插件', position: 'left'},
+        {to: '/docs/guides/minecraft/overview', activeBasePath: '/docs/guides/minecraft/', label: 'Minecraft', position: 'left'},
+        {to: '/docs/plugins/overview', activeBasePath: '/docs/plugins/', label: '插件', position: 'left'},
         {to: '/download', label: '下载', position: 'left'},
         {to: '/blog', label: '更新日志', position: 'left'},
         {

@@ -7,9 +7,13 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # 世界地图、历史预览与对比
 
+<span id="只读世界地图预览" />
+
 想看旧建筑的位置、比较两次备份间的变化，或挑选需要保护的区域，可以直接打开 MineRewind 的世界地图。
 
 ![在地图工作区对比世界版本，查看区块变化。](/img/docs/v1-10-0/map-compare-110-zh-light-1604.webp)
+
+<span id="打开地图" />
 
 ## 直接打开电脑上的存档
 
@@ -36,18 +40,16 @@ reviewed_baseline: "development-1.11-api3.25"
 
 部分备份的可见内容取决于实际捕获范围。查看状态和覆盖提示，再判断某一区域在所选版本中的变化。需要把两个分支的成果组合起来时，进入[世界合并](/docs/guides/minecraft/world-merge)。
 
+<span id="与备份和区域选择的关系" />
+
 ## 从地图选择备份区域
 
 需要让选区用于后续备份时，在项目中启用「选定 Minecraft 区域」，再从对应世界卡片的「⋯ → 地图选择备份范围…」进入。确认维度和实际文件范围后保存。具体例子见[指定区域备份](/docs/guides/minecraft/selected-region-backup)。
+
+<span id="无法显示时" />
 
 ## 无法加载时
 
 检查世界路径、MineRewind 运行状态和所选历史的本地依赖。切换到已有生成数据的维度，按区块详情中的格式或读取诊断处理。Java 地图支持由插件提供，Bedrock 存档按普通文件夹流程备份。
 
 开发者可查看[空间预览与对比契约](/docs/plugins/developing/plugin-api#spatial-preview)。
-
-<span id="只读世界地图预览" />
-<span id="打开地图" />
-
-<span id="与备份和区域选择的关系" />
-<span id="无法显示时" />

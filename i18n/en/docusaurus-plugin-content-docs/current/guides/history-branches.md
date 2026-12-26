@@ -7,9 +7,14 @@ reviewed_baseline: "development-1.11-api3.25"
 
 # Switch and merge branches
 
+<span id="branch-checkout-and-file-based-merging" />
+
 Use branches to keep alternative approaches: continue everyday work on one branch and try a change on another. Advanced history lets you switch to a branch or merge changes into a target branch.
 
 ![The merge workspace brings changed files, text differences and conflict choices together.](/img/docs/v1-10-0/merge-110-en-light-1604.webp)
+
+<span id="prepare-branches" />
+<span id="check-out-a-branch" />
 
 ## Create and switch branches
 
@@ -31,6 +36,8 @@ Select the current target branch and the branch to merge from, then prepare thei
 
 File merging is the default. For a Minecraft Java world, you can choose [semantic merging](/docs/guides/minecraft/world-merge) for this session and work by world and chunk.
 
+<span id="resolve-differences-in-the-merge-workspace" />
+
 ## Compare text and choose results
 
 1. Select a file in the change list and read the text differences in the two-column view.
@@ -48,12 +55,8 @@ Extraction, result building and verification happen in staging. When writing to 
 
 After completion, check the files and new target-branch history. Restore whitelists, player preservation and one-time preservation belong to Restore; branch operations apply the merge result.
 
+<span id="verify-results-and-handle-failures" />
+
 ## Continue after an issue
 
 For missing archives, prepare local or cloud copies and their dependencies. If recovery is requested, save the logs and follow the app's recovery diagnostics before further operations. Two small text files make a useful first exercise for automatic merging, conflict choices and reopening a session.
-
-<span id="branch-checkout-and-file-based-merging" />
-<span id="prepare-branches" />
-<span id="check-out-a-branch" />
-<span id="resolve-differences-in-the-merge-workspace" />
-<span id="verify-results-and-handle-failures" />

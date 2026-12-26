@@ -1,0 +1,56 @@
+.dialog {
+  width: min(96vw, 1660px);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  background: var(--hp-surface);
+  color: var(--hp-ink);
+  border: 1px solid var(--hp-line);
+  border-radius: 12px;
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(3 9 16 / 82%); }
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  padding: .6rem .8rem;
+  font-size: .9rem;
+  border-bottom: 1px solid var(--hp-line);
+}
+.tools span { margin-right: auto; }
+.tools :is(a, button) {
+  padding: .5rem .7rem;
+  border: 1px solid var(--hp-line);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: var(--hp-paper);
+  min-height: 42px;
+}
+.tools :is(a,button):hover { border-color: var(--hp-accent); }
+.viewport {
+  display: flex;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  background: var(--hp-panel);
+}
+.viewport:focus-visible { outline-offset: -3px; }
+.viewport img { margin: auto; display: block; flex: none; max-height: 100%; max-width: 100%; cursor: zoom-in; }
+.viewport[data-zoom=true] img { max-width: none; max-height: none; cursor: zoom-out; }
+@media (max-width: 600px) {
+  .tools { gap: .35rem; padding: .5rem; font-size: .8rem; }
+  .tools span { flex-basis: 100%; }
+  .tools :is(a, button) { padding-inline: .35rem; font-size: .78rem; }
+}
+@media (max-height: 450px) {
+  .tools { font-size: .8rem; padding: .35rem; }
+  .tools span { display: none; }
+}

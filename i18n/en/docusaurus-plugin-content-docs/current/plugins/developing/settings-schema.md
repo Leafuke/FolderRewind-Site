@@ -11,6 +11,9 @@ Define static plugin settings schemas, read typed snapshots and retain the known
 
 API 3.17 settings are static package data referenced by manifest settingsSchema. Installation validates them without executing code. The Host renders controls, validates candidates and transactionally reactivates; invalid settings must not replace known-good values.
 
+<span id="design-principles" />
+<span id="example" />
+
 ## Schema format
 
 ```json
@@ -42,11 +45,9 @@ bool enabled = settings.TryGetValue("EnabledFeature", out var value)
 
 Read JsonElement values according to their declared types. Unknown keys remain with a warning, missing values use valid defaults and required values without defaults produce diagnostics. Manage settings and Provider State separately.
 
+<span id="practical-recommendations" />
+<span id="related-links" />
+
 ## Acceptance
 
 An invalid type must preserve previous values. Failed settings activation preserves/recovers known-good state; inspect diagnostics and runtime state. Respect cancellation and RequiresRestart when transitions time out.
-
-<span id="design-principles" />
-<span id="example" />
-<span id="practical-recommendations" />
-<span id="related-links" />

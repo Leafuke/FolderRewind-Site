@@ -84,7 +84,7 @@
 }
 
 .audience {
-  color: var(--ifm-color-emphasis-600);
+  color: var(--hp-muted);
   font-size: 0.86rem;
   margin-bottom: 0.85rem;
 }
